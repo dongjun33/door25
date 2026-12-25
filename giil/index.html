@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>기일(忌日)</title>
+<meta name="claude:search" content="1인칭 3D 공포 게임 기일(忌日). 1997년 겨울, 눈에 갇힌 할머니 집에서 혼자 제사를 지내다가 대문으로 들어온 것을 피해 진실을 찾는다. 병풍, 자개장, 촛불이 있는 어두운 한국 집을 손전등으로 탐색하고 소리를 죽여 숨는 서바이벌 호러. 결말 3개, 모바일과 PC 지원.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Brush+Script&family=Nanum+Myeongjo:wght@400;700&family=Song+Myung&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#e9dfca;--dim:#a99c84;--red:#b3261b;--paper:#cdbb91;--my:"Nanum Myeongjo","Noto Serif KR",AppleMyungjo,Batang,serif;--br:"Nanum Brush Script","Nanum Myeongjo",cursive}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.7 var(--my);overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;word-break:keep-all}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block}
+#ui{position:fixed;inset:0;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+[hidden]{display:none!important}
+.scr{position:fixed;inset:0;display:none;z-index:5}.scr.on{display:flex}
+@keyframes in{from{opacity:0}to{opacity:1}}
+/* 불러오기 */
+#load{background:#000;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#load i{display:block;width:min(260px,60vw);height:1px;background:#3a3327}#load i b{display:block;height:1px;background:var(--paper);transform:scaleX(0);transform-origin:0 0}
+#load p{margin:0;color:var(--dim)}
+/* 제목 */
+#title{flex-direction:column;justify-content:flex-end;padding:6vh max(24px,7vw) max(6vh,28px);background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.12) 60%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%);animation:in 2.5s both}
+#title h1{margin:0;font:400 clamp(76px,17vmin,168px)/.95 "Song Myung",var(--my);letter-spacing:.02em;text-shadow:0 0 40px rgba(0,0,0,.7)}
+#title h1 small{font-size:.3em;margin-left:.35em;color:var(--red);vertical-align:.95em;letter-spacing:.1em}
+#title>p{margin:.6em 0 1.4em;max-width:26em;color:#cfc3aa}
+.menu{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.menu button,.act2{min-height:48px;font-size:21px;padding:4px 0;color:var(--ink);text-align:left;transition:color .2s,transform .2s}.menu button:hover{color:#fff;transform:translateX(6px)}
+.note{font-size:13px;color:var(--dim);margin:14px 0 0;max-width:34em}
+.opts-box{display:none;width:min(340px,100%);margin:6px 0 4px}#title.opts .opts-box,#pause .opts-box{display:block}
+.opts-box label{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;font-size:16px}.opts-box input[type=range]{width:55%;accent-color:var(--paper);touch-action:auto}.opts-box input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+@media(max-height:480px){#title{padding-block:14px}#title>p{margin:.3em 0 .5em}.menu button{min-height:40px;font-size:18px}#title h1{font-size:64px}.note{margin-top:6px}}
+/* 플레이 화면 */
+#hud{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s}#hud.on{opacity:1}
+#dot{position:absolute;left:50%;top:50%;width:4px;height:4px;margin:-2px;border-radius:50%;background:rgba(233,223,202,.5);transition:.2s}#dot.on{width:12px;height:12px;margin:-6px;background:none;border:1.5px solid var(--ink)}
+#goal{position:absolute;left:max(18px,env(safe-area-inset-left));top:18px;max-width:min(62vw,30em);font-size:17px;color:#e6dabd;text-shadow:0 1px 6px #000,0 0 2px #000;opacity:0}#goal.on{animation:goal 9s both}@keyframes goal{0%{opacity:0;transform:translateY(-6px)}8%,70%{opacity:1;transform:none}100%{opacity:.42}}
+#sub{position:absolute;left:50%;bottom:max(17%,84px);transform:translateX(-50%);width:min(88vw,34em);text-align:center;font-size:clamp(17px,2.4vmin + 8px,23px);line-height:1.55;text-shadow:0 0 10px #000,0 1px 3px #000;opacity:0;transition:opacity .35s}#sub.on{opacity:1}#sub b{display:block;font-size:.72em;color:var(--paper);font-weight:400}
+#hint{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(84vw,28em);text-align:center;color:#d8ccb0;font-size:16px;opacity:0;transition:opacity .6s;text-shadow:0 0 8px #000,0 0 3px #000}#hint.on{opacity:1}
+#act{position:absolute;left:50%;top:57%;transform:translateX(-50%);display:none;align-items:center;gap:10px;min-height:44px;padding:4px 18px;font-size:18px;pointer-events:auto;white-space:nowrap;text-shadow:0 0 8px #000;background:rgba(10,7,4,.5);border-bottom:1px solid var(--paper)}#act.on{display:flex}#act kbd{font:700 14px var(--my);border:1px solid var(--paper);padding:0 7px;line-height:22px}.touch #act kbd{display:none}
+#lung{position:absolute;left:50%;bottom:9%;width:140px;height:2px;margin-left:-70px;background:rgba(233,223,202,.18);opacity:0;transition:opacity .3s}#lung::after{content:"";display:block;height:2px;background:var(--ink);transform:scaleX(var(--b,1))}
+#joy{position:absolute;width:112px;height:112px;margin:-56px;border-radius:50%;border:1px solid rgba(233,223,202,.25);display:none}#joy.on{display:block}#knob{position:absolute;left:36px;top:36px;width:40px;height:40px;border-radius:50%;background:rgba(233,223,202,.28)}
+.tb{position:absolute;pointer-events:auto;display:none;width:74px;height:74px;border-radius:50%;border:1px solid rgba(233,223,202,.35);background:rgba(8,6,4,.38);font-size:14px;line-height:1.25;align-items:center;justify-content:center;text-align:center}.touch .tb{display:flex}
+#bhold{right:max(22px,env(safe-area-inset-right));bottom:34px;width:86px;height:86px;background:conic-gradient(rgba(205,187,145,.32) calc(var(--b,1)*360deg),rgba(8,6,4,.4) 0)}#bflash{right:max(122px,env(safe-area-inset-right));bottom:24px}#bflash.lit{background:rgba(255,226,170,.32);color:#fff}
+#bmenu{position:absolute;right:max(10px,env(safe-area-inset-right));top:10px;width:48px;height:48px;pointer-events:auto;opacity:.6}#bmenu::before{content:"";position:absolute;left:14px;top:17px;width:20px;height:6px;border:solid var(--ink);border-width:1.5px 0}
+#card{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:clamp(20px,3.4vmin + 8px,30px);line-height:1.9;white-space:pre-line;opacity:0;transition:opacity 1s;pointer-events:none;padding:24px}#card.on{opacity:1}
+/* 공책 */
+#doc{align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:18px;cursor:pointer}#doc>div{width:min(440px,100%);max-height:92vh;padding:34px 32px 26px;color:#1d1510;background:#cbb98e url(tex/hanji_c.jpg) center/420px;box-shadow:0 0 120px #000,inset 0 0 70px rgba(70,38,10,.55);transform:rotate(-1.1deg);animation:in .5s both;overflow:auto}
+#dt{margin:0 0 .5em;font:700 14px var(--my);color:#5b4128}#db{margin:0;white-space:pre-line;font:400 clamp(22px,3.2vmin + 10px,29px)/1.28 var(--br)}#doc small{display:block;margin-top:16px;text-align:right;font-size:13px;color:#5b4128}
+/* 선택 */
+#choice{align-items:center;justify-content:center;background:radial-gradient(rgba(0,0,0,.35),rgba(0,0,0,.85));padding:20px}#choice>div{width:min(560px,100%);text-align:center}#ct{margin:0 0 20px;font-size:21px}#cl{display:flex;gap:14px;justify-content:center}
+#cl button{flex:1;max-width:160px;padding:22px 8px 16px;color:#1d1510;background:#cfc09a url(tex/hanji_c.jpg) center/300px;box-shadow:inset 0 0 34px rgba(70,38,10,.5),0 8px 30px #000;font:400 40px/1.1 var(--br);transition:transform .25s}#cl button:hover{transform:translateY(-6px)}#cl span{display:block;margin-top:12px;font:400 13px/1.45 var(--my);color:#49331f}
+/* 멈춤, 죽음, 결말 */
+#pause{flex-direction:column;justify-content:center;padding:24px max(24px,9vw);background:rgba(0,0,0,.78)}#pause h2,#dead h2{margin:0;font:400 38px "Song Myung",var(--my)}#pg{margin:.2em 0 .8em;color:var(--dim)}
+#dead,#end{flex-direction:column;align-items:center;justify-content:center;text-align:center;background:#000;padding:24px;gap:8px;animation:in 1.2s both}#dm{margin:0 0 18px;font-size:22px}
+#end h2{margin:0;font:400 clamp(46px,10vmin,84px) "Song Myung",var(--my)}#eb{margin:.4em 0 1em;white-space:pre-line;font-size:18px;line-height:1.85}#en{margin:0 0 12px;color:var(--dim);font-size:14px}#end.day{background:#e9e8e2;color:#24211c}#end.day #en{color:#6d675c}#end.day button{color:#24211c}
+@media(max-height:480px){#eb{font-size:15px;line-height:1.6}#end h2{font-size:38px}#doc>div{padding:20px 26px}}
+@media(prefers-reduced-motion:reduce){.scr,#doc>div{animation:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+</head><body>
+<canvas id="view"></canvas>
+<div id="ui">
+ <div id="card"></div>
+ <div id="hud"><div id="dot"></div><div id="goal"></div><div id="hint"></div><div id="sub"></div><button id="act"><kbd>E</kbd><span></span></button><div id="lung"></div>
+  <div id="joy"><div id="knob"></div></div><button class="tb" id="bflash">손전등</button><button class="tb" id="bhold">숨<br>참기</button><button id="bmenu" aria-label="멈춤"></button></div>
+</div>
+<section class="scr on" id="load"><p id="loadmsg">할머니 집으로 가는 중</p><i><b id="bar"></b></i><p id="pct">0%</p></section>
+<section class="scr" id="title"><h1>기일<small>忌日</small></h1><p>혼이 들어오시도록 대문을 열어 둔다.<br>들어온 것이 할머니가 아니라면.</p>
+ <div class="menu"><button id="start">처음부터</button><button id="cont" hidden>이어서</button><button id="opt">설정</button></div>
+ <div class="opts-box"><label>시점 감도<input type="range" id="s_sens" min=".4" max="2.2" step=".05"></label><label>밝기<input type="range" id="s_bright" min=".6" max="2.2" step=".05"></label><label>소리<input type="range" id="s_vol" min="0" max="1" step=".05"></label><label>깜빡임 줄이기<input type="checkbox" id="s_calm"></label></div>
+ <p class="note">이어폰을 끼고 어두운 곳에서, 화면을 가로로 돌리면 가장 좋다. 갑작스러운 큰 소리와 깜빡이는 빛, 죽은 아이에 관한 이야기가 나온다. <span id="ends"></span></p></section>
+<section class="scr" id="doc"><div><p id="dt"></p><p id="db"></p><small>눌러서 덮는다</small></div></section>
+<section class="scr" id="choice"><div><p id="ct"></p><div id="cl"></div></div></section>
+<section class="scr" id="pause"><h2>멈춤</h2><p id="pg"></p><div class="menu"><button id="resume">계속</button><button id="quit">첫 화면으로</button></div><div class="opts-box" id="popts"></div></section>
+<section class="scr" id="dead"><p id="dm"></p><div class="menu" style="align-items:center"><button id="retry">다시</button><button id="totitle">첫 화면으로</button></div></section>
+<section class="scr" id="end"><h2 id="et"></h2><p id="eb"></p><p id="en"></p><div class="menu"><button id="again">첫 화면으로</button></div></section>
+<script>addEventListener('error',e=>{const m=document.getElementById('loadmsg');if(document.getElementById('load').classList.contains('on'))m.textContent='실행하지 못했습니다: '+(e.message||'파일을 불러오지 못했습니다')});try{if(!document.createElement('canvas').getContext('webgl2'))document.getElementById('loadmsg').textContent='이 기기의 브라우저는 WebGL2를 지원하지 않습니다.'}catch(e){}</script>
+<script type="module" src="js/game.js"></script>
+</body></html>
