@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>스물다섯 번째 문</title>
+<meta name="claude:search" content="크리스마스 이브의 저택을 배경으로 한 1인칭 3D 공포 방탈출 게임. 굴뚝으로 들어온 산타가 진짜 산타가 아니라는 걸 알게 된 아이가 퍼즐을 풀고, 숨고, 추격을 피해 여동생을 찾는다. 반전 스토리와 두 가지 엔딩. First-person Christmas horror escape room with puzzles, stealth and chases.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#ece4d4;--dim:#a49a88;--red:#b3261b;--bg:#07080b;color-scheme:dark}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:17px/1.65 'Gowun Batang',serif;word-break:keep-all;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid #e8c98a;outline-offset:3px}
+.lay{position:fixed;inset:0;display:none;z-index:20}.lay.on{display:grid}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="게임 화면"></canvas>
+<style>
+#title{align-content:end;justify-items:start;padding:clamp(22px,6vw,84px);padding-bottom:max(clamp(22px,6vh,72px),calc(env(safe-area-inset-bottom) + 18px));background:linear-gradient(to top,rgba(4,4,6,.86),rgba(4,4,6,.18) 55%,rgba(4,4,6,0))}
+#title h1{font:400 clamp(46px,9.4vw,118px)/1.02 'Song Myung',serif;color:#f3eadb;text-shadow:0 2px 30px #000}
+#title p{color:#cfc4b2;max-width:31em;margin:14px 0 20px;text-shadow:0 1px 8px #000}
+.menu{display:flex;flex-wrap:wrap;gap:10px}
+.menu button,.panel button.b{padding:10px 26px;border:1px solid rgba(236,228,212,.45);background:rgba(12,10,10,.55);transition:background .2s,border-color .2s}
+.menu button:hover,.panel button.b:hover{background:var(--red);border-color:var(--red)}
+.menu button.main{background:var(--red);border-color:var(--red)}
+.menu button[disabled]{opacity:.55;cursor:default;background:rgba(12,10,10,.55);border-color:rgba(236,228,212,.3)}
+#title small{color:#9b907f;font-size:14px;margin-top:16px;text-shadow:0 1px 4px #000}
+</style>
+<section id="title" class="lay on">
+  <h1>스물다섯<br>번째 문</h1>
+  <p>1987년 12월 24일. 잠긴 방에서 눈을 떴다. 아래층에서 방울 소리가 난다. 올해도 산타가 왔다. 그런데, 할아버지는 아니다.</p>
+  <div class="menu"><button id="start" class="main" disabled>불러오는 중 0%</button><button id="cont" hidden>이어하기</button><button id="opt">설정</button></div><p id="lerr" hidden></p>
+  <small>이어폰을 끼고 어두운 곳에서. 갑자기 놀라게 하는 장면과 추격이 있습니다.</small>
+</section>
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;transition:opacity .5s}#hud.on{opacity:1}
+body.modal #act,body.modal #dot,body.modal #touch{visibility:hidden}
+#dot{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(240,232,215,.55);transition:.15s}
+#dot.hot{width:18px;height:18px;margin:-9px;background:rgba(0,0,0,.12);box-shadow:inset 0 0 0 1.5px #f0dfba}
+#act{position:absolute;left:50%;top:calc(50% + 26px);transform:translateX(-50%);white-space:nowrap;font-size:16px;text-shadow:0 1px 6px #000,0 0 2px #000;opacity:0;transition:opacity .12s}#act.on{opacity:1}
+#act b{display:inline-block;min-width:26px;text-align:center;border:1px solid rgba(240,223,186,.7);margin-right:8px;padding:0 6px;font-weight:400;line-height:1.4}
+#ring{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;border-radius:50%;opacity:0;background:conic-gradient(#e8b45a var(--p,0%),rgba(255,255,255,.10) 0);-webkit-mask:radial-gradient(closest-side,transparent 82%,#000 84%);mask:radial-gradient(closest-side,transparent 82%,#000 84%)}
+#obj{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));max-width:min(62vw,420px);font-size:15px;color:#d8ccb7;text-shadow:0 1px 5px #000,0 0 2px #000;transition:opacity .6s}
+#obj:not(:empty)::before{content:"";display:inline-block;width:8px;height:8px;margin-right:9px;background:var(--red);transform:rotate(45deg) translateY(-1px)}
+#sub{position:absolute;left:50%;bottom:max(13vh,96px);transform:translateX(-50%);width:min(92vw,720px);text-align:center;font-size:clamp(17px,2.2vw,21px);line-height:1.6;text-shadow:0 1px 3px #000,0 0 12px #000,0 0 3px #000;opacity:0;transition:opacity .25s}#sub.on{opacity:1}
+#sub i{font-style:normal;color:#e8b45a;margin-right:.55em}#sub i.g{color:#e04a3a}#sub i.e{color:#9fb8d8}
+#eye{position:absolute;left:50%;top:max(18px,env(safe-area-inset-top));width:92px;height:28px;margin-left:-46px;opacity:0;transition:opacity .3s}
+#sta{position:absolute;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:150px;height:2px;margin-left:-75px;background:rgba(255,255,255,.14);opacity:0;transition:opacity .4s}#sta i{display:block;height:100%;background:#d9ccb2;transform-origin:left}
+#slit{position:absolute;inset:0;opacity:0;transition:opacity .5s;background:repeating-linear-gradient(to bottom,#050403 0 5.2vh,rgba(5,4,3,.0) 6vh 8.6vh,#050403 9.4vh)}
+#slit.cu{background:linear-gradient(to right,#1a0305 0 24%,rgba(20,3,5,.0) 40% 60%,#1a0305 76%)}#slit.un{background:linear-gradient(to bottom,#050403 0 38%,rgba(5,4,3,0) 46% 78%,#050403 90%)}#slit.on{opacity:1}
+#breath{position:absolute;left:50%;bottom:24vh;transform:translateX(-50%);text-align:center;opacity:0;transition:opacity .2s;font-size:16px}#breath.on{opacity:1}#breath div{width:210px;height:6px;margin:8px auto 0;background:rgba(255,255,255,.15)}#breath div i{display:block;height:100%;background:#8fb6d6;transform-origin:left}
+#touch{display:none}body.touch #touch{display:block}body.touch #act b{display:none}
+#stick{position:absolute;left:0;top:0;width:120px;height:120px;border-radius:50%;border:1.5px solid rgba(236,228,212,.28);opacity:0;transition:opacity .15s}#stick.on{opacity:1}#stick.run{border-color:#e8b45a}#knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(236,228,212,.28)}
+#touch button{position:absolute;pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(236,228,212,.4);background:rgba(8,8,10,.42);display:grid;place-items:center;touch-action:none}
+#touch button svg{width:26px;height:26px;fill:none;stroke:#ece4d4;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#touch button.lit{background:rgba(232,180,90,.32);border-color:#e8b45a}
+#bE{right:calc(max(20px,env(safe-area-inset-right)));bottom:calc(max(30px,env(safe-area-inset-bottom)) + 74px);width:78px!important;height:78px!important}#bE.hot{background:rgba(179,38,27,.7)!important;border-color:#e8b45a!important}
+#bF{right:calc(max(20px,env(safe-area-inset-right)) + 90px);bottom:calc(max(30px,env(safe-area-inset-bottom)) + 40px)}#bC{right:calc(max(20px,env(safe-area-inset-right)) + 8px);bottom:max(30px,env(safe-area-inset-bottom))}
+#bJ{right:calc(max(14px,env(safe-area-inset-right)) + 60px);top:max(12px,env(safe-area-inset-top));width:46px!important;height:46px!important}#bP{right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));width:46px!important;height:46px!important}
+</style>
+<div id="hud">
+  <div id="slit"></div><div id="dot"></div><div id="ring"></div><div id="act"></div><div id="obj" aria-live="polite"></div>
+  <svg id="eye" viewBox="0 0 92 28"><path d="M4 14Q46-10 88 14Q46 38 4 14Z" fill="none" stroke="#ece4d4" stroke-width="1.5"/><circle id="iris" cx="46" cy="14" r="8" fill="#b3261b"/></svg>
+  <div id="sta"><i></i></div><div id="breath"><span></span><div><i></i></div></div><div id="sub" aria-live="polite"></div>
+  <div id="touch"><div id="stick"><div id="knob"></div></div>
+    <button id="bE" aria-label="상호작용"><svg viewBox="0 0 24 24"><path d="M8 12V5.5a1.5 1.5 0 013 0V11m0-1.5v-5a1.5 1.5 0 013 0V11m0-4.500a1.500 1.500 0 013 0V13m0-3a1.500 1.500 0 013 0v5c0 4-2.500 6.500-6.500 6.500S8.500 20 7 17l-2.700-4.600a1.500 1.500 0 012.500-1.500L8 13"/></svg></button>
+    <button id="bF" aria-label="손전등"><svg viewBox="0 0 24 24"><path d="M9 21h6v-9l2-4V4H7v4l2 4zM7 8h10M12 14v2"/></svg></button>
+    <button id="bC" aria-label="웅크리기"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7M5 4l7 7 7-7M5 20h14"/></svg></button>
+    <button id="bJ" aria-label="기록"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 10h8M8 14h8"/></svg></button>
+    <button id="bP" aria-label="일시정지"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></div>
+</div>
+<style>
+.panel{place-items:center;background:rgba(3,3,5,.80);overflow:auto;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom))}
+.paper{width:min(92vw,470px);max-height:86vh;overflow:auto;padding:34px 32px 28px;color:#241a10;background:#cdbf9c url(a/paper.jpg) center/cover;box-shadow:0 30px 80px #000;transform:rotate(-.7deg);text-align:left;font-size:17.500px;line-height:1.78}
+.paper h2{font:400 15px/1.4 'Gowun Batang';color:#6b5a40;margin-bottom:16px}.paper p+p{margin-top:.8em}.paper .s{color:#5d4c34;font-size:16px}.paper .r{display:block;text-align:right}.paper b{color:#7a140c}
+.paper.kid .t{font:400 29px/1.42 'Nanum Pen Script',cursive;color:#1d2c52}.paper.kid b{color:#8e1a10;font-weight:400}.paper.pen .t{font-size:18px;color:#1c1a26}
+.paper.news{background-color:#b9b19c;font-size:16px}.paper.news h3{font:400 28px/1.25 'Song Myung';margin-bottom:6px}.paper.news .d{font-size:14px;color:#5b5343;margin-bottom:10px}
+.paper.burnt{-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H72L76 4 73 9 80 12 78 19 86 22 84 30 91 35 88 43 95 48 92 57 99 62 96 72 100 80V100H0Z'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H72L76 4 73 9 80 12 78 19 86 22 84 30 91 35 88 43 95 48 92 57 99 62 96 72 100 80V100H0Z'/%3E%3C/svg%3E") center/100% 100%;padding-right:64px}
+.paper img{display:block;width:100%;margin:12px 0}.paper img.ph{width:150px;float:right;margin:4px 0 8px 16px;filter:grayscale(1) contrast(1.05)}
+.close{margin-top:18px;padding:8px 26px;border:1px solid rgba(236,228,212,.4)!important;background:rgba(0,0,0,.4)}
+.puz{width:min(94vw,560px);text-align:center}.puz h2{font:400 21px/1.5 'Gowun Batang'}.puz .msg{min-height:1.7em;color:#d8b98a;margin:10px 0}
+.wheels{display:flex;justify-content:center;gap:14px;margin:18px 0}.wheels div{width:82px;background:linear-gradient(#0d0b0a,#4b3a22 30%,#8a6c3c 50%,#4b3a22 70%,#0d0b0a);border:1px solid #1b140b}.wheels span{display:block;font:400 54px/84px 'Song Myung';color:#150d05}.wheels button{width:100%;color:#e8d9b8;font-size:20px}
+.adv{position:relative;width:min(92vw,56vh,520px);aspect-ratio:720/900;margin:0 auto;background:url(a/advent.webp) center/100% 100%}
+.adv button{position:absolute;min-height:0;perspective:500px;padding:0}.adv button::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,#e8a94a,#3a1a08 70%);opacity:0}.adv button.o::before{opacity:1}.adv button u{position:absolute;inset:0;background:url(a/advent.webp);transform-origin:left;transition:transform .45s;backface-visibility:hidden}.adv button.o u{transform:rotateY(-118deg)}.adv button svg{position:absolute;inset:14%;width:72%;height:72%;opacity:0}.adv button.o svg{opacity:1}
+.bells{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2vw,16px);margin:14px 0}.bells button{width:19%;max-width:92px}.bells svg{width:100%;transform-origin:50% 0;overflow:visible}.bells button.r svg{animation:rg .5s}@keyframes rg{20%{transform:rotate(16deg)}50%{transform:rotate(-12deg)}80%{transform:rotate(6deg)}}
+.dial{position:relative;width:min(74vw,46vh,340px);aspect-ratio:1;margin:12px auto;background:url(a/dial.jpg) center/cover;border-radius:50%;box-shadow:0 0 0 8px #3a2413,0 20px 50px #000}.dial i{position:absolute;left:50%;bottom:50%;background:#120d08;transform-origin:50% 100%}.dial .hh{width:9px;height:24%;margin-left:-4.500px}.dial .mm{width:5px;height:36%;margin-left:-2.500px}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+#pause .in,#jour .in,#opts .in{width:min(92vw,480px);display:grid;gap:12px}#pause h2,#jour h2,#opts h2{font:400 34px 'Song Myung'}#jour .in button.d{text-align:left;padding:8px 14px;border-bottom:1px solid rgba(236,228,212,.18)}
+label.o{display:grid;grid-template-columns:7em 1fr;align-items:center;gap:14px;min-height:44px}input[type=range]{width:100%;accent-color:var(--red)}
+#black{position:fixed;inset:0;z-index:30;background:#030304;display:grid;place-items:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .8s;padding:24px}#black.on{opacity:1;pointer-events:auto}#black div{max-width:34em;font-size:clamp(18px,2.500vw,23px);line-height:1.9;opacity:0;transition:opacity .9s}#black div.on{opacity:1}#black div b{font:400 clamp(34px,6vw,64px)/1.3 'Song Myung';display:block}#black.w{background:#e9edf3;color:#20242c}
+#lerr{max-width:34em;margin:12px 0 0;color:#f0a08c;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+#skip{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:31;display:none;color:#8f8678;padding:6px 14px}
+#cred{font-size:14.500px;line-height:1.75;text-align:left;color:#b9ae9b;max-height:60vh;overflow:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<div id="doc" class="lay panel"></div><div id="puz" class="lay panel"></div>
+<div id="jour" class="lay panel"></div>
+<div id="pause" class="lay panel"><div class="in"><h2>멈춤</h2><button class="b" id="pR">계속하기</button><button class="b" id="pL">마지막 지점부터</button><button class="b" id="pO">설정</button><button class="b" id="pT">처음 화면</button>
+<p style="color:#a49a88;font-size:15px" id="help"></p></div></div>
+<div id="opts" class="lay panel"><div class="in"><h2>설정</h2><label class="o">시점 감도<input type="range" id="oS" min=".3" max="2.200" step=".05"></label><label class="o">소리<input type="range" id="oV" min="0" max="1" step=".05"></label><label class="o">밝기<input type="range" id="oB" min=".7" max="1.800" step=".05"></label><label class="o">화질<input type="range" id="oQ" min=".5" max="1.250" step=".05"></label><div id="cred"></div><button class="b" id="oX">닫기</button></div></div>
+<div id="black"><div></div></div><button id="skip">건너뛰기</button>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js","three/addons/":"./lib/"}}</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
