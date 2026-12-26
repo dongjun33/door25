@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>하교시각 下校時刻</title>
-<meta name="claude:search" content="1인칭 3D 공포 게임. 1985년 여름, 한밤의 일본 고등학교에서 콧쿠리상(분신사바) 의식을 하던 네 학생 중 혼자 남아 귀신 선생님을 피해 학교를 탈출한다. 탈출 방법과 엔딩이 여러 개이며 PC와 휴대폰에서 플레이한다. 달빛과 비상구등이 비치는 어두운 복도, 쇼와 시대 학교 분위기.">
+<meta name="claude:search" content="1인칭 3D 공포 게임. 1985년 여름, 한밤의 일본 고등학교에서 콧쿠리상(분신사바) 의식을 하던 네 학생 중 혼자 남아 귀신 선생님을 피해 학교를 탈출한다. 친구들의 흔적을 따라 탈출 방법과 다섯 가지 엔딩을 찾고 엔딩 출석부를 채우며 PC와 휴대폰에서 플레이한다. 달빛과 비상구등이 비치는 어두운 복도, 쇼와 시대 학교 분위기.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Yuji+Syuku&display=swap">
@@ -17,13 +17,15 @@
 <nav id="acts"><button id="bFl" aria-label="손전등"><svg viewBox="0 0 24 24"><path d="M8 3h8v4l-2 3v11h-4V10L8 7zM8 7h8M12 13v2"/></svg></button><button id="bCr" aria-label="앉기"><svg viewBox="0 0 24 24"><circle cx="10" cy="5" r="2"/><path d="M10 8v5h5l1 6M10 13l-3 3v4M10 10l5 1"/></svg></button><button id="bRun" aria-label="달리기"><svg viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M14 7l-4 5 4 3-2 6M10 12l-5 1M14 8l4 4M10 15l-4 5"/></svg></button></nav>
 <section id="loading"><p class="jp">下校時刻</p><div id="track"><i id="bar"></i></div><p id="load">학교 문을 여는 중… <b id="pct">0%</b></p></section>
 <section id="title"><header><h1>下校時刻</h1><h2>하교시각</h2><p>쇼와 60년, 여름. 아직 돌아가지 않은 학생이 있다.</p></header>
-  <div id="menu"><button id="bStart">시작한다</button><button id="bSkip" hidden>의식 건너뛰기</button><button id="sD"></button><button id="sQ"></button><small id="qHint" hidden>화질은 새로고침하면 적용됩니다</small>
+  <div id="menu"><button id="bStart">시작한다</button><button id="bSkip" hidden>의식과 연습 건너뛰기</button><button id="bAl"></button><button id="sD"></button><button id="sQ"></button><small id="qHint" hidden>화질은 새로고침하면 적용됩니다</small>
   <label>시점 감도<input type="range" id="sSens" min=".3" max="2.5" step=".05"></label><label>음량<input type="range" id="sVol" min="0" max="1" step=".02"></label></div>
-  <footer><div id="ends"></div><p>이어폰을 끼고, 불을 끄고. 갑작스러운 소리와 번쩍이는 빛이 나옵니다.</p><p id="rot">휴대폰은 가로로 돌리면 더 잘 보입니다.</p><p>에셋: Poly Haven · ambientCG · OpenGameArt (CC0), Microsoft Rocketbox (MIT)</p></footer></section>
+  <footer><p>이어폰을 끼고, 불을 끄고. 갑작스러운 소리와 번쩍이는 빛이 나옵니다.</p><p id="rot">휴대폰은 가로로 돌리면 더 잘 보입니다.</p><p>에셋: Poly Haven · ambientCG · OpenGameArt (CC0), Microsoft Rocketbox (MIT)</p></footer></section>
 <section id="note"><article><h3 id="noteT"></h3><pre id="noteB"></pre><button id="noteX">덮는다</button></article></section>
-<section id="book"><article><header><h3>수첩</h3><span id="bkClock"></span></header><h4>소지품</h4><div id="bkItems"></div><h4>돌아가는 방법</h4><div id="bkRoutes"></div><button id="bookX">덮는다</button></article></section>
+<section id="book"><article><header><h3>수첩</h3><span id="bkClock"></span></header><div id="bkG"><small>지금 할 일</small><b id="bkGoal"></b><span id="bkHint" hidden></span></div><h4>소지품</h4><div id="bkItems"></div><h4>알아낸 것</h4><div id="bkRoutes"></div><div id="bkBlk"><h4>막힌 곳</h4><div id="bkBlocks"></div></div><button id="bookX">덮는다</button></article></section>
 <section id="choice"><div><p id="choiceT"></p><div id="choiceB"></div></div></section>
+<section id="dial"><div><p>방송 시각</p><div class="dl"><div><button id="dlHu" aria-label="시 올리기">▲</button><b id="dlH">2</b><button id="dlHd" aria-label="시 내리기">▼</button></div><i>:</i><div><button id="dlMu" aria-label="분 올리기">▲</button><b id="dlM">45</b><button id="dlMd" aria-label="분 내리기">▼</button></div></div><div class="dr"><button id="dlX">그만둔다</button><button id="dlOk">재생</button></div></div></section>
+<section id="album"><article><header><h3>엔딩 출석부</h3><span id="abN"></span></header><div id="abL"></div><div id="abD" hidden><img id="abI" alt=""><h3 id="abT"></h3><small id="abW"></small><pre id="abB"></pre><p id="abH"></p></div><button id="abX">덮는다</button></article></section>
 <section id="pause"><div><h3>잠시 멈춤</h3><button id="pResume">계속한다</button><button id="pQuit">처음으로</button><label>시점 감도<input type="range" id="sSens2" min=".3" max="2.5" step=".05"></label><label>음량<input type="range" id="sVol2" min="0" max="1" step=".02"></label></div></section>
-<section id="end"><p id="endC"></p><h1 id="endJ"></h1><h2 id="endN"></h2><p id="endK"></p><button id="endB">처음으로</button></section>
+<section id="end"><p id="endC"></p><h1 id="endJ"></h1><h2 id="endN"></h2><p id="endH"></p><p id="endK"></p><div class="dr"><button id="endA">엔딩 출석부</button><button id="endB">처음으로</button></div></section>
 <script type="module" src="./js/game.js"></script>
 </body></html>

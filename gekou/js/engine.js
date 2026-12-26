@@ -68,7 +68,7 @@ export class Engine {
   }
   async load(base, onp) {
     await this.packs(base, onp); const J = async u => this.json(u), B = async u => this.file(u);
-    const W = this.W = await J('mdl/world.json'); let bin, probe;
+    const W = this.W = await J('mdl/world.json'), X = await J('mdl/extra.json'); Object.assign(W.mats, X.mats); Object.assign(W.dyn, X.dyn); let bin, probe;
     const files = new Set(['lm0.jpg', 'lm1.jpg', 'bb1.jpg', 'bb2.jpg', 'bb3.jpg', 'gh_strand.png']);
     for (const m of Object.values(W.mats)) for (const k of 'dnr') if (m[k]) files.add(m[k]);
     for (const c of ['gh', 'f1', 'm1', 'm2']) { files.add(c + '_head.jpg'); files.add(c + '_body.jpg'); files.add(c + '_body_n.jpg'); files.add(c + '_head_n.jpg'); if (c != 'm2') files.add(c + '_opac.png'); }
@@ -79,7 +79,7 @@ export class Engine {
     if (this.extraTasks) tasks.push(...this.extraTasks);
     let i = 0; const run = async () => { while (i < tasks.length) { const t = tasks[i++]; await t(); } };
     await Promise.all(Array.from({ length: 10 }, run));
-    this.PB = new Uint8Array(probe); this.build(bin); this.buildSky(); this.buildChars(); this.file = null; this.sheets = null;
+    this.PB = new Uint8Array(probe); this.build(bin); this.build(await B('mdl/extra.bin'), X.meshes); this.buildSky(); this.buildChars(); this.file = null; this.sheets = null;
   }
   sheet(base, f) { // one JPEG holds colour | normal | AO-rough-metal of a material
     const S = this.sheets = this.sheets || {}; if (S[f]) return S[f]; return S[f] = (async () => { let b; for (let t = 0; ; t++) { try { const r = await fetch(base + 'tex/' + f); if (!r.ok) throw Error(f + ' ' + r.status); b = await r.blob(); break; } catch (e) { if (t >= 2) throw e; } } this.tick(this.I.img[f]); const u = URL.createObjectURL(b); return new Promise((ok, no) => { const im = new Image(); im.onload = () => { ok(im); setTimeout(() => URL.revokeObjectURL(u), 9e3); }; im.onerror = () => no(Error('image ' + f)); im.src = u; }); })();
@@ -137,9 +137,9 @@ export class Engine {
     };
     M.customProgramCacheKey = () => kind + (grunge ? 'g' : '');
   }
-  build(bin) {
+  build(bin, meshes = this.W.meshes) {
     const W = this.W, g8 = new Uint8Array(bin);
-    for (const m of W.meshes) {
+    for (const m of meshes) {
       const n = m.n, q = new Uint16Array(bin, m.p, n * 3), P = new Float32Array(n * 3), N = new Int8Array(bin.slice(m.nn, m.nn + n * 3)), uq = new Uint16Array(bin, m.uv, n * 2), U = new Float32Array(n * 2), N4 = new Int8Array(n * 4);
       const s = m.sc / 65535; for (let i = 0; i < n; i++) { for (let c = 0; c < 3; c++) { P[i * 3 + c] = q[i * 3 + c] * s + m.mn[c]; N4[i * 4 + c] = N[i * 3 + c]; } U[i * 2] = uq[i * 2] / 65535 * m.us[0] + m.u0[0]; U[i * 2 + 1] = uq[i * 2 + 1] / 65535 * m.us[1] + m.u0[1]; }
       const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(N4, 4, true)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2));
