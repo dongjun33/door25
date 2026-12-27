@@ -66,6 +66,36 @@ def collar(m,mat,cz,rx,ry,cy,h=.036,open_=.52,uv=(.40,.12)):
     return add(m,V,F,UV,mat,lambda v:{'Bip01 Spine2':.7,'Bip01 Neck':.3})
 def join(m,*o):
     n=m.data.materials[:]; select(m,*o); bpy.context.view_layer.objects.active=m; bpy.ops.object.join()
+NRM=[]
+def wrist(me,P,b,h):
+    # 바탕 모델은 긴소매라 손목에 접힌 소맷단이 남아 있다. 접힌 고리들을 팔뚝에서 손까지 차례로 펴서 매끈하게 잇는다
+    L=np.linalg.norm(h-b); d=(h-b)/L; u=np.cross(d,[0,1,0]); u/=np.linalg.norm(u); w=np.cross(d,u); Q=co(me); key={}; g=np.array([key.setdefault(tuple(np.round(q,5)),len(key)) for q in Q]); n=len(key); X=np.zeros((n,3)); X[g]=P
+    E=[set() for _ in range(n)]
+    for e in me.edges: i,j=g[e.vertices[0]],g[e.vertices[1]]; E[i].add(j); E[j].add(i)
+    t=(X-b)@d/L; q=np.stack([(X-b)@u,(X-b)@w],1); r=np.linalg.norm(q,axis=1); R=[np.where((t>.78)&(t<.88)&(r<.05))[0]]; seen=set(R[0])
+    for k in range(5): nx=sorted(i for i in {j for i in R[-1] for j in E[i]}-seen if t[i]>.88); seen|=set(nx); R.append(np.array(nx))
+    print('wrist',[len(x) for x in R]); mid=lambda i:(q[i].max(0)+q[i].min(0))/2
+    def shape(i):
+        c=mid(i); v=q[i]-c; a=np.arctan2(v[:,1],v[:,0]); o=np.argsort(a); return c,lambda x:np.interp(x,a[o],np.hypot(*v[o].T),period=2*math.pi)
+    c0,f0=shape(R[0]); c1,f1=shape(R[5]); t1=t[R[5]].mean(); a1=np.arctan2(*(q[R[5]]-c1).T[::-1]); o1=np.argsort(a1); tE=lambda x:np.interp(x,a1[o1],t[R[5]][o1],period=2*math.pi)
+    for k,z in zip((1,2,3,4),(.24,.48,.70,.88)):
+        i=R[k]; v=q[i]-mid(i); a=np.arctan2(v[:,1],v[:,0]); rr=f0(a)*(1-z)+f1(a)*z; c=c0*(1-z)+c1*z; tt=.825*(1-z)+tE(a)*z; X[i]=b+(tt*L)[:,None]*d+(c[0]+np.cos(a)*rr)[:,None]*u+(c[1]+np.sin(a)*rr)[:,None]*w
+    P[:]=X[g]
+    # 접혀 있던 안쪽은 그림이 어두우니 바로 옆 살갗 한 점의 색을 쓴다
+    fold={i for k in(2,3,4) for i in R[k]}; A=set(R[1]); UL=me.uv_layers.active.data; F=[[l for l in p.loop_indices] for p in me.polygons]; vg=lambda l:g[me.loops[l].vertex_index]
+    ref=np.median([UL[l].uv[:] for f in F if not any(vg(l) in fold for l in f) for l in f if vg(l) in set(R[0])],axis=0); c=[UL[l].uv[:] for f in F if not any(vg(l) in fold for l in f) for l in f if vg(l) in A]; ref=np.array(min(c,key=lambda q:abs(q[0]-ref[0])+abs(q[1]-ref[1]))); ref=ref+(np.median([UL[l].uv[:] for f in F for l in f if vg(l) in set(R[0])],axis=0)-ref)*.25
+    for f in F:
+        if any(vg(l) in fold for l in f):
+            for l in f: UL[l].uv=ref
+    # 저장돼 있던 옛 법선도 새 모양에 맞춘다
+    ring={i for k in range(1,6) for i in R[k]}; fn=np.zeros((n,3))
+    for p in me.polygons:
+        v=[g[i] for i in p.vertices]; a=np.cross(X[v[1]]-X[v[0]],X[v[2]]-X[v[0]])
+        for i in v: fn[i]+=a
+    fn/=np.linalg.norm(fn,axis=1)[:,None]+1e-12; cn=np.zeros(len(me.loops)*3); me.corner_normals.foreach_get('vector',cn); cn=cn.reshape(-1,3)
+    for l in range(len(me.loops)):
+        if vg(l) in ring: cn[l]=fn[vg(l)]
+    NRM.append(cn)
 def boy(name,src,hair_in,body_n,**k):
     arm,m=prep(src,{'BrowInnerUp':.35,**k.get('mood',{})}); uv,mi=vuv(m); names=[x.name for x in m.data.materials]; hi=[i for i,n in enumerate(names) if 'head' in n][0]; bi=1-hi; me=m.data; P=co(me); nn=np.zeros(len(P)*3); me.vertices.foreach_get('normal',nn); nn=nn.reshape(-1,3)
     hm=np.load(f'{PT}{name}_hair.npy'); w=samp(hm[...,None],uv)[:,0]*(mi==hi)*(P[:,2]>P[mi==hi][:,2].max()-.20); P-=nn*(hair_in*w)[:,None]
@@ -75,7 +105,12 @@ def boy(name,src,hair_in,body_n,**k):
     if k.get('slim_arm'): # 걷은 소매 아래 팔뚝을 가늘게
         for s in 'LR':
             a,b=[np.array(arm.data.bones[f'Bip01 {s} {q}'].head_local) for q in('Forearm','Hand')]; d=(b-a)/np.linalg.norm(b-a); t=(P-a)@d; L=np.linalg.norm(b-a); q=a+t[:,None]*d; near=(np.linalg.norm(P-q,axis=1)<.09)&(mi==bi); y=1-uv[:,1]; k0=np.clip((y-k['slim_arm'])/.012,0,1)*(y<.86)*near*(np.abs(uv[:,0]-.5)>.17); P=P+(q-P)*(.24*k0)[:,None]
-    setco(me,P); n0=f'{RB}/{src}/'; pre={'Male_Child_01':'cm001','Male_Child_02':'cm012'}[src]
+    if src=='Male_Child_01':
+        for s in 'LR': wrist(me,P,*[np.array(arm.data.bones[f'Bip01 {s} {q}'].head_local) for q in('Forearm','Hand')])
+    setco(me,P)
+    if NRM: # 두 손목의 새 법선을 합친다
+        o=np.zeros(len(me.loops)*3); me.corner_normals.foreach_get('vector',o); o=o.reshape(-1,3); d0=np.abs(NRM[0]-NRM[1]).sum(1)>1e-6; vi=np.array([l.vertex_index for l in me.loops]); left=P[vi][:,0]>0; o[d0&left]=NRM[0][d0&left]; o[d0&~left]=NRM[1][d0&~left]; me.normals_split_custom_set(o)
+    n0=f'{RB}/{src}/'; pre={'Male_Child_01':'cm001','Male_Child_02':'cm012'}[src]
     newmat(m,hi,name+'_head',PT+name+'_head.png',small(n0+pre+'_head_normal.tga',f'{PT}{name}_hn.png',512),rough=.62); bm=newmat(m,bi,name+'_body',PT+name+'_body.png',small(n0+pre+'_body_normal.tga',f'{PT}{name}_bn.png',512),rough=.85)
     N=np.array(arm.data.bones['Bip01 Neck'].head_local); o=[collar(m,bm,N[2]+k.get('cz',-.020),k.get('crx',.064),k.get('cry',.066),N[1]+k.get('cy',-.004),uv=(.40,.30))]
     if k.get('glasses'):
