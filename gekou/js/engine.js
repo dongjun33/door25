@@ -193,7 +193,7 @@ export class Engine {
   buildChars() {
     for (const [c, tag] of [['ghost', 'gh'], ['f1', 'f1'], ['m1', 'm1'], ['m2', 'm2']]) {
       const g = this.chars[c], root = new THREE.Group(); root.add(g.scene); g.root = root; const ms = []; g.scene.traverse(o => { if (o.isMesh) { o.material = this.charMat(tag, o.material.name); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; ms.push(o.material); } });
-      g.mats = ms; g.mixer = new THREE.AnimationMixer(g.scene); g.act = {}; for (const a of g.animations) g.act[a.name] = g.mixer.clipAction(a); root.visible = false; this.scene.add(root);
+      g.mats = ms; g.mixer = new THREE.AnimationMixer(g.scene); g.act = {}; for (const a of g.animations) { if (/^(limp|run|walk)$/.test(a.name)) for (const t of a.tracks) if (/Pelvis\.position$/.test(t.name)) for (let i = 0; i < t.values.length; i += 3) t.values[i] = 0; /* the game moves her; the clip must walk on the spot */ g.act[a.name] = g.mixer.clipAction(a); } root.visible = false; this.scene.add(root);
       g.bones = {}; g.scene.traverse(o => { if (o.isBone) g.bones[o.name] = o; });
     }
   }
