@@ -7,7 +7,7 @@ import numpy as np
 SRC, OUT = sys.argv[1], sys.argv[2]
 ks = ''.join(bytes([a, b]).decode('euc-kr') for a in range(0xB0, 0xC9) for b in range(0xA1, 0xFF))
 asc = ''.join(map(chr, range(32, 127))) + '…—·“”‘’「」〈〉×→←、。？！'
-txt = ''.join(open(p, encoding='utf8').read() for p in glob.glob(OUT + '/../data/*.json') + glob.glob(OUT + '/../src/**/*.js', recursive=True))
+txt = ''.join(open(p, encoding='utf8').read() for p in glob.glob(OUT + '/../data/*.json') + glob.glob(OUT + '/../src/**/*.js', recursive=True) + [OUT + '/../index.html'])
 han = ''.join(sorted(set(c for c in txt if '가' <= c <= '힣')))
 def sub(src, dst, chars):
     o = subset.Options(); o.flavor = 'woff2'; o.layout_features = ['kern', 'liga']; o.hinting = False; f = subset.load_font(f'{SRC}/{src}.ttf', o); s = subset.Subsetter(o); s.populate(text=''.join(set(chars))); s.subset(f); subset.save_font(f, f'{OUT}/font/{dst}.woff2', o); print(dst, os.path.getsize(f'{OUT}/font/{dst}.woff2'))
