@@ -17,7 +17,7 @@
 ## 출처
 
 - 모델, 재질, 효과음은 직접 만들었습니다.
-- 목소리: 실제 성우가 아니라 AI 음성 합성입니다. Supertonic 3(Supertone Inc., 모델 라이선스 [OpenRAIL-M](https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE))로 만든 뒤 방송 스피커, 전화, 문 너머 소리로 가공했습니다.
+- 목소리: 실제 성우가 아니라 AI 음성 합성입니다. Qwen3-TTS 1.7B(Alibaba Qwen, [Apache-2.0](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base))로 만든 뒤 방송 스피커, 전화, 문 너머 소리로 가공했습니다.
 - 음악: 〈즐거운 나의 집〉(H. Bishop), 〈엘리제를 위하여〉(L. v. Beethoven)를 새로 합성했습니다. 두 곡 모두 저작권이 소멸했습니다.
 - 3D 엔진: three.js (MIT, `lib/`에 포함)
 - 글꼴: 송명, 나눔고딕, 나눔명조 등 구글 폰트의 한글 글꼴 (SIL OFL)
