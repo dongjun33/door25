@@ -16,9 +16,9 @@
 - [x] 1 설계와 데이터
 - [x] 2 회색 상자로 혼자 완주
 - [x] 3 모델 제작 (칸칸다라, 숲, 사당, 할머니 집, 교실, 인물 7, 트럭)
-- [ ] 4 조명, 소리, 연출 (소리·연출은 들어감, 장면별 마무리 점검 중)
-- [ ] 5 AI 친구, 난이도
-- [ ] 6 파티 (연결·대기실·이탈 처리 됨, 로컬 중계로 2인·3인 완주 확인. 실제 공개 중계는 이 환경에서 막혀 미확인)
+- [x] 4 조명, 소리, 연출
+- [x] 5 AI 친구, 난이도 (자동 플레이 15가지 상황 통과)
+- [x] 6 파티 (연결, 대기실, 이탈, 전멸, 대기실로 돌아가기. 로컬 중계로 확인. 실제 공개 중계는 작업 환경에서 막혀 미확인)
 - [ ] 7 최적화, 점검, 배포
 
 ## 파일 지도
@@ -26,8 +26,13 @@
 - `src/sim/` — `sim.js`(진행 대본), `monster.js`, `friend.js`, `bot.js`(시험용 자동 플레이어)
 - `src/client/gfx.js` 재질·그림자·안개·후처리, `mood.js` 구간별 색, `forest.js`·`stage.js`·`house.js`·`classroom.js` 장소, `kk.js` 괴물 움직임, `human.js` 사람 움직임
 - `tools/blender/*.py` 모델 제작, `tools/opt.mjs` GLB 줄이기, `tools/snd.py` 소리 합성, `tools/fonts.py` 글꼴 줄이기(대사를 고치면 다시 돌린다), `tools/map/gen_map.mjs` 맵 생성
-- 시험: `tools/test/all.sh [판 수]`(화면 없이 규칙 전체), `tools/test/party.cjs`(브라우저 여러 개 파티), 주소 뒤 `?auto=A&from=night2&steps=2&q=0`(A·B·C·D 자동 플레이)
+- `models/` — 압축하지 않은 GLB 원본(로블록스로 옮길 때 쓴다). 게임은 읽지 않는다
+- 시험: `tools/test/all.sh [판 수]`(화면 없이 규칙 전체), `tools/test/solo.cjs`(브라우저에서 혼자 하기 완주), `tools/test/party.cjs`(브라우저 여러 개 파티), 주소 뒤 `?auto=A&from=night2&steps=2&q=0`(A·B·C·D 자동 플레이)
 
 ## 기록
 - 그림자를 그린 뒤 사람 재질이 돌아오지 않아 새하얗게 보이던 오류를 고침(gfx.js `shadow`).
 - 엿보는 나무는 사람·친구·사당에 가리지 않는 신목 가운데서 고른다(sim.js `peekTree`).
+- 마을 어른 둘은 서양인처럼 보이던 모델을 바꿨다(man1 = Male_Adult_14 + Business_Male_02 얼굴, man2 = Gardener_Male_01 + Male_Adult_10 얼굴).
+- 방울이 전체 삼각형의 60%였다. 9m 안에서만 제 모양으로 그리고 멀면 간단한 공으로 바꾼다(stage.js). 낮은 화질 기준 59만 → 19만.
+- 손전등은 `gripTorch`(human.js)가 손가락을 감아 쥐게 한다. 두 소년의 손목은 원본의 긴소매 단이 접혀 있어 `wrist`(people.py)로 편다.
+- 괴물 눈 화면에서는 움직이는 사람과 불빛이 희미하게 빛난다(game.js `life`).
