@@ -7,7 +7,7 @@ export const Q = [ // 화질 3단계
   { name: '높음', px: 1, max: 2, msaa: 4, near: 21, far: 78, cover: 24, dens: 1, flSh: 1024, sunSh: 2048, vol: .5, steps: 18, nm: 60, bloom: 1 }];
 const V3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), C3 = (r, g, b) => new T.Color(r, g, b);
 export const U = { // 모든 재질이 함께 쓰는 값
-  uTime: { value: 0 }, uSky: { value: C3(.1, .1, .1) }, uGnd: { value: C3(.05, .05, .05) }, uSunD: { value: V3(0, 1, 0) }, uSunC: { value: C3(0, 0, 0) }, uShM: { value: new T.Matrix4() }, uShT: { value: null }, uShOn: { value: 0 },
+  uTime: { value: 0 }, uSky: { value: C3(.1, .1, .1) }, uGnd: { value: C3(.05, .05, .05) }, uSkyK: { value: C3(.1, .1, .1) }, uGndK: { value: C3(.05, .05, .05) }, uSunD: { value: V3(0, 1, 0) }, uSunC: { value: C3(0, 0, 0) }, uShM: { value: new T.Matrix4() }, uShT: { value: null }, uShOn: { value: 0 },
   uFogC: { value: C3(.02, .03, .05) }, uFogS: { value: C3(.05, .06, .08) }, uFog: { value: new T.Vector4(.02, .06, 0, 0) }, uWet: { value: .5 }, uWind: { value: .6 },
   uFlP: { value: [V3(), V3(), V3()] }, uFlD: { value: [V3(0, 0, -1), V3(0, 0, -1), V3(0, 0, -1)] }, uFlC: { value: [C3(0, 0, 0), C3(0, 0, 0), C3(0, 0, 0)] }, uFlM: { value: new T.Matrix4() }, uFlT: { value: null }, uFlOn: { value: 0 },
   uPtP: { value: [new T.Vector4(), new T.Vector4(), new T.Vector4(), new T.Vector4()] }, uPtC: { value: [C3(0, 0, 0), C3(0, 0, 0), C3(0, 0, 0), C3(0, 0, 0)] },
