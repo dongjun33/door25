@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>마지막 세대</title>
+<meta name="description" content="철거 전날 밤, 아무도 없어야 할 복도식 아파트를 걷는 1인칭 한국식 리미널 스페이스 공포 게임">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="c" aria-label="게임 화면"></canvas>
+<div id="cross"></div>
+<div id="stick"><i></i></div>
+<div id="tb"><button id="tuse" aria-label="살펴보기">살펴보기</button><button id="tlamp">손전등</button><button id="tphone">휴대폰</button></div>
+<button id="tpause" aria-label="멈춤"><i></i><i></i></button>
+<div id="obj" role="status"></div>
+<div id="prompt"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18"/><circle class="p" cx="22" cy="22" r="18" pathLength="1"/></svg><kbd>E</kbd><span></span></div>
+<div id="think" aria-live="polite"></div>
+<div id="sub" aria-live="polite"></div>
+<div id="hint"></div>
+<div id="mini"></div>
+<div id="card"></div>
+<div id="rule"></div>
+<div id="paper"><div></div><p>닫기</p></div>
+<div id="phone"><section><header><b id="phtime">02:47</b><span>신호 없음</span></header><h3>지금 할 일</h3><p id="phobj"></p><div id="phrules"></div><ol id="phtext"><li>104동에는 4층이 없습니다. 승강기에 4층 단추가 보이면 누르지 마십시오.</li><li>복도등이 꺼지면, 다시 켜질 때까지 그 자리에 서 계십시오.</li><li>이불을 쓴 이웃은 미이주 세대입니다. 보고 있는 동안에는 오지 않습니다.</li><li>승강기 거울의 보양재를 떼지 마십시오.</li><li>관리사무소는 새벽 2시 이후 방송을 하지 않습니다.</li></ol></section></div>
+
+<div id="load"><div class="led"><i id="lled">1</i></div><p id="ltxt">승강기가 내려오고 있습니다</p></div>
+<main id="title">
+  <div class="tt"><p class="where">한빛아파트 104동</p><h1>마지막 세대</h1><p class="when">철거 전날 밤, 새벽 두 시 사십칠 분</p></div>
+  <nav id="menu"></nav>
+  <p class="warn">이어폰을 권합니다. 깜빡이는 빛과 갑작스러운 소리가 나옵니다.</p>
+</main>
+<div id="sheet"><section>
+  <div id="p-pause" class="pg"><h2>잠시 멈춤</h2><p class="muted" id="where"></p><button data-a="resume">계속하기</button><button data-a="settings">설정</button><button data-a="restart">이 층 다시 시작</button><button data-a="quit">첫 화면으로</button></div>
+  <div id="p-set" class="pg"><h2>설정</h2>
+    <label>시선 감도<input type="range" id="s-sens" min="0.3" max="2.5" step="0.05"></label>
+    <label>소리 크기<input type="range" id="s-vol" min="0" max="1.4" step="0.02"></label>
+    <label>화면 밝기<input type="range" id="s-bri" min="0.75" max="1.6" step="0.01"></label>
+    <label>시야각<input type="range" id="s-fov" min="58" max="88" step="1"></label>
+    <fieldset id="s-q"><legend>화질</legend><button data-q="low">낮음</button><button data-q="mid">중간</button><button data-q="high">높음</button><button data-q="ultra">최고</button></fieldset>
+    <label class="ck"><input type="checkbox" id="s-sub"><span>자막</span></label>
+    <label class="ck"><input type="checkbox" id="s-bob"><span>걸을 때 화면 흔들림</span></label>
+    <button data-a="back">돌아가기</button></div>
+  <div id="p-ch" class="pg"><h2>층 고르기</h2><div id="chs"></div><button data-a="back">돌아가기</button></div>
+  <div id="p-cr" class="pg"><h2>만든 것들</h2>
+    <p>건물과 이불, 빛, 소리, 방송까지 모두 이 게임을 위해 코드로 만들었습니다. 빛은 미리 계산해 벽에 구워 두었고, 이불은 천을 떨어뜨려 본 결과입니다.</p>
+    <dl><dt>음악</dt><dd>베토벤 「엘리제를 위하여」, 비숍 「즐거운 나의 집」</dd><dt>목소리</dt><dd>Supertonic 음성 합성</dd><dt>글꼴</dt><dd>송명, 나눔고딕, 나눔손글씨 펜</dd><dt>그래픽</dt><dd>three.js, Blender Cycles</dd></dl>
+    <p class="muted">한빛아파트와 그 관리사무소는 실제로 없습니다.</p><button data-a="back">돌아가기</button></div>
+</section></div>
+<div id="end"><div><p id="e1"></p><h2 id="e2"></h2><p id="e3"></p><button id="ebtn">첫 화면으로</button></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
