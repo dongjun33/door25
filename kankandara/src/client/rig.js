@@ -1,0 +1,22 @@
+// 뼈대 공용: 방향을 정해 주면 관절을 돌린다. 부모의 회전을 이어받아 비틀림이 적다.
+import * as T from 'three';
+export const v3 = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), qn = () => new T.Quaternion(); const A = v3(), B = v3(), C = v3(), Dv = v3(), Q1 = qn(), Q2 = qn(), I = qn();
+export const ax = (x, y, z, a) => qn().setFromAxisAngle(A.set(x, y, z).normalize(), a); export const eul = (x, y, z, o = 'YXZ') => qn().setFromEuler(new T.Euler(x, y, z, o));
+export class Rig {
+  constructor(gltf, mkMat) { this.root = new T.Group(); this.g = gltf.scene; this.root.add(this.g); this.g.updateMatrixWorld(true); this.b = {}; this.meshes = []; const order = [];
+    this.g.traverse(o => { if (o.isSkinnedMesh) { this.meshes.push(o); o.frustumCulled = false; } if (o.isBone) { const p = v3(), q = qn(), s = v3(); o.matrixWorld.decompose(p, q, s); const e = { o, n: o.name, rp: p, rq: q, d: qn(), p: v3(), f: -1, set: -1, par: null, w: qn() }; this.b[o.name] = e; order.push(e); } }); order.forEach(e => { const p = e.o.parent; e.par = p && this.b[p.name] || null; e.off = e.par ? e.rp.clone().sub(e.par.rp) : e.rp.clone(); if (!e.par) { e.wp = qn(); p.getWorldQuaternion(e.wp).invert(); e.pm = new T.Matrix4().copy(p.matrixWorld).invert(); } }); this.order = order; this.f = 0; this.rp = v3(); this.rq = qn();
+    this.meshes.forEach(m => { m.material = mkMat(m.material); }); this.len = {}; }
+  begin(p, q) { this.f++; this.rp.copy(p || A.set(0, 0, 0)); this.rq.copy(q || I); }
+  // 부모까지 계산해 두고 이 뼈의 자리와 회전을 돌려준다
+  get(n) { const e = typeof n === 'string' ? this.b[n] : n; if (e.f === this.f) return e; e.f = this.f; if (e.par) { const p = this.get(e.par); e.d.copy(p.d); e.p.copy(e.off).applyQuaternion(p.d).add(p.p); } else { e.d.copy(this.rq); e.p.copy(e.rp).applyQuaternion(this.rq).add(this.rp); } return e; }
+  turn(n, q) { const e = this.get(n); e.d.premultiply(q); return e; }              // 캐릭터 공간에서 더 돌린다
+  spin(n, x, y, z) { const e = this.get(n); Q1.setFromEuler(new T.Euler(x, y, z, 'YXZ')); e.d.multiply(Q1); return e; } // 쉬는 자세 축으로 돌린다
+  rest(n, c) { const k = n + c; return this.len[k] ||= (() => { const d = this.b[c].rp.clone().sub(this.b[n].rp), l = d.length(); return { d: d.divideScalar(l), l }; })(); }
+  aim(n, c, dir) { const e = this.get(n), r = this.rest(n, c); A.copy(r.d).applyQuaternion(e.d); Q1.setFromUnitVectors(A, B.copy(dir).normalize()); e.d.premultiply(Q1); return e; }
+  ik(u, l, h, t, pole, k = .985) { const e = this.get(u), a = this.rest(u, l).l, b = this.rest(l, h).l; C.copy(t).sub(e.p); let d = C.length(); const m = (a + b) * k; if (d < 1e-4) { C.set(0, -1, 0); d = 1e-3; } C.divideScalar(d); d = Math.min(m, Math.max(Math.abs(a - b) + .02, d)); const co = Math.min(1, Math.max(-1, (a * a + d * d - b * b) / (2 * a * d))), si = Math.sqrt(1 - co * co); Dv.copy(pole).addScaledVector(C, -pole.dot(C)); if (Dv.lengthSq() < 1e-6) Dv.set(0, 0, 1).addScaledVector(C, -C.z); Dv.normalize(); const el = C.clone().multiplyScalar(a * co).addScaledVector(Dv, a * si).add(e.p), end = C.clone().multiplyScalar(d).add(e.p); this.aim(u, l, el.clone().sub(e.p)); const f = this.get(l); this.aim(l, h, end.sub(f.p)); return d; }
+  commit() { for (const e of this.order) { this.get(e); e.w.copy(e.d).multiply(e.rq); if (e.par) e.o.quaternion.copy(Q2.copy(e.par.w).invert()).multiply(e.w); else { e.o.quaternion.copy(e.wp).multiply(e.w); e.o.position.copy(e.p).applyMatrix4(e.pm); } } }
+  at(n, out) { return out.copy(this.get(n).p).applyMatrix4(this.root.matrixWorld); }
+}
+// 머리카락, 옷자락 같은 매달린 것
+export class Spring { constructor(rig, bones, len, stiff = 22, damp = 5, grav = 5) { this.r = rig; this.b = bones.map(n => ({ n, p: null, v: v3() })); this.L = len; this.k = stiff; this.d = damp; this.g = grav; }
+  step(dt, wind = null) { dt = Math.min(dt, .033); for (const s of this.b) { const e = this.r.get(s.n), dn = (this.r.dn ||= {})[s.n] ||= v3(0, -1, 0).applyQuaternion(this.r.b[s.n].rq.clone().invert()).applyQuaternion(this.r.b[s.n].rq); const t = dn.clone().applyQuaternion(e.d).multiplyScalar(this.L).add(e.p); if (!s.p || s.p.distanceToSquared(e.p) > 9) { s.p = t.clone(); s.v.set(0, 0, 0); } A.copy(t).sub(s.p).multiplyScalar(this.k); s.v.addScaledVector(A, dt); s.v.y -= this.g * dt; if (wind) s.v.addScaledVector(wind, dt); s.v.multiplyScalar(Math.exp(-this.d * dt)); s.p.addScaledVector(s.v, dt); A.copy(s.p).sub(e.p); const l = A.length() || 1; A.divideScalar(l); s.p.copy(e.p).addScaledVector(A, this.L); B.copy(dn).applyQuaternion(e.d); Q1.setFromUnitVectors(B, A); e.d.premultiply(Q1); } } }

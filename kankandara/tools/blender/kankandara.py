@@ -132,12 +132,22 @@ def body():
             bmesh.ops.holes_fill(bm,edges=[e for e in bm.edges if e.is_boundary]); bmesh.ops.recalc_face_normals(bm,faces=bm.faces); bm.to_mesh(a.data); bm.free(); arms.append(a)
     # 합치기: 불리언 합집합 뒤 이음새를 부드럽게
     n0=len(base.data.vertices); okc=0
+    # 불리언은 가중치를 어긋나게 옮긴다. 원래 정점의 가중치를 자리로 찾아 되살린다
+    SRC=[]; 
+    for ob in [base,*arms]:
+        nm={g.index:g.name for g in ob.vertex_groups}; SRC+=[(v.co.copy(),{nm[g.group]:g.weight for g in v.groups}) for v in ob.data.vertices]
+    from mathutils.kdtree import KDTree; kd=KDTree(len(SRC)); [kd.insert(c,i) for i,(c,_) in enumerate(SRC)]; kd.balance()
     for a in arms:
         m=base.modifiers.new('u','BOOLEAN'); m.operation='UNION'; m.object=a; m.solver='EXACT'; m.use_self=False; select(base); before=len(base.data.polygons)
         me0=base.data.copy(); bpy.ops.object.modifier_apply(modifier='u')
         if len(base.data.polygons)<before*.9 or len(base.data.polygons)<before+len(a.data.polygons)*.5: base.data=me0; print('union 실패 -> 붙임',a.name); select(base,a); bpy.ops.object.join()
         else: okc+=1; bpy.data.objects.remove(a)
     print('union',okc,'verts',n0,'->',len(base.data.vertices))
+    base.vertex_groups.clear(); [base.vertex_groups.new(name=n) for n in ALLB]; far=0
+    for v in base.data.vertices:
+        _,i,d=kd.find(v.co); far=max(far,d)
+        for n,x in (SRC[i][1] or {'Spine2':1}).items(): base.vertex_groups[n].add([v.index],x,'REPLACE')
+    print('가중치 되살림, 가장 먼 거리',round(far,4))
     # 이음새 매끈하게: 소켓 둘레 정점만 여러 번 라플라시안
     bm=bmesh.new(); bm.from_mesh(base.data); bmesh.ops.remove_doubles(bm,verts=bm.verts,dist=.0004); socks=[JO[f'{s}{k}UpperArm'] for s in 'LR' for k in(2,3)]
     dl=bm.verts.layers.deform.active; gi={g.name:g.index for g in base.vertex_groups}
