@@ -113,7 +113,21 @@ def man(name,src,q):
     arm,m=prep(src); nm=[x.name for x in m.data.materials]
     for i,n in enumerate(nm): kd='head' if 'head' in n else 'body'; newmat(m,i,f'{name}_{kd}',f'{PT}{name}_{kd}.png',small(f'{RB}/{src}/{q}_{kd}_normal.tga',f'{PT}{name}_{kd}n.png',256),rough=.8)
     dropbones(arm,m,['L Finger02','L Finger12','L Finger22','L Finger32','L Finger42','R Finger02','R Finger12','R Finger22','R Finger32','R Finger42']); return arm,m
-B={'susumu':lambda:boy('susumu','Male_Child_01',.013,1,slim_arm=.602,face=(1.0,1.0,1.02),mood={'BrowDownLeft':.35,'BrowDownRight':.35}),'hiroshi':lambda:boy('hiroshi','Male_Child_01',.012,1,slim_arm=.722,face=(.945,.98,1.0),jaw=-.10,glasses=1,mood={'BrowInnerUp':.7}),'yutaka':lambda:boy('yutaka','Male_Child_02',.0,1,cz=-.034,crx=.078,cry=.080,face=(1.05,1.0,.985),jaw=.07,mood={'MouthSmileLeft':.12,'MouthSmileRight':.12}),'fumi':fumi,'mother':mother,'man1':lambda:man('man1','Male_Adult_14','m012'),'man2':lambda:man('man2','Male_Adult_13','m010')}
+def yutaka():
+    # 몸은 child_02(반팔, 반바지), 얼굴은 child_01을 둥글게 다듬어 얹는다
+    n='yutaka'; arm,m=prep('Male_Child_02'); arm2,m2=prep('Male_Child_01',{'BrowInnerUp':.30,'MouthSmileLeft':.16,'MouthSmileRight':.10,'BrowOuterUpLeft':.25,'BrowOuterUpRight':.25})
+    def keep(m,t):
+        ids=[i for i,x in enumerate(m.data.materials) if t in x.name]; bm=bmesh.new(); bm.from_mesh(m.data); bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index not in ids],context='FACES'); bm.to_mesh(m.data); bm.free(); return ids[0]
+    bi=keep(m,'body'); hi=keep(m2,'head'); nb=lambda a,q:np.array(a.data.bones['Bip01 '+q].head_local); sc=1.015; P=co(m2.data); uv,_=vuv(m2); nn=np.zeros(len(P)*3); m2.data.vertices.foreach_get('normal',nn); nn=nn.reshape(-1,3); hm=np.load(f'{PT}{n}_hair.npy'); w=samp(hm[...,None],uv)[:,0]*(P[:,2]>P[:,2].max()-.20); P-=nn*(.0145*w)[:,None]
+    H=nb(arm2,'Head'); c=np.array([0,H[1],H[2]+.09]); hd=P[:,2]>H[2]-.02; P[hd]=c+(P[hd]-c)*np.array([1.045,1.0,.955]); t=np.clip((c[2]-.01-P[:,2])/.09,0,1)*hd; P[:,0]*=1+.10*t*(np.abs(P[:,0])>.012); ch=np.exp(-((P[:,2]-(H[2]+.045))/.022)**2)*np.exp(-((np.abs(P[:,0])-.043)/.02)**2)*(P[:,1]<H[1]-.03); P[:,0]*=1+.07*ch; P[:,1]-=.003*ch
+    P=nb(arm,'Head')+(P-H)*sc; setco(m2.data,P)
+    # 목 아래 테두리를 옷깃 속까지 늘인다
+    b=bmesh.new(); b.from_mesh(m2.data); Nk=nb(arm,'Neck'); ed=[e for e in b.edges if e.is_boundary and all(v.co.z<Nk[2]+.045 for v in e.verts)]; print('neck',Nk,len(ed),P[:,2].min()); r=bmesh.ops.extrude_edge_only(b,edges=ed); vs={v for v in r['geom'] if isinstance(v,bmesh.types.BMVert)}
+    for v in vs: v.co.x*=1.32; v.co.y=Nk[1]+(v.co.y-Nk[1])*1.25-.012; v.co.z=min(v.co.z,Nk[2]+.02)-.055
+    b.normal_update(); b.to_mesh(m2.data); b.free()
+    newmat(m2,hi,n+'_head',PT+n+'_head.png',small(f'{RB}/Male_Child_01/cm001_head_normal.tga',f'{PT}{n}_hn.png',512),rough=.62); bm=newmat(m,bi,n+'_body',PT+n+'_body.png',small(f'{RB}/Male_Child_02/cm012_body_normal.tga',f'{PT}{n}_bn.png',512),rough=.85); N=nb(arm,'Neck'); o=collar(m,bm,N[2]-.032,.074,.076,N[1]-.004,uv=(.40,.30))
+    m2.parent=arm; [md.__setattr__('object',arm) for md in m2.modifiers if md.type=='ARMATURE']; m2.data.uv_layers[0].name=m.data.uv_layers[0].name; join(m,m2,o); bpy.data.objects.remove(arm2); dropbones(arm,m,[f'{s} Finger{i}2' for s in 'LR' for i in ('0','1','2','3','4')]); return arm,m
+B={'susumu':lambda:boy('susumu','Male_Child_01',.013,1,slim_arm=.602,face=(1.0,1.0,1.02),mood={'BrowDownLeft':.35,'BrowDownRight':.35}),'hiroshi':lambda:boy('hiroshi','Male_Child_01',.012,1,slim_arm=.722,face=(.945,.98,1.0),jaw=-.10,glasses=1,mood={'BrowInnerUp':.7}),'yutaka':yutaka,'fumi':fumi,'mother':mother,'man1':lambda:man('man1','Male_Adult_14','m012'),'man2':lambda:man('man2','Male_Adult_13','m010')}
 if __name__=='__main__':
     n=sys.argv[1]; reset(); arm,m=B[n](); arm.name=n; m.name=n+'_mesh'; print(n,len(m.data.polygons),len(arm.data.bones),[round(x,2) for x in m.dimensions]); bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/people_{n}.blend'); select(arm,m)
     with hush(): bpy.ops.export_scene.gltf(filepath=f'{OUT}/people_{n}.glb',use_selection=True,export_format='GLB',export_animations=False,export_skins=True,export_morph=False,export_yup=True,export_vertex_color='NONE')

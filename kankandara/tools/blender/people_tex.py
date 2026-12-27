@@ -24,7 +24,7 @@ def skin(a,base,mask,ref=None,p=.9,keep=.35):
     """피부 색을 base로 옮긴다. 원래 명암과 붉은 기운은 일부 남긴다"""
     l=lum(a); med=ref or np.median(l[mask>.8]); k=np.clip(l/med,.05,1.6)[...,None]**p; red=(a[...,0]-a[...,1])/np.maximum(l,.05); rd=(red-np.median(red[mask>.8]))[...,None]; new=base*k*(1+rd*keep*C(.5,-.6,-.3)); return a*(1-mask[...,None])+np.clip(new,0,1)*mask[...,None]
 def stubble(seed,tone=C(.115,.105,.10)): n=noise(N,340,2,seed)*.6+noise(N,60,3,seed+1)*.4; return tone*(.55+.95*n[...,None])
-BOY=C(.76,.572,.448); TAN=C(.655,.465,.345)
+BOY=C(.76,.572,.448); TAN=C(.655,.465,.345); TAN2=C(.715,.52,.40)
 def boy1(out,base,brow=1.0,seed=1):
     a=L('Male_Child_01/cm001_head_color.tga'); l=lum(a); up=yy<.52
     hair=(nd.gaussian_filter(((l<.27)&up&~((np.abs(xx-.5)<.20)&(yy>.21)&(yy<.5))).astype(float),2.5)>.42).astype(float)
@@ -54,7 +54,7 @@ def shirt1(out,skinc,seed,short=.66,dirt=.4):
 def shirt2(out,skinc,seed):
     """child_02 몸: 티셔츠 → 흰 반팔 셔츠, 반바지는 검게, 팔다리 피부"""
     a=L('Male_Child_02/cm012_body_color.tga'); s=shade(a,None,26); top=np.maximum(rect(.315,0,.685,.90),np.maximum(rect(0,.425,.315,.602),rect(.685,.425,1,.602))); num=rect(.395,.56,.605,.72,.01); s2=nd.gaussian_filter(s,16); s=mix(s[...,None],s2[...,None]*.6+.4,num)[...,0]; f=noise(N,220,2,seed)
-    neck=ell(.5,.455,.085,.085,.12); cot=C(.79,.785,.755)*(.55+.45*np.clip(s,.4,1.35)[...,None])*(.97+.05*f[...,None]); cot=mix(cot,cot*C(.78,.74,.62),sm(noise(N,4,5,seed+1),.45,.8)*.55); m=(top*(1-neck)); sk=skin(a,skinc*C(1,1.02,1.04),np.ones((N,N)),.17,.5,.0); r=np.clip(sk,0,1); r=mix(r,cot,m)
+    neck=ell(.5,.455,.034,.034,.12); cot=C(.79,.785,.755)*(.55+.45*np.clip(s,.4,1.35)[...,None])*(.97+.05*f[...,None]); cot=mix(cot,cot*C(.78,.74,.62),sm(noise(N,4,5,seed+1),.45,.8)*.55); m=(top*(1-neck)); sk=skin(a,skinc*C(1,1.02,1.04),np.ones((N,N)),.17,.5,.0); r=np.clip(sk,0,1); r=mix(r,cot,m)
     sh=np.maximum(rect(0,0,.30,.232),rect(.70,0,1,.232))*(1-top); r=mix(r,C(.05,.051,.058)*(.35+.75*s[...,None]**1.4),sh)
     for y in np.linspace(.57,.86,5): r=mix(r,C(.66,.64,.58),ell(.497,y,.0062,.0062)); r=r*(1-.35*(ell(.497,y+.004,.0085,.0075)-ell(.497,y,.0062,.0062)).clip(0,1)[...,None])
     r=r*(1-.30*rect(.480,.53,.4825,.88,.0015)[...,None]); r=r*(1-.18*rect(.5125,.53,.515,.88,.0015)[...,None]); fo=(yy>.70)&(np.abs(xx-.5)>.2)&(np.abs(xx-.5)<.31); r=np.where(fo[...,None]&(lum(a)<.10)[...,None],lum(a)[...,None]*C(1.2,.95,.7)+.02,r); S(r,out+'_body')
@@ -90,4 +90,4 @@ def men():
         else: b=b*C(.92,.88,.80)
         S(b,n+'_body')
 if __name__=='__main__':
-    boy1('susumu',BOY*C(.98,.96,.95),seed=1); shirt1('susumu',BOY*C(.95,.93,.92),11,.60,.55); boy1('hiroshi',C(.80,.632,.52),seed=31); shirt1('hiroshi',C(.78,.615,.505),32,.72,.2); boy2('yutaka',TAN); shirt2('yutaka',TAN*C(.98,.97,.96),51); grandma(); mother(); men(); print('ok')
+    boy1('susumu',BOY*C(.98,.96,.95),seed=1); shirt1('susumu',BOY*C(.95,.93,.92),11,.60,.55); boy1('hiroshi',C(.80,.632,.52),seed=31); shirt1('hiroshi',C(.78,.615,.505),32,.72,.2); boy1('yutaka',TAN2,seed=57); shirt2('yutaka',TAN2*C(.97,.95,.94),51); grandma(); mother(); men(); print('ok')
