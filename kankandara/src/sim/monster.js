@@ -32,7 +32,7 @@ export class Monster {
   }
   // ── 둘째 밤 ──
   start2(x, z) { this.on = true; this.mode = 2; this.x = x; this.z = z; this.y = this.w.ground(x, z); this.out = false; this.path = []; this.set('patrol'); this.goal = null; }
-  go(x, z) { this.path = this.w.path('m', this.x, this.z, x, z).slice(1); this.goal = [x, z]; this.repath = .6; }
+  go(x, z, raw) { this.path = this.w.path('m', this.x, this.z, x, z, raw).slice(raw ? 0 : 1); this.goal = [x, z]; this.repath = .6; }
   // 소리를 듣는다. 그 자리로 바로 달려온다.
   hear(x, z, range, why) { if (!this.on || this.mode !== 2 || this.busy()) return false; const d = dist2(x, z, this.x, this.z); if (d > range) return false; if (this.st === 'chase' && why !== 'bell') return false; if (this.st === 'chase' && d > 9 && this.tg >= 0 && dist2(this.sim.P[this.tg].x, this.sim.P[this.tg].z, this.x, this.z) < 8) return false; this.set('rush', { why }); this.go(x, z); this.sim.ev({ t: 'm', a: 'hear', d }); return true; }
   busy() { return ['grab', 'drag', 'retreat', 'held', 'scream', 'overfence'].includes(this.st) || this.holdT > 0; }
@@ -43,7 +43,7 @@ export class Monster {
     if (d < c.seeDark && a < c.seeCone && bl < .9) return 2; if (d < 1.9) return 2; return 0; }
   hold(t) { this.holdT = Math.max(this.holdT, t); this.v = 0; this.sim.ev({ t: 'm', a: 'held', d: t }); }
   step2(dt) {
-    const c = this.sim.D.monster.n2, S = this.sim; this.t += dt; if (this.holdT > 0) { this.holdT -= dt; this.v = 0; return; }
+    const c = this.sim.D.monster.n2, S = this.sim; if (this.holdT > 0) { this.holdT -= dt; this.v = 0; return; } this.t += dt;
     const boost = 1 + Math.min(4, S.box.wrong) * c.wrongBoost; let sp = 0;
     if (S.night2T < S.D.rules.night2.peacefulStart && this.st === 'patrol') { sp = c.patrol; }
     const prey = this.prey(); let bestP = null, bestV = 0, bd = 1e9;
@@ -56,7 +56,7 @@ export class Monster {
       case 'chase': { const p = S.P[this.tg]; sp = c.chase * boost; if (!p || p.taken || p.state !== 'free' || (p.side !== 'in' && !this.out)) { this.set('search'); break; } if (this.see(p) === 2) { this.lost = 0; this.memo = [p.x, p.z]; } else { this.lost = (this.lost || 0) + dt; if (p.light || p.spd > 3) this.memo = [p.x, p.z]; } this.repath -= dt; if (this.repath <= 0 && this.memo) { this.go(...this.memo); this.repath = .4; } if (this.lost > c.lose) this.set('search'); break; }
       case 'grab': { const p = S.P[this.tg]; this.v = 0; if (p) this.yaw = turnTo(this.yaw, yawTo(p.x - this.x, p.z - this.z), 6 * dt); return; }
       case 'drag': sp = 2.6; if (!this.path.length || this.t > 5) { this.set('retreat'); } break;
-      case 'retreat': sp = c.patrol * 1.9; if (!this.path.length) this.go(...this.patrolGoal(true)); if (this.t > (S.chase2 ? 3.5 : c.retreat)) { this.set(S.chase2 ? 'final' : 'patrol'); } break;
+      case 'retreat': sp = this.out ? 0 : c.patrol * 1.9; if (this.out) this.path = []; else if (!this.path.length) this.go(...this.patrolGoal(true)); if (this.t > (S.chase2 ? 3.5 : c.retreat)) { this.set(S.chase2 ? 'final' : 'patrol'); } break;
       case 'scream': this.v = 0; if (this.t > 3.2) this.set('final'); return;
       case 'overfence': { this.v = 0; const k = clamp(this.t / 2.6); this.z = lerp(this.fz0, this.w.map.climb.z + 2.2, k); this.x = lerp(this.fx0, 0, k); this.y = this.w.ground(this.x, this.z); this.yaw = turnTo(this.yaw, Math.PI, 3 * dt); if (k >= 1) { this.out = true; this.set('final'); this.path = []; } return; }
       case 'final': { const p = this.finalTarget(); if (!p) { this.v = 0; return; } const d = dist2(p.x, p.z, this.x, this.z); sp = c.final * (d > 24 ? 1.35 : d > 14 ? 1.12 : d < 5 ? .93 : 1); this.repath = (this.repath || 0) - dt;
@@ -80,6 +80,8 @@ export class Monster {
     const tv = sp * clamp(1.25 - off * .8, .12, 1); this.v += clamp(tv - this.v, -8 * dt, 3.4 * dt);
     const f = fwd(this.yaw); let nx = this.x + f[0] * this.v * dt, nz = this.z + f[1] * this.v * dt;
     if (!this.out) { const a = this.w.navs.m; if (a[this.w.cellOf(nx, nz)]) { const d = dist2(tx, tz, this.x, this.z) || 1; nx = this.x + (tx - this.x) / d * this.v * dt; nz = this.z + (tz - this.z) / d * this.v * dt; this.yaw = turnTo(this.yaw, want, 5 * dt); if (a[this.w.cellOf(nx, nz)]) { const q = this.w.cellPos(this.w.freeCell('m', nx, nz)); const e = dist2(q[0], q[1], this.x, this.z) || 1, m = Math.min(1, Math.max(.6, this.v) * dt / e); nx = this.x + (q[0] - this.x) * m; nz = this.z + (q[1] - this.z) * m; } } }
+    // 제자리걸음이면 칸 하나하나를 따라가는 길로 바꾼다
+    this.stT = (this.stT || 0) + dt; if (!this.stP) this.stP = [this.x, this.z]; if (this.stT > .8) { if (sp > .5 && !this.out && dist2(nx, nz, ...this.stP) < .25 && this.path.length) { const e = this.goal || this.path[this.path.length - 1]; this.go(e[0], e[1], true); if (this.path.length) { const q = this.path[0]; nx += (q[0] - nx) * .25; nz += (q[1] - nz) * .25; } } this.stT = 0; this.stP = [nx, nz]; }
     this.x = nx; this.z = nz; this.y = this.w.ground(nx, nz);
     // 방울 줄을 지나면 괴물도 방울을 울린다(위치를 짐작할 단서)
     this.sim.crossRope(this, 'm');

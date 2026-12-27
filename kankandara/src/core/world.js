@@ -58,7 +58,7 @@ export class World {
   cellOf(x, z) { const { x0, z0, n } = this.nav; return clamp(Math.floor(z - z0), 0, n - 1) * n + clamp(Math.floor(x - x0), 0, n - 1); }
   cellPos(c) { const { x0, z0, n } = this.nav; return [x0 + (c % n) + .5, z0 + ((c / n) | 0) + .5]; }
   freeCell(k, x, z, max = 14) { const a = this.navs[k], { n } = this.nav, c = this.cellOf(x, z); if (!a[c]) return c; const ci = c % n, cj = (c / n) | 0; let best = -1, bd = 1e9; for (let r = 1; r <= max && best < 0; r++) for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) { if (Math.max(Math.abs(i), Math.abs(j)) !== r) continue; const x2 = ci + i, z2 = cj + j; if (x2 < 0 || z2 < 0 || x2 >= n || z2 >= n) continue; const e = z2 * n + x2; if (!a[e]) { const [px, pz] = this.cellPos(e), d = dist2(px, pz, x, z); if (d < bd) { bd = d; best = e; } } } return best < 0 ? this.cellOf(0, -20) : best; }
-  path(k, ax, az, bx, bz) {
+  path(k, ax, az, bx, bz, raw) {
     const a = this.navs[k], { n } = this.nav, s = this.freeCell(k, ax, az), e = this.freeCell(k, bx, bz), N = n * n;
     if (!this.gs) { this.gs = new Float32Array(N); this.from = new Int32Array(N); this.mark = new Uint32Array(N); this.stamp = 0; }
     const g = this.gs, from = this.from, mark = this.mark, st = ++this.stamp, ex = e % n, ez = (e / n) | 0, hp = [], hf = [];
@@ -70,7 +70,7 @@ export class World {
     if (!ok) return [this.cellPos(s)];
     const cells = []; for (let c = e; c !== -1; c = from[c]) cells.push(c); cells.reverse();
     // 줄 당기기: 곧게 갈 수 있으면 중간 점을 버린다
-    const pts = cells.map(c => this.cellPos(c)), out = [pts[0]]; let i = 0; while (i < pts.length - 1) { let j = Math.min(pts.length - 1, i + 14); while (j > i + 1 && !this.clearLine(k, pts[i], pts[j])) j--; out.push(pts[j]); i = j; } return out;
+    const pts = cells.map(c => this.cellPos(c)); if (raw) return pts; const out = [pts[0]]; let i = 0; while (i < pts.length - 1) { let j = Math.min(pts.length - 1, i + 14); while (j > i + 1 && !this.clearLine(k, pts[i], pts[j])) j--; out.push(pts[j]); i = j; } return out;
   }
   clearLine(k, p, q) { const a = this.navs[k], L = dist2(p[0], p[1], q[0], q[1]), n = Math.ceil(L / .35); for (let i = 0; i <= n; i++) if (a[this.cellOf(lerp(p[0], q[0], i / n), lerp(p[1], q[1], i / n))]) return false; return true; }
   onTrail(x, z) { return polyDist(this.map.trail, x, z); }
