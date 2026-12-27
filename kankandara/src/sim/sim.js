@@ -83,7 +83,11 @@ export class Sim {
   }
   snag(p) { this.snagged = p.i; this.pull = 0; p.climb = null; p.state = 'snag'; p.side = 'in'; p.z = this.w.map.climb.z; p.spd = 0; this.ev({ t: 'snag', i: p.i, x: p.x }); }
   snagHold() { return this.snagged !== null && this.snagged !== undefined; }
-  peekTree() { const c = this.w.map; let b = c.trees[3], s = 1e9; const h = this.humans()[0]; for (const t of c.trees) { if (t.k === 'sacred' || t.r < .27) continue; const d = dist2(t.x, t.z, 0, -34); if (t.z > -44 || d > 24) continue; const e = Math.abs(d - 15) + this.w.block(h.x, h.z, t.x, t.z) * 12 + Math.abs(t.x) * .3; if (e < s) { s = e; b = t; } } return b; }
+  // 사람이 볼 자리와 나무 사이에 친구가 서 있으면 그 나무는 피한다
+  crowd(x, z) { let e = 0; for (const h of this.humans()) { const a = Math.atan2(x - h.x, z - h.z); for (const q of this.P) if (q !== h) { const d = dist2(q.x, q.z, h.x, h.z); if (d > 6) continue; let k = Math.abs(a - Math.atan2(q.x - h.x, q.z - h.z)) % 6.2832; if (k > 3.1416) k = 6.2832 - k; const w = Math.atan2(.55, Math.max(.3, d)) + .12; if (k < w) e += 9; } } return e; }
+  // 사당 지붕과 기둥에 가리는 방향도 피한다
+  shrineCut(x, z) { let e = 0; for (const h of this.humans()) for (let i = 1; i < 40; i++) { const k = i / 40, a = h.x + (x - h.x) * k, b = h.z + (z - h.z) * k; if (Math.abs(a) < 2.3 && Math.abs(b + 33.6) < 2.3) { e += 14; break; } } return e; }
+  peekTree() { const c = this.w.map; let b = c.trees[3], s = 1e9; const h = this.humans()[0]; for (const t of c.trees) { if (t.r < .27) continue; const d = dist2(t.x, t.z, h.x, h.z); if (t.z > -36 || d > 20 || d < 8.5) continue; const e = Math.abs(d - 10.5) + this.w.block(h.x, h.z, t.x, t.z) * 12 + Math.abs(t.x) * .1 + this.crowd(t.x, t.z) + this.shrineCut(t.x, t.z); if (e < s) { s = e; b = t; } } return b; }
   dragSfx(n) { const h = this.humans().reduce((a, b) => this.w.onTrail(a.x, a.z).s > this.w.onTrail(b.x, b.z).s ? a : b), f = fwd(h.yaw), sd = n === 1 ? 1 : -1, r = n === 1 ? 24 : 13; this.ev({ t: 'drag', n, x: h.x + f[0] * 5 - f[1] * r * sd, z: h.z + f[1] * 5 + f[0] * r * sd, dx: f[0], dz: f[1] }); }
   touch(i) { if (this.B >= 0) return; this.setB(i); this.ev({ t: 'touch', i }); }
   lastRunner() { let b = null, s = 1e9; for (const p of this.P) { if (this.snagHold() && p.i !== this.snagged) continue; if (!this.snagHold() && !p.human) continue; const q = polyDist(this.route, p.x, p.z).s; if (q < s) { s = q; b = p; } } return b; }

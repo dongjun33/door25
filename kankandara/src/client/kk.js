@@ -18,7 +18,7 @@ export class KK {
     // 몸의 방향: 머리 쪽 h, 가슴 쪽 f
     const mv = a.set(a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]); if (mv.lengthSq() < .01) mv.set(-Math.sin(m.w), 0, -Math.cos(m.w)); mv.normalize(); const toP = b.copy(tgt).sub(p).normalize(); const h = v3(), f = v3();
     if (peek) { // 나무 뒤에서 반쪽 얼굴만
-      const px = tgt.x - m.x, pz = tgt.z - m.z, L = Math.hypot(px, pz) || 1, sx = -pz / L, sz = px / L; const e = smooth(0, 2.6, m.pt || 0); p.x += sx * (a1[3] * .55 + e * .20) - px / L * (a1[3] + .28); p.z += sz * (a1[3] * .55 + e * .20) - pz / L * (a1[3] + .28); p.y = gy + 1.12; h.set(sx * .20 * e, 1, sz * .20 * e); f.set(px / L, 0, pz / L); }
+      const px = tgt.x - m.x, pz = tgt.z - m.z, L = Math.hypot(px, pz) || 1, sx = -pz / L, sz = px / L; const e = smooth(0, 2.6, m.pt || 0); p.x += sx * (a1[3] * .70 + e * .38) - px / L * (a1[3] + .28); p.z += sz * (a1[3] * .70 + e * .38) - pz / L * (a1[3] + .28); p.y = gy + 1.30; h.set(sx * .26 * e, 1, sz * .26 * e); f.set(px / L, 0, pz / L); }
     else if (tree) { const tx = tree[0] - m.x, tz = tree[2] - m.z; let nx = toP.x, nz = toP.z, L = Math.hypot(nx, nz) || 1; nx /= L; nz /= L; const off = tree[3] + .30, on = smooth(.55, .95, k) + (k <= .55 ? smooth(.45, .05, k) : 0); p.x = lerp(p.x, tree[0] + nx * off * .9 - nz * off * .25, on); p.z = lerp(p.z, tree[2] + nz * off * .9 + nx * off * .25, on); h.set(0, .35, 0).addScaledVector(toP, .5).addScaledVector(mv, .5); f.set(tree[0] - p.x, -.25, tree[2] - p.z).normalize().multiplyScalar(on).add(c.set(0, -1, 0).multiplyScalar(1 - on)); }
     else if (fence) { h.copy(mv).multiplyScalar(.7).add(c.set(0, .45, 0)); f.set(0, -1, .35); }
     else { h.copy(mv).setY(mv.y * .4 + (low ? .30 : .12)); f.set(mv.x * .25, -1, mv.z * .25); }

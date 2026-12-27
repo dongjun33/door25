@@ -15,7 +15,7 @@ export class Rig {
   aim(n, c, dir) { const e = this.get(n), r = this.rest(n, c); A.copy(r.d).applyQuaternion(e.d); Q1.setFromUnitVectors(A, B.copy(dir).normalize()); e.d.premultiply(Q1); return e; }
   ik(u, l, h, t, pole, k = .985) { const e = this.get(u), a = this.rest(u, l).l, b = this.rest(l, h).l; C.copy(t).sub(e.p); let d = C.length(); const m = (a + b) * k; if (d < 1e-4) { C.set(0, -1, 0); d = 1e-3; } C.divideScalar(d); d = Math.min(m, Math.max(Math.abs(a - b) + .02, d)); const co = Math.min(1, Math.max(-1, (a * a + d * d - b * b) / (2 * a * d))), si = Math.sqrt(1 - co * co); Dv.copy(pole).addScaledVector(C, -pole.dot(C)); if (Dv.lengthSq() < 1e-6) Dv.set(0, 0, 1).addScaledVector(C, -C.z); Dv.normalize(); const el = C.clone().multiplyScalar(a * co).addScaledVector(Dv, a * si).add(e.p), end = C.clone().multiplyScalar(d).add(e.p); this.aim(u, l, el.clone().sub(e.p)); const f = this.get(l); this.aim(l, h, end.sub(f.p)); return d; }
   commit() { for (const e of this.order) { this.get(e); e.w.copy(e.d).multiply(e.rq); if (e.par) e.o.quaternion.copy(Q2.copy(e.par.w).invert()).multiply(e.w); else { e.o.quaternion.copy(e.wp).multiply(e.w); e.o.position.copy(e.p).applyMatrix4(e.pm); } } }
-  at(n, out) { return out.copy(this.get(n).p).applyMatrix4(this.root.matrixWorld); }
+  at(n, out) { this.root.updateWorldMatrix(true, false); return out.copy(this.get(n).p).applyMatrix4(this.root.matrixWorld); }
 }
 // 머리카락, 옷자락 같은 매달린 것
 export class Spring { constructor(rig, bones, len, stiff = 22, damp = 5, grav = 5) { this.r = rig; this.b = bones.map(n => ({ n, p: null, v: v3() })); this.L = len; this.k = stiff; this.d = damp; this.g = grav; }
