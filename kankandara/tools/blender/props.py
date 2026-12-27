@@ -231,10 +231,25 @@ def truck():
     for k in range(4): b.box((.50+g.normal(0,.01),.08,.765+k*.032),(.50-k*.015,.40,.030),'straw',(g.normal(0,.02),g.normal(0,.02),g.normal(0,.05)),(.5,.95),bev=.01)
     return b.obj('truck')
 def flash():
-    b=PB(); b.lathe((0,0,0),[(.001,-.1),(.02,-.1),(.021,.06),(.024,.07),(.034,.1),(.036,.13),(.033,.135)],'steel',14,.9,0,(math.pi/2,0,0)); b.lathe((0,-.128,0),[(.032,0),(.001,.002)],'lens',14,1,0,(math.pi/2,0,0)); b.box((0,.0,.024),(.012,.03,.008),'rust'); return b.obj('flashlight')
+    """양철 손전등. 마디마다 따로 돌려 모서리를 살린다"""
+    b=PB(); R=(math.pi/2,0,0); S=22
+    def L(prof,m,ao=.95): b.lathe((0,0,0),prof,m,S,ao,0,R)
+    L([(.001,-.098),(.013,-.098),(.017,-.094)],'steel'); L([(.0185,-.094),(.0195,-.090),(.0195,-.074),(.0185,-.072)],'steel')
+    L([(.0175,-.072),(.0178,.040)],'dark'); [L([(.0178,y),(.0190,y+.0015),(.0190,y+.0035),(.0178,y+.005)],'dark',1) for y in(-.062,-.050,-.038,-.026,-.014)]
+    L([(.0185,.034),(.0198,.036),(.0198,.044),(.0185,.046)],'steel'); L([(.0185,.046),(.0205,.058),(.0285,.080),(.0315,.090)],'steel'); L([(.0315,.090),(.0345,.092),(.0345,.112),(.0330,.114),(.0305,.113)],'steel'); [L([(.0345,y),(.0353,y+.001),(.0353,y+.002),(.0345,y+.003)],'steel') for y in(.096,.101,.106)]
+    b.lathe((0,-.108,0),[(.0305,0),(.018,.002),(.001,.003)],'lens',S,1,0,R); b.box((0,-.012,.0195),(.010,.034,.004),'steel'); b.box((0,-.018,.0225),(.007,.010,.004),'dark'); return b.obj('flashlight')
+def geta():
+    """게다 한 켤레. 하나는 조금 비뚤게"""
+    b=PB(); 
+    for sx,r,dy in((-.062,.05,0),(.066,-.16,.022)):
+        c,q=math.cos(r),math.sin(r); W=lambda x,y,z,c=c,q=q,sx=sx,dy=dy:(sx+x*c-y*q,dy+x*q+y*c,z)
+        for k,y in enumerate(np.linspace(-.098,.098,8)[:-1]): w=.088-.010*abs((k-3)/3)**3; b.box(W(0,y+.014,.046),(w,.0285,.018),'wood',None,(0,0,r),.95)
+        for y in(-.045,.052): b.box(W(0,y,.020),(.082,.018,.036),'wood',None,(0,0,r),.75)
+        for t in(-1,1): b.tube([W(0,-.062,.055),W(t*.012,-.045,.074),W(t*.030,-.005,.082),W(t*.038,.038,.070),W(t*.036,.052,.053)],[.0045,.0065,.0075,.0065,.005],'cloth',7)
+    return b.obj('geta')
 def litter():
     b=PB(); b.quad((0,0,.012),1,1,'litter',(0,0,1,1),(-math.pi/2,0,0),1); return b.obj('litter0')
 if __name__=='__main__':
-    reset(); o=[bell('bell_s',.032,10),bell('bell_m',.05,12),bell('bell_b',.085,14),fence('fence0_l0',0,0),fence('fence1_l0',0,1),fence('fence0_l1',1,0),stick('stick'),*chest(),shrine(),lantern(),jizo(),well(),fallen(),gate(),boulder(),kiln(),bellpost(),spot(),treerope(),*entrance(),chochin(),truck(),flash()]
+    reset(); o=[bell('bell_s',.032,10),bell('bell_m',.05,12),bell('bell_b',.085,14),fence('fence0_l0',0,0),fence('fence1_l0',0,1),fence('fence0_l1',1,0),stick('stick'),*chest(),shrine(),lantern(),jizo(),well(),fallen(),gate(),boulder(),kiln(),bellpost(),spot(),treerope(),*entrance(),chochin(),truck(),flash(),geta()]
     print({x.name:sum(len(p.vertices)-2 for p in x.data.polygons) for x in o}); bpy.ops.wm.save_as_mainfile(filepath=OUT+'/props.blend'); select(*o)
     with hush(): bpy.ops.export_scene.gltf(filepath=OUT+'/props_raw.glb',use_selection=True,export_format='GLB',export_vertex_color='ACTIVE',export_all_vertex_colors=True,export_apply=False,export_yup=True,export_image_format='NONE')

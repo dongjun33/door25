@@ -84,10 +84,12 @@ def grandma():
 def mother():
     a=L('Chef_Female_01/f110_head_color_a.tga'); S(eye(a*C(.98,.96,.94)),'mother_head0'); b=L('Chef_Female_01/f110_body_color.tga'); S(b,'mother_body0')
 def men():
-    for n,p,q in(('man1','Male_Adult_14','m012'),('man2','Male_Adult_13','m010')):
-        a=L(f'{p}/{q}_head_color.tga'); S(eye(mix(a,lum(a)[...,None]*C(1.12,.98,.84),.45)*.86),n+'_head'); b=L(f'{p}/{q}_body_color.tga'); l=lum(b)[...,None]; s=shade(b,None,20)[...,None]; 
-        if n=='man2': top=((np.abs(xx-.5)<.33)|(yy<.5)); b=np.where((np.abs(b.max(2)-b.min(2))<.12)[...,None],C(.20,.21,.20)*(.35+.65*s),b*C(.55,.52,.50))
-        else: b=b*C(.92,.88,.80)
-        S(b,n+'_body')
+    # 얼굴은 Business_Male_02와 Male_Adult_10, 몸은 Male_Adult_14(셔츠)와 Gardener_Male_01(작업복)
+    for n,p,q,t in(('man1','Business_Male_02','m008',(.74,.60,.47)),('man2','Male_Adult_10','m024',(.66,.50,.37))):
+        a=L(f'{p}/{q}_head_color.tga'); l=lum(a)[...,None]; r=mix(a,l*C(1.16,.98,.80),.40)*.80; 
+        if n=='man1': g=noise(N,(6,260),3,77); hr=(l[...,0]<.22)&(yy<.55); r=np.where(hr[...,None],r+.10*sm(g,.55,.8)[...,None],r)   # 희끗한 머리
+        S(eye(r),n+'_head'); o=np.asarray(Image.open(f'{RB}/{p}/{q}_opacity_color.tga').convert('RGBA').resize((512,512),Image.LANCZOS),float)/255; S(np.dstack([mix(o[...,:3],lum(o[...,:3])[...,None]*C(1,.96,.92),.6)*.7,o[...,3]]),n+'_opac')
+    b=L('Male_Adult_14/m012_body_color.tga'); l=lum(b)[...,None]; s=shade(b,None,20)[...,None]; cl=(np.abs(b.max(2)-b.min(2))<.10)[...,None]; r=np.where(cl,C(.60,.585,.52)*(.42+.62*np.clip(s,.4,1.4)),b*C(.50,.47,.42)); skn=nd.gaussian_filter(((b[...,0]-b[...,2]>.16)&(l[...,0]>.42)&(yy<.30)).astype(float),2)[...,None]; r=mix(r,b*C(.80,.76,.70),skn); S(r,'man1_body')
+    b=L('Gardener_Male_01/m106_body_color.tga'); s=shade(b,None,20)[...,None]; yel=((b[...,0]-b[...,2]>.35)&(b[...,1]>.35))[...,None]; r=mix(b,C(.20,.225,.235)*(.45+.6*np.clip(s,.4,1.5)),(1-nd.gaussian_filter(((b[...,0]>.45)).astype(float),2))[...,None]); r=np.where(yel,C(.07,.07,.075)*(.5+.7*s),r); S(r,'man2_body')
 if __name__=='__main__':
     boy1('susumu',BOY*C(.98,.96,.95),seed=1); shirt1('susumu',BOY*C(.95,.93,.92),11,.60,.55); boy1('hiroshi',C(.80,.632,.52),seed=31); shirt1('hiroshi',C(.78,.615,.505),32,.72,.2); boy1('yutaka',TAN2,seed=57); shirt2('yutaka',TAN2*C(.97,.95,.94),51); grandma(); mother(); men(); print('ok')

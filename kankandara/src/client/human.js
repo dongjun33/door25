@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { Rig, v3, ax, eul } from './rig.js'; import { surf } from './gfx.js'; import { clamp, lerp, damp, wrapPi, smooth } from '../core/math.js';
 const N = n => 'Bip01_' + n, X = v3(1, 0, 0), t1 = v3(), t2 = v3(), t3 = v3(), pole = v3();
-export const skinMat = o => { const alpha = /hair/.test(o.name) || o.alphaTest > 0 || o.transparent, m = surf({ map: o.map, nmap: o.normalMap, rough: /head/.test(o.name) ? .62 : .85, spec: /head/.test(o.name) ? .8 : .6, alpha, double: alpha, nk: .8, dry: 1 }); m.name = o.name; return m; };
+export const skinMat = o => { if (/spec/.test(o.name)) { const m = surf({ col: [.030, .022, .016], rough: .28, spec: 2, dry: 1 }); m.name = o.name; return m; } const alpha = /hair/.test(o.name) || o.alphaTest > 0 || o.transparent, m = surf({ map: o.map, nmap: o.normalMap, rough: /head/.test(o.name) ? .62 : .85, spec: /head/.test(o.name) ? .8 : .6, alpha, double: alpha, nk: .8, dry: 1 }); m.name = o.name; return m; };
 export class Human {
   constructor(gltf, o = {}) { this.r = new Rig(gltf, skinMat); this.o = o; const s = o.s || 1; this.r.g.scale.setScalar(1); this.root = this.r.root; this.root.scale.setScalar(s); this.s = s; this.ph = Math.random(); this.t = Math.random() * 50; this.v = 0; this.lv = v3(); this.st = 'free'; this.k = {}; this.talk = 0; this.look = [0, 0]; this.lk = [0, 0]; this.fear = 0; this.fr = 0; this.light = 0; this.leg = this.r.rest(N('L_Thigh'), N('L_Calf')).l + this.r.rest(N('L_Calf'), N('L_Foot')).l; this.hip = this.r.b[N('Pelvis')].rp.y; this.ank = this.r.b[N('L_Foot')].rp.clone(); this.blink = 2; this.breath = 0; this.seed = Math.random() * 9; }
   mix(k, on, dt, sp = 6) { return this.k[k] = damp(this.k[k] || 0, on ? 1 : 0, sp, dt); }
@@ -40,7 +40,7 @@ export class Human {
       if (sit > .01 && !p.hands) go2(sit * (1 - fear), sg * .085, .30, .24, sg * .8, .1, -.5); if (kneel > .01) go2(kneel * .8, sg * .2, hy - .32, Sh.z + .24, sg, -.4, -.3); if (fall > .01) go2(fall, sg * .16, .05, Sh.z + .10, sg, .2, -.5); if (lie > .01) go2(lie, sg * .24, .06 + (sg < 0 ? .10 : 0), Sh.z - .36 - (sg < 0 ? -.08 : 0), sg, .3, 0);
       const cu = p.hands && p.hands[side]; if (cu) { const k = this.mix('h' + side, true, dt, 5); go2(k, cu[0], cu[1], cu[2], sg * .8, -.7, -.2); } else this.mix('h' + side, false, dt, 5); if (p.reach && sg < 0) { t3.copy(p.reach); this.root.worldToLocal(t3); go2(reach, t3.x, t3.y, t3.z, sg * .6, -1, -.2); }
       r.ik(U, F, Hd, tg, pole); const armF = r.get(F).d; if (climb > .3 || snag > .3) { for (let i = 1; i < 5; i++) { const b = N(side + '_Finger' + i); if (r.b[b]) { t3.set(0, 0, 1).applyQuaternion(ax(0, 1, 0, -sg * 1.2)).applyQuaternion(armF); r.turn(b, ax(t3.x, t3.y, t3.z, sg * -.5)); } } }
-      if (lit > .3 && sg < 0) { const hq = r.get(Hd); const w = ax(0, 1, 0, 0); for (let i = 0; i < 5; i++) for (const e of ['', '1']) { const b = N('R_Finger' + i + e); if (!r.b[b]) continue; t3.set(1, 0, .0).applyQuaternion(hq.d); const c = v3(0, 0, 1).applyQuaternion(hq.d); r.turn(b, ax(c.x, c.y, c.z, (i ? .75 : -.25) * lit)); } } }
+      if (lit > .3 && sg < 0) { const hq = r.get(Hd); const w = ax(0, 1, 0, 0); for (let i = 0; i < 5; i++) for (const e of ['', '1']) { const b = N('R_Finger' + i + e); if (!r.b[b]) continue; t3.set(1, 0, .0).applyQuaternion(hq.d); const c = v3(0, 0, 1).applyQuaternion(hq.d); r.turn(b, ax(c.x, c.y, c.z, (i ? 1.02 : .35) * lit)); } } }
     this.extra?.(r, dt); r.commit(); }
   show(v) { this.root.visible = v; }
 }

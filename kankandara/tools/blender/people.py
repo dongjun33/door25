@@ -109,9 +109,21 @@ def mother():
     from tex import noise, mix, C, sm; h=getimg(PT+'mother_head0.png'); b=getimg(PT+'mother_body0.png'); N=1024; yy,xx=np.mgrid[0:N,0:N]/N; hm=((yy<.175)|((yy>.66)&(xx>.55)))[...,None]; ln=((np.sin(xx*N*.36)>.86)|(np.sin(yy*N*.36)>.93))[...,None]; h=np.where(hm,h*C(.74,.76,.80)*np.where(ln,C(.42,.52,.72),1),h); Image.fromarray((h.clip(0,1)*255).astype('uint8')).save(PT+'mother_head.png')
     bl=b@C(.3,.59,.11); w=((bl>.35)&(np.abs(b.max(2)-b.min(2))<.10)); ap=(yy>.62)&(xx>.29)&(xx<.72); b=np.where((w&~ap)[...,None],b*C(.80,.78,.71),b); b=np.where((w&ap)[...,None],b*C(.36,.40,.46)*(1+.12*np.sin(xx*N*.30)[...,None]),b); b=mix(b,b*C(.75,.70,.58),sm(noise(N,5,5,4),.55,.85)*.4); Image.fromarray((b.clip(0,1)*255).astype('uint8')).save(PT+'mother_body.png')
     newmat(m,hi,'mother_head',PT+'mother_head.png',small(f'{RB}/Chef_Female_01/f110_head_normal_a.tga',PT+'mo_hn.png',512),rough=.7); newmat(m,1-hi,'mother_body',PT+'mother_body.png',small(f'{RB}/Chef_Female_01/f110_body_normal.tga',PT+'mo_bn.png',512),rough=.9); dropbones(arm,m,['L Finger02','L Finger12','L Finger22','L Finger32','L Finger42','R Finger02','R Finger12','R Finger22','R Finger32','R Finger42']); return arm,m
-def man(name,src,q):
-    arm,m=prep(src); nm=[x.name for x in m.data.materials]
-    for i,n in enumerate(nm): kd='head' if 'head' in n else 'body'; newmat(m,i,f'{name}_{kd}',f'{PT}{name}_{kd}.png',small(f'{RB}/{src}/{q}_{kd}_normal.tga',f'{PT}{name}_{kd}n.png',256),rough=.8)
+def man(n,src,q,hs,hq,sc,cr):
+    """몸과 머리를 다른 모델에서 가져와 깃으로 이음매를 가린다"""
+    arm,m=prep(src); arm2,m2=prep(hs,{'BrowInnerUp':.35,'BrowDownLeft':.2})
+    def keep(m,ts):
+        nm=[x.name for x in m.data.materials]; ids=[i for i,x in enumerate(nm) if any(t in x for t in ts)]; bm=bmesh.new(); bm.from_mesh(m.data); bmesh.ops.delete(bm,geom=[f for f in bm.faces if f.material_index not in ids],context='FACES'); bm.to_mesh(m.data); bm.free(); return nm
+    nm=keep(m,['body']); hm=keep(m2,['head','opac']); nb=lambda a,q:np.array(a.data.bones['Bip01 '+q].head_local); print(nm,hm)
+    H,H2=nb(arm,'Head'),nb(arm2,'Head'); P=H+(co(m2.data)-H2)*sc; setco(m2.data,P); Nk=nb(arm,'Neck'); b=bmesh.new(); b.from_mesh(m2.data); ed=[e for e in b.edges if e.is_boundary and all(v.co.z<Nk[2]+.05 and abs(v.co.x)<.12 for v in e.verts)]; r=bmesh.ops.extrude_edge_only(b,edges=ed); vs={v for v in r['geom'] if isinstance(v,bmesh.types.BMVert)}
+    for v in vs: v.co.x*=1.12; v.co.y=Nk[1]+(v.co.y-Nk[1])*1.08; v.co.z-=.05
+    b.normal_update(); b.to_mesh(m2.data); b.free(); print('neck',Nk,len(ed),P[:,2].min())
+    for i,x in enumerate(hm):
+        if 'head' in x: newmat(m2,i,n+'_head',PT+n+'_head.png',small(f'{RB}/{hs}/{hq}_head_normal.tga',f'{PT}{n}_hn.png',256),rough=.65)
+        elif 'opac' in x: newmat(m2,i,n+'_hair',PT+n+'_opac.png',alpha='tex',rough=.8)
+    for i,x in enumerate(nm):
+        if 'body' in x: bm=newmat(m,i,n+'_body',PT+n+'_body.png',small(f'{RB}/{src}/{q}_body_normal.tga',f'{PT}{n}_bn.png',256),rough=.85)
+    o=[collar(m,bm,Nk[2]+cr[0],cr[1],cr[2],Nk[1]+cr[3],h=.040,uv=cr[4])] if cr else []; m2.parent=arm; [md.__setattr__('object',arm) for md in m2.modifiers if md.type=='ARMATURE']; m2.data.uv_layers[0].name=m.data.uv_layers[0].name; join(m,m2,*o); bpy.data.objects.remove(arm2)
     dropbones(arm,m,['L Finger02','L Finger12','L Finger22','L Finger32','L Finger42','R Finger02','R Finger12','R Finger22','R Finger32','R Finger42']); return arm,m
 def yutaka():
     # 몸은 child_02(반팔, 반바지), 얼굴은 child_01을 둥글게 다듬어 얹는다
@@ -127,7 +139,7 @@ def yutaka():
     b.normal_update(); b.to_mesh(m2.data); b.free()
     newmat(m2,hi,n+'_head',PT+n+'_head.png',small(f'{RB}/Male_Child_01/cm001_head_normal.tga',f'{PT}{n}_hn.png',512),rough=.62); bm=newmat(m,bi,n+'_body',PT+n+'_body.png',small(f'{RB}/Male_Child_02/cm012_body_normal.tga',f'{PT}{n}_bn.png',512),rough=.85); N=nb(arm,'Neck'); o=collar(m,bm,N[2]-.032,.074,.076,N[1]-.004,uv=(.40,.30))
     m2.parent=arm; [md.__setattr__('object',arm) for md in m2.modifiers if md.type=='ARMATURE']; m2.data.uv_layers[0].name=m.data.uv_layers[0].name; join(m,m2,o); bpy.data.objects.remove(arm2); dropbones(arm,m,[f'{s} Finger{i}2' for s in 'LR' for i in ('0','1','2','3','4')]); return arm,m
-B={'susumu':lambda:boy('susumu','Male_Child_01',.013,1,slim_arm=.602,face=(1.0,1.0,1.02),mood={'BrowDownLeft':.35,'BrowDownRight':.35}),'hiroshi':lambda:boy('hiroshi','Male_Child_01',.012,1,slim_arm=.722,face=(.945,.98,1.0),jaw=-.10,glasses=1,mood={'BrowInnerUp':.7}),'yutaka':yutaka,'fumi':fumi,'mother':mother,'man1':lambda:man('man1','Male_Adult_14','m012'),'man2':lambda:man('man2','Male_Adult_13','m010')}
+B={'susumu':lambda:boy('susumu','Male_Child_01',.013,1,slim_arm=.602,face=(1.0,1.0,1.02),mood={'BrowDownLeft':.35,'BrowDownRight':.35}),'hiroshi':lambda:boy('hiroshi','Male_Child_01',.012,1,slim_arm=.722,face=(.945,.98,1.0),jaw=-.10,glasses=1,mood={'BrowInnerUp':.7}),'yutaka':yutaka,'fumi':fumi,'mother':mother,'man1':lambda:man('man1','Male_Adult_14','m012','Business_Male_02','m008',1.0,(-.012,.070,.078,.0,(.46,.30))),'man2':lambda:man('man2','Gardener_Male_01','m106','Male_Adult_10','m024',1.0,(-.012,.072,.080,.0,(.46,.40)))}
 if __name__=='__main__':
     n=sys.argv[1]; reset(); arm,m=B[n](); arm.name=n; m.name=n+'_mesh'; print(n,len(m.data.polygons),len(arm.data.bones),[round(x,2) for x in m.dimensions]); bpy.ops.wm.save_as_mainfile(filepath=f'{OUT}/people_{n}.blend'); select(arm,m)
     with hush(): bpy.ops.export_scene.gltf(filepath=f'{OUT}/people_{n}.glb',use_selection=True,export_format='GLB',export_animations=False,export_skins=True,export_morph=False,export_yup=True,export_vertex_color='NONE')
