@@ -2,7 +2,7 @@
 import { dist2, yawTo, wrapPi, turnTo, clamp, polyDist } from '../core/math.js';
 import { Sim } from './sim.js';
 export class Bot {
-  // plan: 'A' 정석, 'B' 아래를 본다, 'C' 두고 나간다, 'D' 두 번 잡힌다, 'pain' 시간 끌기, 'wrong' 계속 틀리기
+  // plan: 'A' 정석, 'B' 아래를 본다, 'C' 두고 나간다, 'D' 두 번 잡힌다, 'pain' 시간 끌기, 'wrong' 계속 틀리기, 'nopull' 친구를 당기지 않는다, 'slow' 첫째 밤에 멈춰 서 있다
   constructor(w, D, i, plan = 'A', layout = null) { this.w = w; this.D = D; this.i = i; this.plan = plan; this.layout = layout; this.path = []; this.re = 0; this.cool = 0; this.tries = {}; this.dirTry = Array(6).fill(0); this.stuck = 0; }
   // 돌려주는 값: {dx,dz 이동방향, run, slow, yaw, pitch, light, acts}
   think(s, me, dt) {
@@ -19,7 +19,7 @@ export class Bot {
       case 'approach': if (go(0, -31.5, { stop: .8 })) act({ a: 'open' }); break;
       case 'box': o.yaw = 0; if (s.sub === 'touch' && this.i === 1) act({ a: 'touch' }); break;
       case 'peek': o.yaw = 0; break;
-      case 'chase1': if (s.sn >= 0 && s.sn !== this.i && me.side === 'out') { const q = Sim.P(s.p[s.sn]); if (go(q.x, c.z + 1, { stop: 1.3, run: 1 })) { o.yaw = 0; o.acts.push({ a: 'pull', d: dt }); } } else if (me.side === 'in') { if (go(this.i - 1, c.z - .9, { stop: .8, run: 1 })) act({ a: 'climb' }); } else go(0, 152, { run: 1 }); break;
+      case 'chase1': if (s.sn >= 0 && s.sn !== this.i && me.side === 'out') { const q = Sim.P(s.p[s.sn]); if (go(q.x, c.z + 1, { stop: 1.3, run: 1 })) { o.yaw = 0; this.m = (this.m || 0) - dt; if (this.m <= 0 && this.plan !== 'nopull') { o.acts.push({ a: 'pull' }); this.m = .2; } } } else if (this.plan === 'slow' && me.side === 'in') break; else if (me.side === 'in') { if (go(this.i - 1, c.z - .9, { stop: .8, run: 1 })) act({ a: 'climb' }); } else go(0, 152, { run: 1 }); break;
       case 'house': { if (s.sub === 'explore') { const t = D.house.things; const seq = this.plan === 'A' ? ['kettle', 'noren', 'tansu'] : ['tansu']; const id = seq[(this.hi || 0) % seq.length], q = t.find(t => t.id === id); const near = this.houseNear(q.p); if (go(near[0], near[1], { stop: .35 }) || dist2(me.x, me.z, q.p[0], q.p[2]) < 1.25) { act({ a: 'look', id }); if (o.acts.length) this.hi = (this.hi || 0) + 1; } } else if (s.sub === 'show') { if (go(1.4, .1, { stop: .5 })) act({ a: 'show' }); } break; }
       case 'night2': this.night2(s, me, p, o, go, act, dt); break;
     }
@@ -44,5 +44,5 @@ export class Bot {
     if (go(this.i === 1 ? -.5 : .6, -31.6, { stop: .7 })) { o.yaw = 0; if (!this.dep || p.sticks) { act({ a: 'boxin' }); this.dep = true; return; } this.pl = (this.pl || 0) - dt; if (this.pl > 0) return; if (m && m.st === 'rush' && d < 12) return; this.pl = 1.6; const k = s.b.s.findIndex((v, i) => !v && (this.i !== 2 || i % 2 === 1 || s.b.s.filter(v => !v).length < 3)); if (k < 0 || s.b.t < 1) return; const right = this.layout[k]; let dir = right; if (plan === 'wrong' && this.dirTry[k] < 8) dir = this.dirTry[k]++; act({ a: 'place', s: k, d: dir }); }
     else this.ropeStep(me, act, o);
   }
-  ropeStep(me, act, o) { if (this.plan === 'noisy') return; for (const r of this.w.map.ropes) { const mx = (r.a[0] + r.b[0]) / 2, mz = (r.a[1] + r.b[1]) / 2; if (dist2(mx, mz, me.x, me.z) > 4.5) continue; const q = polyDist([r.a, r.b], me.x, me.z); if (q.d < 1.3) { o.slow = true; if ((this.tries[r.id] || 0) < (this.clock = (this.clock || 0) + 1)) { act({ a: 'step', id: r.id }); if (o.acts.length) this.tries[r.id] = this.clock + 20; } } } }
+  ropeStep(me, act, o) { if (this.plan === 'noisy') return; for (const r of this.w.map.ropes) { const mx = (r.a[0] + r.b[0]) / 2, mz = (r.a[1] + r.b[1]) / 2; if (dist2(mx, mz, me.x, me.z) > 4.5) continue; const q = polyDist([r.a, r.b], me.x, me.z); if (q.d < 1.3) { o.slow = true; o.run = false; } } }
 }

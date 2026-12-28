@@ -1,6 +1,6 @@
 // 파티 연결. 공개 중계(MQTT)로 서로를 찾고, 기기끼리 바로(WebRTC) 잇는다. 안 되면 암호화한 채 중계로 주고받는다.
 import { Mqtt } from './mqtt.js'; import { LocalHost } from './session.js'; import { Sim } from '../sim/sim.js';
-export const VER = 'kk2', AB = 'ACDEFHJKMNPRTWXY3479'; // 0·O, 1·I·L, 2·Z, 5·S, 6·G, 8·B, U·V는 뺐다
+export const VER = 'kk3', AB = 'ACDEFHJKMNPRTWXY3479'; // 0·O, 1·I·L, 2·Z, 5·S, 6·G, 8·B, U·V는 뺐다
 export const mkCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => AB[b % AB.length]).join('');
 export const fixCode = s => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 const Qs = new URLSearchParams(location.search); // 시험할 때만 다른 중계를 쓴다: ?mq=ws://…&norelay=1&nortc=1

@@ -74,7 +74,7 @@ precision highp float; precision highp sampler2DShadow;
 #include <common>
 varying vec3 vW, vN; varying vec2 vUv; varying vec4 vC;
 ${LIGHT}
-uniform sampler2D map, nmap; uniform vec3 uCol, uEm; uniform vec4 uP; // uP: 거칠기, 이끼, 투과, 반사 세기
+uniform sampler2D map, nmap; uniform vec3 uCol, uEm; uniform vec3 uLow; uniform vec4 uP; // uP: 거칠기, 이끼, 투과, 반사 세기
 uniform float uNm, uFade;
 #ifdef LMAP
 varying vec2 vL; uniform sampler2D lmap; uniform float uLm;
@@ -157,6 +157,9 @@ void main(){
   // 등불
   for(int i=0;i<4;i++){ if(uPtP[i].w<=0.) continue; vec3 L=uPtP[i].xyz-vW; float d2=dot(L,L), r=uPtP[i].w; if(d2>r*r) continue; vec3 l=L*inversesqrt(d2+1e-4); float w=1.-d2/(r*r), nl=dot(N,l)*.8+.2; vec3 H=normalize(l+Vd); col+=uPtC[i]*w*w/(.35+d2)*(alb*max(nl,0.)+fr*pow(max(dot(N,H),0.),sp)*spN*max(nl,0.)); }
   col+=uEm*alb;
+  #ifdef LOWDK
+  col*=mix(1.,smoothstep(uLow.x,uLow.y,vW.y),uLow.z);
+  #endif
   #ifdef GLOW
   col+=uEm;
   #endif
