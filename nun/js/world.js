@@ -149,9 +149,9 @@ export class Level {
     for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const p = { x: x0 + (i + .5) * s, z: z0 + (j + .5) * s }; const q = { ...p }; const f = this.floor(p.x, p.z, y + .1); if (Math.abs(f - y) > .5 || this.hit(q, rad, y)) g[j * w + i] = 1; }
     this.grid = { s, x0, z0, w, h, g }; return this.grid;
   }
-  path(a, b) {
+  path(a, b) { // a goal outside the walls is no goal: never walk a straight line to it
     const { s, x0, z0, w, h, g } = this.grid; const cl = (v, m) => Math.max(0, Math.min(m - 1, v | 0)); const near = p => { let i = cl((p.x - x0) / s, w), j = cl((p.z - z0) / s, h); if (!g[j * w + i]) return j * w + i; for (let r = 1; r < 9; r++) for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue; const u = i + di, v = j + dj; if (u >= 0 && v >= 0 && u < w && v < h && !g[v * w + u]) return v * w + u; } return -1; };
-    const S = near(a), E = near(b); if (S < 0 || E < 0) return [b]; const D = new Float32Array(w * h).fill(1e9), P = new Int32Array(w * h).fill(-1), open = [[0, S]]; D[S] = 0; const ex = E % w, ez = E / w | 0;
+    const S = near(a), E = near(b); if (E < 0) return []; if (S < 0) return [b]; const D = new Float32Array(w * h).fill(1e9), P = new Int32Array(w * h).fill(-1), open = [[0, S]]; D[S] = 0; const ex = E % w, ez = E / w | 0;
     while (open.length) { // binary heap
       const top = open[0], last = open.pop(); if (open.length) { open[0] = last; let i = 0; for (; ;) { let l = i * 2 + 1; if (l >= open.length) break; if (l + 1 < open.length && open[l + 1][0] < open[l][0]) l++; if (open[l][0] >= open[i][0]) break;[open[l], open[i]] = [open[i], open[l]]; i = l; } }
       const c = top[1]; if (c === E) break; const cx = c % w, cz = c / w | 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) { if (!di && !dj) continue; const u = cx + di, v = cz + dj; if (u < 0 || v < 0 || u >= w || v >= h || g[v * w + u] || (di && dj && (g[cz * w + u] || g[v * w + cx]))) continue; const n = v * w + u, d = D[c] + (di && dj ? 1.414 : 1); if (d < D[n]) { D[n] = d; P[n] = c; open.push([d + Math.hypot(u - ex, v - ez), n]); let i = open.length - 1; while (i) { const p = (i - 1) >> 1; if (open[p][0] <= open[i][0]) break;[open[p], open[i]] = [open[i], open[p]]; i = p; } } }
