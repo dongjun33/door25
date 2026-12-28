@@ -155,7 +155,7 @@ function finale(re) {
   E.grace = 0; loop('musicbox', 0, .5); loop('wind', .5, 1); sfx('chime', .9); wait(1.6, () => sfx('chime', .9)); wait(3.2, () => sfx('chime', .9)); S.fireOut = 1; door.living.open = true; door.kitchen.open = true; door.tunnel.locked = false; door.tunnel.open = true; door.cellar.open = true; door.cellar.locked = false; W.trunk.rotation.y = -1.9; setHands(12, 0);
   for (const n of ROOMS) { rooms[n].tint.set(1.7, .16, .10); rooms[n].B = 1.15; rooms[n].A = .7; } E.flicker = .5; put(re ? -8.2 : -5.2, re ? 3.4 : 1.2, 0, Math.PI / 2); en.grow = 1; en.trail = []; en.st = 'script'; play('laugh', 1.1); en.look = 1; en.v0 = 0; sfx3('hoho', v3(-5, 1.2, 1.6), 1.4); E.shake = 1;
   say('손님', '열두 시다. 준 것을, 받으러 왔다.', 3.4); placeMay(-1.55, -4.35, 0, 'nervous'); faceMay(-1, -3); objective(has('matches') ? '거실 벽난로에서 편지를 태운다 / 메이와 현관으로 나간다' : '성냥(주방)을 찾아 벽난로에서 편지를 태운다 / 메이와 현관으로 나간다');
-  wait(re ? 4 : 3.2, () => { en.breaker = true; en.relent = true; en.st = 'x'; chase(2.6, true); loop('chase', .9, .2); }); wait(3.6, () => E1('거실 앞을 막고 있어. 집을 한 바퀴 돌아서 따돌려야 해!')); wait(8, () => say('메이', '오빠, 현관! 문이 움직여!'));
+  wait(re ? 4 : 3.2, () => { en.breaker = true; en.relent = true; en.st = 'x'; chase(2.75, true); loop('chase', .9, .2); }); wait(3.6, () => E1('거실 앞을 막고 있어. 집을 한 바퀴 돌아서 따돌려야 해!')); wait(8, () => say('메이', '오빠, 현관! 문이 움직여!'));
 }
 // ------------------------------------------------------------ endings, death
 async function endingA() {

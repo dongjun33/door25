@@ -17,7 +17,7 @@ export const face = (x, y) => Math.atan2(x - en.x, -(y - en.y));
 export function go(x, y, l, v, clip) { en.goal = {x, y, l}; en.path = findPath(en, en.goal, en.avoid); en.pi = 1; en.v = v; en.wclip = clip; return en.path; }
 const PAT = [[-7, 1.9, 0], [-5.6, 3.2, 0], [-2.6, 2.2, 0], [-.6, -2.8, 0], [6.6, -2.6, 0], [7.6, 1.6, 0], [-.8, 1.6, 0], [-3.0, 3.9, 0]], PATU = [[-2.9, 2.6, 1], [-6.6, 2.0, 1], [-9.2, 2.6, 1]];
 export function patrol(up) { en.st = 'patrol'; en.pat = up ? PAT.concat(PATU) : PAT; next(); }
-function next() { let b = null; for (let i = 0; i < 6; i++) { const p = en.pat[Math.random() * en.pat.length | 0]; if (Math.hypot(p[0] - en.x, p[1] - en.y) > 2.2) { b = p; break; } } b ||= en.pat[0]; go(b[0], b[1], b[2], .85, 'limp'); }
+function next() { let b = null; for (let i = 0; i < 6; i++) { const p = en.pat[Math.random() * en.pat.length | 0]; if (Math.hypot(p[0] - en.x, p[1] - en.y) > 2.2) { b = p; break; } } b ||= en.pat[0]; go(b[0], b[1], b[2], .90, 'limp'); }
 // With `follow` it runs along the player's own trail, so it never cuts them off by taking the short way round.
 function trail() { const T = en.trail; for (let i = T.length - 1; i >= 0; i--) { const c = T[i]; if (c.l === en.l && Math.hypot(c.x - en.x, c.y - en.y) < 1.1 && los(en.l, en.x, en.y, c.l, c.x, c.y)) { en.path = [{l: en.l, x: en.x, y: en.y}, ...T.slice(i), {l: pl.l, x: pl.x, y: pl.y}]; en.pi = 1; return; } } if (T[0]) { const e = {x: T[0].x, y: T[0].y, l: T[0].l}; go(e.x, e.y, e.l, en.v, 'run'); } }
 export function chase(v = 3.2, follow = false) { if (en.st === 'chase') return; en.st = 'chase'; en.follow = follow; if (!follow) en.trail = []; en.cv = v; en.rep = 0; en.lost = 0; E.chase = true; sfx3('growl', v3(en.x, en.y, en.z + 1.6), 1); }
@@ -38,9 +38,9 @@ export function canSee() {
 export function updateEnemy(dt, t, H) {
   if (en.st === 'off') return; const d = dp(); let arrived = false; const P = v3(en.x, en.y, en.z + 1);
   if (en.st === 'patrol' || en.st === 'investigate' || en.st === 'search') {
-    if (!en.wait) { arrived = step(dt); if (arrived) { en.wait = en.st === 'patrol' ? 1.8 + Math.random() * 2.6 : 2.6; play(Math.random() < .5 ? 'look' : 'sway'); } } else { en.wait -= dt; if (en.wait <= 0) { en.wait = 0; if (en.st === 'search' && en.sn-- > 0) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 2.2; go(en.last.x + Math.cos(a) * r, en.last.y + Math.sin(a) * r, en.last.l, 1.2, 'walk') || (en.wait = .6); } else { if (en.st !== 'patrol') H.lost?.(); en.st = 'patrol'; next(); } } }
-    const s = E.grace > 0 ? 0 : canSee(); en.see = Math.max(0, Math.min(1, en.see + (s > 0 ? dt * (.45 + s * 1.7) : -dt * .35))); if (en.see > .35 && s > 0) { en.last = {x: pl.x, y: pl.y, l: pl.l}; en.yaw += ang(face(pl.x, pl.y), en.yaw) * dt * 2; } if (en.see >= 1) { chase(2.7); H.spotted?.(); }
-    if (!pl.hide && !(E.grace > 0) && pl.noise > 0 && d < pl.noise && en.st !== 'investigate') { en.st = 'investigate'; en.last = {x: pl.x, y: pl.y, l: pl.l}; en.wait = 0; go(pl.x, pl.y, pl.l, 1.2, 'walk'); H.heard?.(); }
+    if (!en.wait) { arrived = step(dt); if (arrived) { en.wait = en.st === 'patrol' ? 1.8 + Math.random() * 2.6 : 2.6; play(Math.random() < .5 ? 'look' : 'sway'); } } else { en.wait -= dt; if (en.wait <= 0) { en.wait = 0; if (en.st === 'search' && en.sn-- > 0) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 2.2; go(en.last.x + Math.cos(a) * r, en.last.y + Math.sin(a) * r, en.last.l, 1.27, 'walk') || (en.wait = .6); } else { if (en.st !== 'patrol') H.lost?.(); en.st = 'patrol'; next(); } } }
+    const s = E.grace > 0 ? 0 : canSee(); en.see = Math.max(0, Math.min(1, en.see + (s > 0 ? dt * (.45 + s * 1.7) : -dt * .35))); if (en.see > .35 && s > 0) { en.last = {x: pl.x, y: pl.y, l: pl.l}; en.yaw += ang(face(pl.x, pl.y), en.yaw) * dt * 2; } if (en.see >= 1) { chase(2.8); H.spotted?.(); }
+    if (!pl.hide && !(E.grace > 0) && pl.noise > 0 && d < pl.noise && en.st !== 'investigate') { en.st = 'investigate'; en.last = {x: pl.x, y: pl.y, l: pl.l}; en.wait = 0; go(pl.x, pl.y, pl.l, 1.27, 'walk'); H.heard?.(); }
     if (pl.hide && d < 2.6 && !(E.grace > 0)) H.nearHide?.(dt, d);
   } else if (en.st === 'chase') {
     en.rep -= dt; if (en.follow) crumb(); const vis = !pl.hide && los(en.l, en.x, en.y, pl.l, pl.x, pl.y); if (vis) { en.lost = 0; } else en.lost += dt;
