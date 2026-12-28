@@ -1,7 +1,7 @@
 import {THREE, E, v3, initEngine, loadRoom, loadGLB, loadTex, loadChar, captureEnv, setRoomLight, rooms, ROOMS, dynamic, updateDynamics, render, resize, isTouch, giPatch} from './engine.js';
 import {findPath, initNav, initDoors, doors, door, setDoor, updateDoors, updateVisibility, pl, keys, inp, movePlayer, placeCamera, placeFlash, bindInput, lookAt, roomOf, dist, floorZ} from './world.js';
 import {readAudio, startAudio, sfx, sfx3, loop, stopLoops, setVol, A} from './audio.js';
-import {en, initEnemy, updateEnemy, animEnemy, put, go, off, patrol, chase, play, show as showEn, face, dp, scareCam} from './enemy.js';
+import {crumb, en, initEnemy, updateEnemy, animEnemy, put, go, off, patrol, chase, play, show as showEn, face, dp, scareCam} from './enemy.js';
 import {$, U, lay, say, clearSay, tickUI, objective, openDoc, close, show, journal, lockPuzzle, adventPuzzle, bellPuzzle, clockPuzzle, setAdv, black, unblack, tapBlack} from './ui.js';
 import {download, json, release} from './net.js';
 import {Reflector} from 'three/addons/objects/Reflector.js';
@@ -78,7 +78,7 @@ function setupInteract() {
   // living
   near('adv', -6.72, .55, 1.25, '달력 집', () => { let tip; if (U.read.includes('journal1') && !U.read.includes('cal') && !S.F.calh) { tip = '엘리  “날짜를 알아야 해. 주방에 엄마 달력이 걸려 있었는데.”'; S.F.calh = 1; } adventPuzzle(() => { S.inv.add('cellar'); S.F.adv = 1; sfx('drawer', .7); E1('서랍이 튀어나왔다. 지하실 열쇠다.'); arrival(); }, () => { S.F.bad = (S.F.bad || 0) + 1; E1(S.F.bad > 1 ? '위에서 뭔가 움직였다. 아무 문이나 열면 안 돼.' : '열어야 하는 날짜가 정해져 있나 봐.'); if (S.F.bad > 1) { sfx('boot1', .5, .8); E.flicker = 1; wait(1.2, () => E.flicker = 0); } }, tip); }, {if: () => !S.F.adv, r: .36, d: 2});
   read('journal1', -7.05, 5.06, .53, '할아버지의 수첩'); read('tags', -7.0, 5.75, .25, '선물 꼬리표 보기', null, {r: .3}); near('stock', -8.98, 5.32, 1.1, '양말', () => { E1('양말 네 개. 할아버지, 엄마, 메이.'); E1('마지막 하나는 뒤집혀 걸려 있다. 이름이 안 보인다.'); }, {r: .32}); near('cur', -4.98, 6.55, 1.2, '커튼 뒤에 숨기', () => hide('cur'), {r: .5, d: 1.8});
-  near('fireplace', -9.05, 5.32, .45, () => S.ph >= 11 ? (has('matches') ? '편지를 태운다 (누르고 있기)' : '벽난로 (불이 꺼졌다)') : '벽난로', () => { if (S.ph >= 11) { if (!has('matches')) E1('불이 꺼졌어. 성냥, 성냥이 필요해. 주방에!'); } else E1(S.ph >= 5 ? '재 위에 맨발 자국이 찍혀 있다. 굴뚝에서 나오는 방향이다.' : '굴뚝 안쪽에서 찬바람이 아니라, 따뜻한 숨 같은 게 내려온다.'); }, {r: .4, d: 2.0, hold: () => S.ph >= 11 && has('matches') ? 2.3 : 0, done: () => endingA()});
+  near('fireplace', -9.05, 5.32, .45, () => S.ph >= 11 ? (has('matches') ? '편지를 태운다 (누르고 있기)' : '벽난로 (불이 꺼졌다)') : '벽난로', () => { if (S.ph >= 11) { if (!has('matches')) E1('불이 꺼졌어. 성냥, 성냥이 필요해. 주방에!'); } else E1(S.ph >= 5 ? '재 위에 맨발 자국이 찍혀 있다. 굴뚝에서 나오는 방향이다.' : '굴뚝 안쪽에서 찬바람이 아니라, 따뜻한 숨 같은 게 내려온다.'); }, {r: .4, d: 2.0, hold: () => S.ph >= 11 && has('matches') ? 1.8 : 0, done: () => endingA()});
   // kitchen
   read('cal', 8.55, -.7, 1.65, '달력 보기', null, {r: .34}); near('plates', 5.27, 2.35, .95, '차려 놓은 식탁', () => { E1('접시는 네 개. 우리 식구 수대로다.'); E1('그런데 하나에는 먼지가 소복이 쌓여 있다.'); }, {r: .45}); near('milk', 5.0, .06, 1.05, '쿠키와 우유', () => E1('산타 몫의 쿠키와 우유. 손도 안 댔다. 우유가 꽁꽁 얼어 있다.'), {r: .22}); near('matches', 3.24, -.72, 1.06, '성냥 챙기기', () => { W.matches.visible = false; S.inv.add('matches'); sfx('pick', .7); E1('성냥이다. 챙겨 두자.'); }, {if: () => !has('matches'), r: .2}); near('tab', 5.27, 1.75, .45, '식탁 밑에 숨기', () => hide('tab'), {r: .3, d: 1.7});
   // cellar
@@ -113,10 +113,10 @@ function cp(n, re) {
   if (n === 1) { S.ph = 1; at(-6.95, 2.3, 1, -9.6, 3.0, 4.5); objective('방을 둘러본다'); sfx3('chime', v3(-2, 5, 1), .5); wait(1.5, () => sfx3('boot0', v3(-6, 1.5, .5), 1.2)); wait(2.4, () => { sfx3('boot2', v3(-6, .5, .5), 1.2); E1('…방울 소리. 산타다.'); E1('할아버지가 올해도 산타 옷을 입었나 봐.'); }); wait(1, () => hint(isTouch ? '왼쪽을 밀어 이동, 오른쪽을 밀어 둘러보기. 화면을 톡 치거나 손 버튼으로 조사' : '[WASD] 이동 · 마우스로 둘러보기 · [E] 조사 · [Shift] 달리기 · [C] 웅크리기')); }
   if (n === 4) { S.ph = 4; sync(); pl.flash = true; if (re) at(-3.2, 2.6, 1, -1, -1, 4); objective('아래층에서 메이를 찾는다'); door.bedroom.open = true; }
   if (n === 6) { S.ph = 6; sync(); pl.flash = true; if (re) at(-3, 9.9, 0, -2, 14, -1.6); objective('할아버지의 작업실을 조사한다'); }
-  if (n === 7) { S.ph = 7; sync(); if (re) { at(-.9, 13.4, 0, 2.5, 11, -1.4); wait(.6, chase1); } }
+  if (n === 7) { S.ph = 7; sync(); if (re) { at(.6, 11.2, 0, 4, 11.05, -1.3); wait(2.5, chase1); } }
   if (n === 9) { S.ph = 9; sync(); pl.flash = true; if (re) at(-9.6, 3.0, 1, -10.4, 2.4, 4.7); objective('거울을 본다'); }
-  if (n === 10) { S.ph = 10; sync(); pl.flash = true; if (re) at(-8.6, 2.3, 1, -4.2, 1.2, 4.6); objective('멈춘 괘종시계로 간다'); E.grace = 6; wait(3, () => { put(6.6, -2.4, 0, 0); patrol(false); door.kitchen.open = true; }); }
-  if (n === 11) { S.ph = 11; sync(); if (re) { at(-2.1, 4.2, 0, -3.8, 1.2, 1.4); wait(.4, finale); } }
+  if (n === 10) { S.ph = 10; sync(); pl.flash = true; if (re) at(-8.6, 2.3, 1, -4.2, 1.2, 4.6); objective('멈춘 괘종시계로 간다'); E.grace = re ? 12 : 8; wait(3, () => { put(6.6, -2.4, 0, 0); patrol(false); door.kitchen.open = true; }); }
+  if (n === 11) { S.ph = 11; sync(); if (re) { at(-.9, -1.4, 0, 2.6, -2.9, 1.4); wait(1.2, () => finale(true)); } }
 }
 function hint(t) { const e = $('#act'); S.hint = {t, u: S.t + 6.5}; }
 function sighting() { // the first look: from the gallery, down through the banister
@@ -131,7 +131,7 @@ function boxTaken() {
   S.F.box = 1; S.inv.add('wind'); S.inv.add('letter'); sfx('pick', .7); W.lid.rotation.x = LID; W.inlet.visible = false; openDoc('diary3', () => { E1('태엽 열쇠. 그리고… 반쯤 탄 편지. 눌어붙어서 안 펴진다.'); wait(2.6, () => { sfx3('bang0', v3(-3, 5.3, 1), 2.2); E.flicker = 1; rooms.cellar.B = .5; }); wait(4.0, () => sfx3('bang1', v3(-3, 5.3, 1), 2.4)); wait(4.4, () => say('메이', '오빠! 종소리! 저게 들었어, 뛰어!', 0, 1)); wait(5.4, () => { cp(7); chase1(); }); });
 }
 function chase1() {
-  E.flicker = .4; objective('도망친다. 통로를 지나 2층 내 방으로'); for (const n of ROOMS) { rooms[n].tint.set(1.5, .22, .14); rooms[n].B = 1.1; } setDoor(door.cellar, false); door.cellar.locked = false; door.living.open = false; put(-3, 5.9, 0, 0); en.breaker = true; en.relent = true; en.look = 1; setDoor(door.cellar, true, true); loop('chase', .85, .25); loop('drone', 0, 1); sfx('hoho', .9); chase(3.05); pl.st = 1; hint(isTouch ? '스틱을 끝까지 밀면 달린다. 문을 닫으면 시간을 번다' : '[Shift] 달리기 · 문을 닫으면 시간을 번다'); wait(9, () => E1('문! 문을 닫으면 조금은 막을 수 있어!'));
+  E.flicker = .4; objective('도망친다. 통로를 지나 2층 내 방으로'); for (const n of ROOMS) { rooms[n].tint.set(1.5, .22, .14); rooms[n].B = 1.1; } setDoor(door.cellar, false); door.cellar.locked = false; door.living.open = false; put(-3, 5.9, 0, 0); en.breaker = true; en.relent = true; en.look = 1; setDoor(door.cellar, true, true); loop('chase', .85, .25); loop('drone', 0, 1); sfx('hoho', .9); chase(2.65); pl.st = 1; hint(isTouch ? '스틱을 끝까지 밀면 달린다. 문을 닫으면 시간을 번다' : '[Shift] 달리기 · 문을 닫으면 시간을 번다'); wait(9, () => E1('문! 문을 닫으면 조금은 막을 수 있어!'));
 }
 function wardrobe() { // chase resolves inside the wardrobe
   S.ph = 8; S.F.noexit = 1; off(); en.relent = false; loop('chase', 0, 1.6); setDoor(door.bedroom, false); loop('stalk', .6, 1); objective(''); clearSay(); say('', '숨을 죽인다.');
@@ -151,11 +151,11 @@ function clockOpen() {
 }
 function placeMay(x, y, l, clip) { may.visible = true; may.position.copy(v3(x, y, floorZ(l, x, y))); if (may.clip !== clip) { may.mix.stopAllAction(); may.mix.clipAction(may.an.find(a => a.name === clip)).play(); may.clip = clip; } }
 const faceMay = (x, y) => { may.rotation.y = Math.atan2(x - may.position.x, -(y + may.position.z)); };
-function finale() {
+function finale(re) {
   E.grace = 0; loop('musicbox', 0, .5); loop('wind', .5, 1); sfx('chime', .9); wait(1.6, () => sfx('chime', .9)); wait(3.2, () => sfx('chime', .9)); S.fireOut = 1; door.living.open = true; door.kitchen.open = true; door.tunnel.locked = false; door.tunnel.open = true; door.cellar.open = true; door.cellar.locked = false; W.trunk.rotation.y = -1.9; setHands(12, 0);
-  for (const n of ROOMS) { rooms[n].tint.set(1.7, .16, .10); rooms[n].B = 1.15; rooms[n].A = .7; } E.flicker = .5; put(-5.2, 1.2, 0, Math.PI / 2); en.grow = 1; en.st = 'script'; play('laugh', 1.1); en.look = 1; en.v0 = 0; sfx3('hoho', v3(-5, 1.2, 1.6), 1.4); E.shake = 1;
+  for (const n of ROOMS) { rooms[n].tint.set(1.7, .16, .10); rooms[n].B = 1.15; rooms[n].A = .7; } E.flicker = .5; put(re ? -8.2 : -5.2, re ? 3.4 : 1.2, 0, Math.PI / 2); en.grow = 1; en.trail = []; en.st = 'script'; play('laugh', 1.1); en.look = 1; en.v0 = 0; sfx3('hoho', v3(-5, 1.2, 1.6), 1.4); E.shake = 1;
   say('손님', '열두 시다. 준 것을, 받으러 왔다.', 3.4); placeMay(-1.55, -4.35, 0, 'nervous'); faceMay(-1, -3); objective(has('matches') ? '거실 벽난로에서 편지를 태운다 / 메이와 현관으로 나간다' : '성냥(주방)을 찾아 벽난로에서 편지를 태운다 / 메이와 현관으로 나간다');
-  wait(2.3, () => { en.breaker = true; en.relent = true; en.st = 'x'; chase(3.1); loop('chase', .9, .2); }); wait(3.6, () => E1('거실 앞을 막고 있어. 집을 한 바퀴 돌아서 따돌려야 해!')); wait(8, () => say('메이', '오빠, 현관! 문이 움직여!'));
+  wait(re ? 4 : 3.2, () => { en.breaker = true; en.relent = true; en.st = 'x'; chase(2.6, true); loop('chase', .9, .2); }); wait(3.6, () => E1('거실 앞을 막고 있어. 집을 한 바퀴 돌아서 따돌려야 해!')); wait(8, () => say('메이', '오빠, 현관! 문이 움직여!'));
 }
 // ------------------------------------------------------------ endings, death
 async function endingA() {
@@ -178,7 +178,7 @@ function seat(r, x, y, yaw, clip, dz) { r.visible = true; r.position.copy(v3(x, 
 const TIPS = ['뛰면 들린다. 웅크리면 거의 들리지 않는다.', '문을 닫으면 잠깐 막을 수 있다.', '손전등 불빛은 멀리서도 보인다.', '눈앞에서 숨으면 끌려 나온다.'];
 function caught(msg) {
   if (S.dead) return; S.dead = true; pl.on = false; cancel(); clearSay(); if (U.open) close(); loop('chase', 0, .2); loop('stalk', 0, .2); sfx('scare', 1); const wasHid = pl.hide; pl.hide = null; $('#slit').className = ''; if (en.l !== pl.l) { en.l = pl.l; } en.st = 'script'; en.path = null; showEn(true); play('sway', 1, .01); en.yaw = face(wasHid ? S.back.x : pl.x, wasHid ? S.back.y : pl.y); en.look = 0; en.tilt = 0; let t = 0; E.shake = 0; $('#hud').classList.remove('on'); E.cine = dt => { t += dt; en.jaw = Math.min(.62, t * 3.4); scareCam(t); E.flash.intensity = 7; E.scareLight = 1; E.post.fear = 1; E.post.fade = t > 1.35 ? Math.max(0, 1 - (t - 1.35) * 5) : 1; };
-  const c = S.cp, keep = {cp: c, inv: [...S.inv], F: Object.assign({}, S.F), read: [...U.read]}; delete keep.F.knock; delete keep.F.noexit; if (c < 5) delete keep.F.box; setTimeout(async () => { E.post.fade = 0; await black([msg || '착한 아이는 자고 있어야지.', TIPS[Math.random() * TIPS.length | 0]], {stay: true, pre: .5}); en.jaw = 0; E.scareLight = 0; if (c === 6) { delete keep.F.box; } restore(keep); if (c === 4 && S.F.adv) { wait(2, () => { put(-7, 2, 0, 0); patrol(false); S.ph = 5; }); S.ph = 5; objective('들키지 않고 지하실로 간다'); } unblack(); }, 1750);
+  const c = S.cp, keep = {cp: c, inv: [...S.inv], F: Object.assign({}, S.F), read: [...U.read]}; delete keep.F.knock; delete keep.F.noexit; if (c < 5) delete keep.F.box; setTimeout(async () => { E.post.fade = 0; await black([msg || '착한 아이는 자고 있어야지.', TIPS[Math.random() * TIPS.length | 0]], {stay: true, pre: .5}); en.jaw = 0; E.scareLight = 0; if (c === 6) { delete keep.F.box; } restore(keep); if (c === 4 && S.F.adv) { E.grace = 12; wait(2, () => { put(7.6, 1.6, 0, 0); patrol(false); S.ph = 5; }); S.ph = 5; objective('들키지 않고 지하실로 간다'); } unblack(); }, 1750);
 }
 const HK = {caught: () => caught(), spotted: () => { sfx('sting', .9); loop('chase', .7, .3); loop('stalk', 0, 1); hint('도망쳐서 숨는다'); }, heard: () => { sfx('creak2', .5); say('???', '착한 아이… 어디 있니….', 2.8); }, lostSight: () => { loop('chase', S.ph === 7 ? .85 : 0, 2.5); loop('stalk', .5, 2); }, lost: () => {}, nearHide: (dt, d) => { S.near = d; }};
 // ------------------------------------------------------------ title
@@ -194,6 +194,7 @@ export function step(dt) {
   if (E.grace > 0) E.grace -= dt; movePlayer(dt); updateEnemy(dt, t, HK); script(dt); if (E.cine) E.cine(dt);
 }
 function script(dt) {
+  if (S.ph === 11 && en.st === 'script' && en.trail) crumb();
   if (S.F.bells && W.lid.rotation.x > LID) W.lid.rotation.x = Math.max(LID, W.lid.rotation.x - dt * 1.3); W.inlet.visible = !S.F.box;      // the chest answers the bells
   const r = E.room; if (S.ph === 1 && !S.F.rh && S.t > 14) { S.F.rh = 1; if (!has('radio')) { sfx3('radio', v3(-5.06, 3.86, 4.3), .9); say('', '책상 위의 무전기가 지직거린다.'); } }
   if ((S.ph === 4 || S.ph === 5) && r === 'cellar' && pl.y > 9.4 && !E.chase) { off(); loop('stalk', 0, 2); setDoor(door.cellar, false); S.ph = 6; cp(6); E1('할아버지 작업실이다.'); if (S.fireOut) S.fireOut = 1; }

@@ -17,8 +17,10 @@ export const face = (x, y) => Math.atan2(x - en.x, -(y - en.y));
 export function go(x, y, l, v, clip) { en.goal = {x, y, l}; en.path = findPath(en, en.goal, en.avoid); en.pi = 1; en.v = v; en.wclip = clip; return en.path; }
 const PAT = [[-7, 1.9, 0], [-5.6, 3.2, 0], [-2.6, 2.2, 0], [-.6, -2.8, 0], [6.6, -2.6, 0], [7.6, 1.6, 0], [-.8, 1.6, 0], [-3.0, 3.9, 0]], PATU = [[-2.9, 2.6, 1], [-6.6, 2.0, 1], [-9.2, 2.6, 1]];
 export function patrol(up) { en.st = 'patrol'; en.pat = up ? PAT.concat(PATU) : PAT; next(); }
-function next() { let b = null; for (let i = 0; i < 6; i++) { const p = en.pat[Math.random() * en.pat.length | 0]; if (Math.hypot(p[0] - en.x, p[1] - en.y) > 2.2) { b = p; break; } } b ||= en.pat[0]; go(b[0], b[1], b[2], .95, 'limp'); }
-export function chase(v = 3.2) { if (en.st === 'chase') return; en.st = 'chase'; en.cv = v; en.rep = 0; en.lost = 0; E.chase = true; sfx3('growl', v3(en.x, en.y, en.z + 1.6), 1); }
+function next() { let b = null; for (let i = 0; i < 6; i++) { const p = en.pat[Math.random() * en.pat.length | 0]; if (Math.hypot(p[0] - en.x, p[1] - en.y) > 2.2) { b = p; break; } } b ||= en.pat[0]; go(b[0], b[1], b[2], .85, 'limp'); }
+// With `follow` it runs along the player's own trail, so it never cuts them off by taking the short way round.
+function trail() { const T = en.trail; for (let i = T.length - 1; i >= 0; i--) { const c = T[i]; if (c.l === en.l && Math.hypot(c.x - en.x, c.y - en.y) < 1.1 && los(en.l, en.x, en.y, c.l, c.x, c.y)) { en.path = [{l: en.l, x: en.x, y: en.y}, ...T.slice(i), {l: pl.l, x: pl.x, y: pl.y}]; en.pi = 1; return; } } if (T[0]) { const e = {x: T[0].x, y: T[0].y, l: T[0].l}; go(e.x, e.y, e.l, en.v, 'run'); } }
+export function chase(v = 3.2, follow = false) { if (en.st === 'chase') return; en.st = 'chase'; en.follow = follow; if (!follow) en.trail = []; en.cv = v; en.rep = 0; en.lost = 0; E.chase = true; sfx3('growl', v3(en.x, en.y, en.z + 1.6), 1); }
 function step(dt) { // follow path
   if (!en.path || en.pi >= en.path.length) return true; const p = en.path[en.pi], dx = p.x - en.x, dy = p.y - en.y, d = Math.hypot(dx, dy);
   if (p.l !== en.l && d < .5) en.l = p.l; if (d < .16) { en.pi++; return en.pi >= en.path.length; }
@@ -27,6 +29,7 @@ function step(dt) { // follow path
   en.dt = 0; en.nb = 0; const v = en.v; en.v0 = (en.v0 || 0) + (v - (en.v0 || 0)) * Math.min(1, dt * 5); const s = Math.min(d, en.v0 * dt); en.x += dx / d * s; en.y += dy / d * s; en.yaw += ang(Math.atan2(dx, -dy), en.yaw) * Math.min(1, dt * (en.st === 'chase' ? 9 : 5));
   play(en.wclip, en.wclip === 'run' ? en.v0 / 5.0 : en.wclip === 'limp' ? en.v0 / .80 : en.v0 / .92); return false;
 }
+export function crumb() { const T = en.trail ||= [], c = T[T.length - 1]; if (!c || c.l !== pl.l || Math.hypot(c.x - pl.x, c.y - pl.y) > .55) T.push({l: pl.l, x: pl.x, y: pl.y}); }
 const ang = (a, b) => { const d = a - b; return Math.atan2(Math.sin(d), Math.cos(d)); };
 export const dp = () => en.l === pl.l ? Math.hypot(en.x - pl.x, en.y - pl.y) : Math.hypot(en.x - pl.x, en.y - pl.y, 3.2);
 export function canSee() {
@@ -35,14 +38,14 @@ export function canSee() {
 export function updateEnemy(dt, t, H) {
   if (en.st === 'off') return; const d = dp(); let arrived = false; const P = v3(en.x, en.y, en.z + 1);
   if (en.st === 'patrol' || en.st === 'investigate' || en.st === 'search') {
-    if (!en.wait) { arrived = step(dt); if (arrived) { en.wait = en.st === 'patrol' ? 1.8 + Math.random() * 2.6 : 2.6; play(Math.random() < .5 ? 'look' : 'sway'); } } else { en.wait -= dt; if (en.wait <= 0) { en.wait = 0; if (en.st === 'search' && en.sn-- > 0) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 2.2; go(en.last.x + Math.cos(a) * r, en.last.y + Math.sin(a) * r, en.last.l, 1.35, 'walk') || (en.wait = .6); } else { if (en.st !== 'patrol') H.lost?.(); en.st = 'patrol'; next(); } } }
-    const s = E.grace > 0 ? 0 : canSee(); en.see = Math.max(0, Math.min(1, en.see + (s > 0 ? dt * (.45 + s * 1.7) : -dt * .35))); if (en.see > .35 && s > 0) { en.last = {x: pl.x, y: pl.y, l: pl.l}; en.yaw += ang(face(pl.x, pl.y), en.yaw) * dt * 2; } if (en.see >= 1) { chase(3.15); H.spotted?.(); }
-    if (!pl.hide && !(E.grace > 0) && pl.noise > 0 && d < pl.noise && en.st !== 'investigate') { en.st = 'investigate'; en.last = {x: pl.x, y: pl.y, l: pl.l}; en.wait = 0; go(pl.x, pl.y, pl.l, 1.35, 'walk'); H.heard?.(); }
+    if (!en.wait) { arrived = step(dt); if (arrived) { en.wait = en.st === 'patrol' ? 1.8 + Math.random() * 2.6 : 2.6; play(Math.random() < .5 ? 'look' : 'sway'); } } else { en.wait -= dt; if (en.wait <= 0) { en.wait = 0; if (en.st === 'search' && en.sn-- > 0) { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 2.2; go(en.last.x + Math.cos(a) * r, en.last.y + Math.sin(a) * r, en.last.l, 1.2, 'walk') || (en.wait = .6); } else { if (en.st !== 'patrol') H.lost?.(); en.st = 'patrol'; next(); } } }
+    const s = E.grace > 0 ? 0 : canSee(); en.see = Math.max(0, Math.min(1, en.see + (s > 0 ? dt * (.45 + s * 1.7) : -dt * .35))); if (en.see > .35 && s > 0) { en.last = {x: pl.x, y: pl.y, l: pl.l}; en.yaw += ang(face(pl.x, pl.y), en.yaw) * dt * 2; } if (en.see >= 1) { chase(2.7); H.spotted?.(); }
+    if (!pl.hide && !(E.grace > 0) && pl.noise > 0 && d < pl.noise && en.st !== 'investigate') { en.st = 'investigate'; en.last = {x: pl.x, y: pl.y, l: pl.l}; en.wait = 0; go(pl.x, pl.y, pl.l, 1.2, 'walk'); H.heard?.(); }
     if (pl.hide && d < 2.6 && !(E.grace > 0)) H.nearHide?.(dt, d);
   } else if (en.st === 'chase') {
-    en.rep -= dt; const vis = !pl.hide && los(en.l, en.x, en.y, pl.l, pl.x, pl.y); if (vis) { en.lost = 0; } else en.lost += dt;
+    en.rep -= dt; if (en.follow) crumb(); const vis = !pl.hide && los(en.l, en.x, en.y, pl.l, pl.x, pl.y); if (vis) { en.lost = 0; } else en.lost += dt;
     if (pl.hide) { if (en.hs === undefined) en.hs = en.lost < 1.1 && d < 6 ? 1 : 0; if (en.hs) { if (en.rep <= 0) { go(pl.hide.ax, pl.hide.ay, pl.hide.l, en.cv, 'run'); en.rep = .5; } if (Math.hypot(en.x - pl.hide.ax, en.y - pl.hide.ay) < 1.0) return H.caught(); } else { E.chase = false; en.hs = undefined; en.st = 'search'; en.sn = 3; en.last = {x: pl.hide.ax, y: pl.hide.ay, l: pl.hide.l}; en.wait = 0; go(pl.hide.ax, pl.hide.ay, pl.hide.l, 1.5, 'walk'); H.lostSight?.(); return; } }
-    else { en.hs = undefined; if (en.rep <= 0) { en.rep = .35; en.last = {x: pl.x, y: pl.y, l: pl.l}; const near = vis && en.l === pl.l && d < 2.2; go(pl.x, pl.y, pl.l, en.cv * (d > 9 ? 1.22 : 1), 'run'); if (near && !en.path) en.path = [{l: en.l, x: en.x, y: en.y}, {l: pl.l, x: pl.x, y: pl.y}]; } if (en.lost > (en.relent ? 1e9 : 9) && d > 8) { E.chase = false; en.st = 'search'; en.sn = 3; en.wait = 0; go(en.last.x, en.last.y, en.last.l, 1.4, 'walk'); H.lostSight?.(); } }
+    else { en.hs = undefined; if (en.rep <= 0) { en.rep = .35; en.last = {x: pl.x, y: pl.y, l: pl.l}; const near = vis && en.l === pl.l && d < 2.2; en.v = en.cv * (d > 14 ? 1.12 : 1); en.wclip = 'run'; if (en.follow && !vis && !en.dt) trail(); else if (!(en.follow && en.dt)) go(pl.x, pl.y, pl.l, en.cv * (d > 14 ? 1.12 : 1), 'run'); if (near && !en.path) en.path = [{l: en.l, x: en.x, y: en.y}, {l: pl.l, x: pl.x, y: pl.y}]; } if (en.lost > (en.relent ? 1e9 : 9) && d > 8) { E.chase = false; en.st = 'search'; en.sn = 3; en.wait = 0; go(en.last.x, en.last.y, en.last.l, 1.4, 'walk'); H.lostSight?.(); } }
     step(dt); if (!pl.hide && en.l === pl.l && d < .92 && vis) return H.caught();
   } else if (en.st === 'script') { if (step(dt) && en.done) { const f = en.done; en.done = null; f(); } }
   if (en.v0 > .1 && en.path) { en.ph = (en.ph || 0) + dt * (en.wclip === 'run' ? 3.5 : en.v0 * 1.35); if (en.ph > 1) { en.ph = 0; const occ = roomOf(en.l, en.x, en.y) !== E.room; sfx3('boot' + (Math.random() * 4 | 0), P, en.st === 'chase' ? 1.1 : .85, .92 + Math.random() * .12, 3.4, occ); if (d < 4 && !pl.hide) E.shake = Math.max(E.shake || 0, .10 * (1 - d / 5)); } }
