@@ -16,6 +16,7 @@
 
 ## 출처
 
-- 모델, 재질, 소리는 직접 만들었습니다. 액자와 영정 속 인물은 MakeHuman 기본 모델(CC0)로 만든 가상의 사람입니다. 속삭임과 전화 목소리는 eSpeak NG로 만든 뒤 가공했습니다.
+- 모델, 재질, 소리는 직접 만들었습니다. 액자와 영정 속 인물은 MakeHuman 기본 모델(CC0)로 만든 가상의 사람입니다. 속삭임은 eSpeak NG로 만든 뒤 가공했습니다.
+- 삼촌 목소리: 실제 성우가 아니라 AI 음성 합성입니다. Qwen3-TTS 1.7B(Alibaba Qwen, [Apache-2.0](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base))로 만든 뒤 옛날 유선 전화 소리로 가공했습니다.
 - 3D 엔진: three.js (MIT, jsDelivr에서 불러옴)
 - 글꼴: 나눔명조, 나눔손글씨 붓, 송명, Yuji Boku, Yuji Syuku (SIL OFL)

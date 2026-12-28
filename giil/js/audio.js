@@ -1,5 +1,5 @@
 // 소리: 전부 직접 합성한 음원 + 공간 음향
-const NAMES = 'amb_house amb_dread wind chase wood0 wood1 wood2 wood3 paper0 paper1 paper2 paper3 bare0 bare1 bare2 creak0 creak1 creak2 creak3 door_open door_slide door_shut knock latch chime brass bigbell ring tick heart match blow power buzz paper_s cloth clink drawer static sting1 sting2 boom riser breath moan1 scream lullaby lullaby_low ending title w_aga w_cold w_open w_mother w_name w_here phone1 phone2'.split(' ');
+const NAMES = 'amb_house amb_dread wind chase wood0 wood1 wood2 wood3 paper0 paper1 paper2 paper3 bare0 bare1 bare2 creak0 creak1 creak2 creak3 door_open door_slide door_shut knock latch chime brass bigbell ring tick heart match blow power buzz paper_s cloth clink drawer static sting1 sting2 boom riser breath moan1 scream lullaby lullaby_low ending title w_aga w_cold w_open w_mother w_name w_here tel1a tel1b tel1c tel2a tel2b tel2c'.split(' ');
 export class Sound {
   constructor() { this.raw = {}; this.buf = {}; this.loops = {}; this.live = {}; this.vol = 1; this.all = new Set(); }
   async load(base, tick) { this.loops = await fetch(base + 'loops.json').then(r => r.json()); await Promise.all(NAMES.map(n => fetch(base + 'snd/' + n + '.mp3').then(r => r.arrayBuffer()).then(b => { this.raw[n] = b; tick(); }).catch(() => tick()))); }
