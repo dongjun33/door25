@@ -62,14 +62,14 @@ export class Engine {
   }
   /* ================= loading: assets ship in a few packs so progress is real bytes ================= */
   async packs(base, onp) {
-    const I = await fetch(base + 'pack/index.json').then(r => { if (!r.ok) throw Error('index ' + r.status); return r.json(); }); this.I = I; const total = I.size.concat(Object.values(I.img)).reduce((a, b) => a + b, 0); let got = 0; this.tick = n => { got += n; onp(got / total); };
+    const I = await fetch(base + 'pack/index.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw Error('index ' + r.status); return r.json(); }); this.I = I; const total = I.size.concat(Object.values(I.img)).reduce((a, b) => a + b, 0); let got = 0; this.tick = n => { got += n; onp(got / total); };
     const B = await Promise.all(I.size.map(async (n, i) => { for (let t = 0; ; t++) { let mine = 0; try { const r = await fetch(`${base}pack/p${i}.bin`); if (!r.ok) throw Error(`pack ${i} ${r.status}`); const u = new Uint8Array(n); if (r.body && r.body.getReader) { const d = r.body.getReader(); for (; ;) { const { done, value } = await d.read(); if (done) break; u.set(value, mine); mine += value.length; got += value.length; onp(got / total); } } else { u.set(new Uint8Array(await r.arrayBuffer())); mine = n; got += n; onp(got / total); } if (mine != n) throw Error('pack ' + i); return u.buffer; } catch (e) { got -= mine; if (t >= 2) throw e; } } }));
     this.file = n => { const f = I.files[n]; if (!f) throw Error('no file ' + n); return B[f[0]].slice(f[1], f[1] + f[2]); }; this.json = n => JSON.parse(new TextDecoder().decode(this.file(n)));
   }
   async load(base, onp) {
     await this.packs(base, onp); const J = async u => this.json(u), B = async u => this.file(u);
-    const W = this.W = await J('mdl/world.json'), X = await J('mdl/extra.json'); Object.assign(W.mats, X.mats); Object.assign(W.dyn, X.dyn); let bin, probe;
-    const files = new Set(['lm0.jpg', 'lm1.jpg', 'bb1.jpg', 'bb2.jpg', 'bb3.jpg', 'gh_strand.png']);
+    const W = this.W = await J('mdl/world.json'), X = await J('mdl/extra.json'); Object.assign(W.mats, X.mats); Object.assign(W.dyn, X.dyn); W.mats.bbB.d = 'bb4.jpg'; let bin, probe;
+    const files = new Set(['lm0.jpg', 'lm1.jpg', 'bb1.jpg', 'bb2.jpg', 'bb3.jpg', 'bb4.jpg', 'gh_strand.png']);
     for (const m of Object.values(W.mats)) for (const k of 'dnr') if (m[k]) files.add(m[k]);
     for (const c of ['gh', 'f1', 'm1', 'm2']) { files.add(c + '_head.jpg'); files.add(c + '_body.jpg'); files.add(c + '_body_n.jpg'); files.add(c + '_head_n.jpg'); if (c != 'm2') files.add(c + '_opac.png'); }
     const tasks = [...files].map(f => () => this.loadTex(base, f));
@@ -85,7 +85,7 @@ export class Engine {
     const S = this.sheets = this.sheets || {}; if (S[f]) return S[f]; return S[f] = (async () => { let b; for (let t = 0; ; t++) { try { const r = await fetch(base + 'tex/' + f); if (!r.ok) throw Error(f + ' ' + r.status); b = await r.blob(); break; } catch (e) { if (t >= 2) throw e; } } this.tick(this.I.img[f]); const u = URL.createObjectURL(b); return new Promise((ok, no) => { const im = new Image(); im.onload = () => { ok(im); setTimeout(() => URL.revokeObjectURL(u), 9e3); }; im.onerror = () => no(Error('image ' + f)); im.src = u; }); })();
   }
   async loadTex(base, name) {
-    const q = this.I.rect[name]; if (!q) throw Error('no texture ' + name); const im = await this.sheet(base, q[0]); const w = q[3] || im.width, h = q[4] || im.height;
+    const q = this.I.rect[name] || (name == 'bb4.jpg' && [name]); if (!q) throw Error('no texture ' + name); const im = await this.sheet(base, q[0]); const w = q[3] || im.width, h = q[4] || im.height;
     const keep = /^(lm|bb|decal|kok|painted_pl|terrazzo|gh_)/.test(name), nr = /_[nr]\.jpg$/.test(name), small = this.q == 0 && !keep && (w > 512 || nr && w > 256); let src = im;
     if (small || q.length > 1) { const c = document.createElement('canvas'); c.width = small ? w / 2 : w; c.height = small ? h / 2 : h; c.getContext('2d').drawImage(im, q[1] || 0, q[2] || 0, w, h, 0, 0, c.width, c.height); src = c; }
     const t = new THREE.Texture(src); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = this.q == 0 ? 2 : 8;
@@ -142,6 +142,7 @@ export class Engine {
     for (const m of meshes) {
       const n = m.n, q = new Uint16Array(bin, m.p, n * 3), P = new Float32Array(n * 3), N = new Int8Array(bin.slice(m.nn, m.nn + n * 3)), uq = new Uint16Array(bin, m.uv, n * 2), U = new Float32Array(n * 2), N4 = new Int8Array(n * 4);
       const s = m.sc / 65535; for (let i = 0; i < n; i++) { for (let c = 0; c < 3; c++) { P[i * 3 + c] = q[i * 3 + c] * s + m.mn[c]; N4[i * 4 + c] = N[i * 3 + c]; } U[i * 2] = uq[i * 2] / 65535 * m.us[0] + m.u0[0]; U[i * 2 + 1] = uq[i * 2 + 1] / 65535 * m.us[1] + m.u0[1]; }
+      if (m.m == 'decal' && m.g == 'b') for (let i = 0; i < n; i++) { if (U[i * 2 + 1] > .128) continue; const u = U[i * 2]; if (u < .0905) U[i * 2] += .181640625; else if (u > .637 && u < .7265) U[i * 2] -= .181640625; } // B반 붓글씨에서 '水野'를 뺀다 (A반에만 있어야 한다)
       const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(N4, 4, true)); G.setAttribute('uv', new THREE.BufferAttribute(U, 2));
       if (m.k == 'l') G.setAttribute('aLm', new THREE.BufferAttribute(new Uint16Array(bin.slice(m.l, m.l + n * 4)), 2, true));
       else if (m.l !== undefined) { const L = g8.subarray(m.l, m.l + n * 6), a = new Uint8Array(n * 4), b = new Uint8Array(n * 4); for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) { a[i * 4 + c] = L[i * 6 + c]; b[i * 4 + c] = L[i * 6 + 3 + c]; } G.setAttribute('aL0', new THREE.BufferAttribute(a, 4, true)); G.setAttribute('aL1', new THREE.BufferAttribute(b, 4, true)); }

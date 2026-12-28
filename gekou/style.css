@@ -16,7 +16,7 @@ section{position:fixed;inset:0;display:none;z-index:20}section.on{display:flex}
 #actP{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%;display:none}#act.hold #actP{display:block}
 .touch #act{top:auto;bottom:calc(26px + env(safe-area-inset-bottom));min-height:52px;background:#0b0c0dcc;border:1px solid #e9e2d055;border-radius:4px;padding:8px 22px}.touch #act kbd{display:none}
 #sub{position:fixed;left:50%;bottom:16%;transform:translateX(-50%);width:min(680px,88vw);text-align:center;font-size:19px;line-height:1.65;white-space:pre-line;text-shadow:0 0 3px #000,0 1px 8px #000,0 0 18px #000;opacity:0;transition:opacity .35s;pointer-events:none;z-index:8}
-#sub.on{opacity:1}#sub b{display:block;font-size:15px;color:#d9b98a;font-weight:700}
+#sub:before{content:'';position:absolute;inset:-22px -26px;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.62),rgba(0,0,0,.4) 55%,transparent)}#sub.on{opacity:1}#sub b{display:block;font-size:15px;color:#d9b98a;font-weight:700}
 .touch #sub{bottom:calc(98px + env(safe-area-inset-bottom));font-size:17px}
 #toasts{position:fixed;left:max(24px,env(safe-area-inset-left));top:max(24px,calc(env(safe-area-inset-top) + 12px));z-index:9;pointer-events:none;display:grid;gap:12px}
 .toast{padding-left:14px;border-left:2px solid var(--red);text-shadow:0 1px 6px #000;animation:in .5s;transition:opacity .8s}.toast.off{opacity:0}.toast b{display:block;font-size:18px;line-height:1.4}.toast small{font-size:14px;color:#cbc3b0}
