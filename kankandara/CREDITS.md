@@ -11,7 +11,7 @@
 | Rock023 — ambientCG | 바위 질감 | https://ambientcg.com/view?id=Rock023 (Terrain3D 저장소 https://github.com/TokisanGames/Terrain3D 데모) | CC0 1.0 |
 | Plywood, Old Wooden Floor 02 — Poly Haven | 나무 질감 | https://polyhaven.com/a/plywood · https://polyhaven.com/a/old_wooden_floor_02 | CC0 1.0 |
 | Television 01, Vintage Grandfather Clock 01, Wooden Bucket 01, Tea Set 01, Brass Candleholders 01, Round Spectacles — Poly Haven | 할머니 집 소품, 안경 | https://polyhaven.com/a/Television_01 · https://polyhaven.com/a/vintage_grandfather_clock_01 · https://polyhaven.com/a/wooden_bucket_01 · https://polyhaven.com/a/tea_set_01 · https://polyhaven.com/a/brass_candleholders_01 · https://polyhaven.com/a/round_spectacles | CC0 1.0 |
-| Microsoft Rocketbox Avatar Library | 사람 일곱 명과 칸칸다라의 바탕 몸. 얼굴·옷·머리·팔을 Blender에서 고쳤습니다 | https://github.com/microsoft/Microsoft-Rocketbox | MIT |
+| Microsoft Rocketbox Avatar Library | 사람 일곱 명과 칸칸다라의 바탕 몸. 얼굴·옷·머리·팔을 Blender에서 고쳤습니다. 걷기·뛰기·서 있기 동작 기록도 여기서 뽑았습니다(`assets/mocap.json`) | https://github.com/microsoft/Microsoft-Rocketbox | MIT |
 
 울타리, 방울, 사당, 상자, 단지, 막대, 문양, 부적, 돌등, 돌부처, 우물, 도리이, 숯가마, 전봇대, 간판, 등불, 손전등, 게다, 트럭, 할머니 집, 교실, 칸칸다라의 뱀 몸은 `tools/blender/`의 스크립트로 직접 만들었습니다.
 유래를 들려주는 먹그림도 `tools/blender/ink.py`로 직접 그렸습니다.

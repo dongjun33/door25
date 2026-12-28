@@ -76,10 +76,10 @@ export class Sim {
       yield () => H().some(h => h.side === 'out' || h.climb);
       // 걸릴 친구는 사람이 넘을 때 바로 뒤에 붙는다
       if (dist2(p.x, p.z, 1.6, 21) > 4) { const h = H().find(q => q.side === 'out' || q.climb); this.place(pl, clamp(h.x + 1.5, -4, 4), 20.9, Math.PI, 'in'); }
-      this.climb(p); yield 1.0; this.snag(p); }
-    else { const order = []; yield () => { H().forEach(h => { if ((h.climb || h.side === 'out') && !order.includes(h.i)) order.push(h.i); }); return order.length >= 3 || H().length < 3 || H().every(h => h.z > 120); }; const p = this.P[order[2] ?? 0]; if (order.length >= 3 && p.human && p.climb) { yield () => !p.climb || p.climb.k > .45; this.snag(p); } }
+      this.climb(p); yield 1.65; this.snag(p); }
+    else { const order = []; yield () => { H().forEach(h => { if ((h.climb || h.side === 'out') && !order.includes(h.i)) order.push(h.i); }); return order.length >= 3 || H().length < 3 || H().every(h => h.z > 120); }; const p = this.P[order[2] ?? 0]; if (order.length >= 3 && p.human && p.climb) { yield () => !p.climb || p.climb.k > .6; this.snag(p); } }
     if (this.snagged === undefined || this.snagged === null) return; t0 = this.T; this.setGoal('pull'); this.say('snag', { now: true });
-    yield () => this.pull >= N.pullNeed || this.T - t0 > N.snagTime; const p = this.P[this.snagged]; p.state = 'free'; p.climb = { t: 0, d: .7, from: 'in', x: p.x, k: 0 }; this.ev({ t: 'freed', i: p.i, help: this.pull >= N.pullNeed }); this.say('pulled', { now: true }); yield () => !p.climb; this.snagged = null; if (!p.human) this.F[p.i].go(0, 151, true);
+    yield () => this.pull >= N.pullNeed || this.T - t0 > N.snagTime; const p = this.P[this.snagged]; p.state = 'free'; const cd = this.D.rules.night2.climb, t1 = cd - 1.16; p.climb = { t: t1, d: cd, from: 'in', x: p.x, k: t1 / cd }; p.yaw = Math.PI; this.ev({ t: 'freed', i: p.i, t0: t1, help: this.pull >= N.pullNeed }); this.say('pulled', { now: true }); yield () => !p.climb; this.snagged = null; if (!p.human) this.F[p.i].go(0, 151, true);
   }
   snag(p) { this.snagged = p.i; this.pull = 0; p.climb = null; p.state = 'snag'; p.side = 'in'; p.z = this.w.map.climb.z; p.spd = 0; this.ev({ t: 'snag', i: p.i, x: p.x }); }
   snagHold() { return this.snagged !== null && this.snagged !== undefined; }
@@ -102,7 +102,7 @@ export class Sim {
     let hinted = false, dream = false; const f = this.F.find((f, i) => !this.P[i].human && i !== this.B), spots = [[1.6, -1.2], [1.2, -3.4], [-1.7, 1.2], [1.8, 1.2]]; let fi = 0, ft = this.T + 9;
     while (!this.found) { yield .25; const t = this.T - t0; if (f && this.T > ft) { ft = this.T + 13; const s = spots[fi++ % spots.length]; f.go(s[0], s[1]); } if (!dream && t > R.nightmareAfter && !this.P[this.B].human) { dream = true; this.say('nightmareB'); } if (!hinted && t > R.hintAfter) { hinted = true; this.say('hintself'); } }
     this.say('found', { now: true }); this.g.st = 'back'; this.setGoal('showit'); this.sub = 'show'; this.shown = false; if (f) f.go(1.5, .9);
-    yield () => this.shown; this.g.st = 'sit'; this.sub = 'truth'; this.setGoal(null); yield* this.cut('confront', 11, 'confront'); yield* this.cut('truth', 47, 'truth'); yield* this.cut('drawing', 24, 'drawing'); this.paper(); this.P[this.B].state = 'free';
+    yield () => this.shown; this.g.st = 'sit'; this.sub = 'truth'; this.setGoal(null); yield* this.cut('confront', 11, 'confront'); yield* this.cut('truth', 49, 'truth'); yield* this.cut('drawing', 24, 'drawing'); this.paper(); this.P[this.B].state = 'free';
   }
   *night2() {
     const N = this.D.rules.night2, W = this.w, M = this.M, FP = this.P.filter(p => p.i !== this.B), hum = FP.filter(p => p.human);

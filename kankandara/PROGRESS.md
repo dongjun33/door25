@@ -24,7 +24,7 @@
 ## 파일 지도
 - `index.html`, `style.css` — 화면. `src/client/main.js`(메뉴·설정·되풀이), `game.js`(진행 중 화면), `cuts.js`(컷신), `ui.js`, `audio.js`, `lobby.js`, `net.js`, `mqtt.js`, `session.js`
 - `src/sim/` — `sim.js`(진행 대본), `monster.js`, `friend.js`, `bot.js`(시험용 자동 플레이어)
-- `src/client/gfx.js` 재질·그림자·안개·후처리, `mood.js` 구간별 색, `forest.js`·`stage.js`·`house.js`·`classroom.js` 장소, `kk.js` 괴물 움직임, `human.js` 사람 움직임
+- `src/client/gfx.js` 재질·그림자·안개·후처리, `mood.js` 구간별 색, `forest.js`·`stage.js`·`house.js`·`classroom.js` 장소, `kk.js` 괴물 움직임, `human.js` 사람 움직임(`mocap.js` 걷기·뛰기 동작 기록, `vault.js` 울타리 넘기와 걸리기)
 - `tools/blender/*.py` 모델 제작, `tools/opt.mjs` GLB 줄이기, `tools/snd.py` 소리 합성, `tools/fonts.py` 글꼴 줄이기(대사를 고치면 다시 돌린다), `tools/map/gen_map.mjs` 맵 생성
 - `models/` — 압축하지 않은 GLB 원본(로블록스로 옮길 때 쓴다). 게임은 읽지 않는다
 - 시험: `tools/test/all.sh [판 수]`(화면 없이 규칙 전체), `tools/test/solo.cjs`(브라우저에서 혼자 하기 완주), `tools/test/party.cjs`(브라우저 여러 개 파티), 주소 뒤 `?auto=A&from=night2&steps=2&q=0`(A·B·C·D 자동 플레이)
@@ -42,6 +42,8 @@
 - 거미 문양을 새하얀 도안에서 누런 붓 그림(먹 번짐, 다리 여섯)으로 바꿨다. 그리는 코드는 `tools/blender/crest.py`, 결과는 `assets/tex/crest.webp`와 `print.webp`. 대사도 '하얀'을 뺐다. 이 시리즈의 집안마다 문양이 하나씩 있다는 설정이라 뒤 작품에서도 같은 붓 방식으로 그린다.
 - 울타리 대사: 철조망이 안쪽으로 휜 까닭을 분명히 했다("이거, 왜 안쪽으로 휘어 있어?" / "…못 나오게 하려고.").
 - 예고편(1분 32초, 1920×1080): `tools/trailer/`. `render.cjs`가 `shots.js`·`list.js`의 장면을 프레임으로 찍고, `edit.py`가 잇고(1부 옛 방송 화면, 자막, 제목), `sound.py`가 소리를 만든다. 완성 영상은 저장소에 넣지 않았다. 괴물의 하반신과 결말은 넣지 않는다.
+- 설정: **건드리면 안 되는 것(금기)이 여럿 있고 일곱 집이 하나씩 나눠 맡는다.** 상자의 문양 일곱은 그 집들이고, 거미 집(마에지마)이 맡은 것이 칸칸다라다. 잎 세 장 집은 할머니 집 문발·도시락과 상자 옆면에 흔적이 있다(다음 작품 후보). 할머니가 전화하는 상대도 다른 집이다.
+- 사람 움직임을 바꿨다. 걷기·뛰기·서 있기는 Rocketbox 동작 기록(`tools/blender/mocap.py` → `assets/mocap.json`), 울타리는 실제 밧줄 자리(`stage.js ropeAt`)에 손발을 붙여 오르고 뛰어내린다(`vault.js`). 넘는 시간 2.3 → 2.8초. 1인칭 시점은 머리뼈를 따라간다. 옆에서 보는 점검 장면은 `tools/trailer/motion.js`(`LIST=motion`).
 
 ## 남은 일 (다음에 이어서 한다면)
 - 실제 휴대폰·태블릿에서 프레임, 발열, 소리 크기를 재고 `V.setQ`의 화질 단계를 맞춘다.

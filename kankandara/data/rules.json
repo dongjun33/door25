@@ -4,7 +4,7 @@
  "nav": { "trailHalf": 3.4, "outHalf": 5.5 },
  "night1": { "drag1": 36, "drag2": 78, "peekHold": 4.2, "chaseGrace": 2.2, "snagTime": 9, "pullNeed": 1.6, "boxLook": 7.5, "nagEvery": 14 },
  "house": { "hintAfter": 70, "nightmareAfter": 28 },
- "night2": { "painTime": 600, "holdPain": 0.12, "bellPain": 0.012, "holdTime": 3, "holdCool": 9, "bellCool": 7, "scatterSolo": 3, "scatterParty": 4, "peacefulStart": 22, "grabMash": 9, "grabTime": 6.5, "friendHelp": 2.0, "injuredClimb": 7.0, "climb": 2.3, "climbHelped": 3.0, "chasePain": 0.0 },
+ "night2": { "painTime": 600, "holdPain": 0.12, "bellPain": 0.012, "holdTime": 3, "holdCool": 9, "bellCool": 7, "scatterSolo": 3, "scatterParty": 4, "peacefulStart": 22, "grabMash": 9, "grabTime": 6.5, "friendHelp": 2.0, "injuredClimb": 7.0, "climb": 2.8, "climbHelped": 3.4, "chasePain": 0.0 },
  "gaze": { "limit": 0.5, "warn": 0.2, "decay": 0.12, "half": 0.34, "maxDist": 34, "darkDist": 9, "bDown": -0.62 },
  "hints": [
   { "wrong": 1, "show": "which" },
