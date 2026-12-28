@@ -96,7 +96,7 @@ export class Seeker {
       else if (s && this.seen > .25) { this.turn(Math.atan2(P.pos.x - T.pos.x, P.pos.z - T.pos.z), 5, dt); }
       else {
         if (this.wait > 0) { this.wait -= dt; } else if (this.step(dt, this.mode === 'search' ? (o.search || 1.5) : (o.walk || 1.15))) { this.wait = .5 + Math.random() * 1.6; if (this.mode === 'search') { this.sn = (this.sn || 0) + 1; if (this.sn > 3) { this.sn = 0; this.setMode('patrol'); this.next(); } else { const a = Math.random() * 6.28, r = 1.2 + Math.random() * 2.2; this.goto({ x: this.last.x + Math.cos(a) * r, z: this.last.z + Math.sin(a) * r }); } } else this.next(); }
-        sp = this.wait > 0 ? 0 : this.speed; this.nv -= dt; if (this.nv < 0) { this.nv = 6 + Math.random() * 8; this.say(this.mode === 'search' ? ['t_smell', 't_where', 't_name'][Math.random() * 3 | 0] : ['t_hide', 't_name', 't_where'][Math.random() * 3 | 0], .85); }
+        sp = this.wait > 0 ? 0 : this.speed; this.nv -= dt; if (this.nv < 0) { this.nv = (o.talk || 6) + Math.random() * (o.talk || 8); this.say(this.mode === 'search' ? ['t_smell', 't_where', 't_name'][Math.random() * 3 | 0] : ['t_hide', 't_name', 't_where'][Math.random() * 3 | 0], .85); }
       }
     } else if (this.mode === 'found') { T.coverT = 0; T.look.copy(P.pos).y += 1.3; T.lookKT = 1; T.reachT = ss(this.tm / 1.1); if (!P.closed) { this.last.copy(P.pos); } this.turn(Math.atan2(this.last.x - T.pos.x, this.last.z - T.pos.z), 9, dt); if (this.tm > (o.grace || 1.15)) { this.setMode('chase'); this.goto(this.last); this.rp = 0; } }
     else if (this.mode === 'chase') {
