@@ -170,7 +170,7 @@ export class Sim {
   dropSticks(p) { for (let k = 0; k < p.sticks; k++) { const s = this.loose.find(s => s.got && s.by === p.i); if (!s) break; let x = p.x + Math.cos(k * 2.1) * .7, z = p.z + Math.sin(k * 2.1) * .7;[x, z] = this.w.move('in', x, z, 0, 0); s.got = false; s.by = undefined; s.x = x; s.z = z; s.lm = this.w.landmarkNear(x, z).id; } p.sticks = 0; }
   helper(p) { return this.P.find(q => q !== p && !q.human && q.i !== this.B && !q.taken && dist2(q.x, q.z, p.x, p.z) < 14); }
   // ── 사람의 입력 ──
-  input(i, d) { const p = this.P[i]; if (!p || !p.human) return; p.pitch = d.p; if (p.state === 'eyes') { p.yaw = d.w; return; } if (d.e !== p.tele) return; if (!p.climb && (p.state === 'free') && !this.cutId) { if (dist2(d.x, d.z, p.x, p.z) < 6) { p.x = d.x; p.z = d.z; } p.spd = d.s; } if (!p.climb) p.yaw = d.w; const l = !!d.l; if (l && p.arm && p.sticks) this.dropSticks(p); if (p.state === 'free') p.light = l; }
+  input(i, d) { const p = this.P[i]; if (!p || !p.human) return; p.pitch = d.p; if (p.state === 'eyes') { p.yaw = d.w; return; } if (d.e !== p.tele) return; if (!p.climb && (p.state === 'free') && !this.cutId) { /* 인터넷이 잠깐 끊겼다 이어지면 그 사이 움직인 만큼은 받아 준다. 그래도 너무 멀면 되돌려 놓는다 */ if (dist2(d.x, d.z, p.x, p.z) < 6 + 7 * (this.T - (p.lt ?? this.T))) { p.x = d.x; p.z = d.z; p.lt = this.T; } else { p.tele++; p.lt = this.T; return; } p.spd = d.s; } else p.lt = this.T; if (!p.climb) p.yaw = d.w; const l = !!d.l; if (l && p.arm && p.sticks) this.dropSticks(p); if (p.state === 'free') p.light = l; }
   act(i, a) {
     const p = this.P[i], W = this.w; if (!p || !p.human) return; const free = p.state === 'free' && !p.climb && !this.cutId;
     switch (a.a) {

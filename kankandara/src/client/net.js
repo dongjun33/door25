@@ -1,13 +1,13 @@
 // 파티 연결. 공개 중계(MQTT)로 서로를 찾고, 기기끼리 바로(WebRTC) 잇는다. 안 되면 암호화한 채 중계로 주고받는다.
 import { Mqtt } from './mqtt.js'; import { LocalHost } from './session.js'; import { Sim } from '../sim/sim.js';
-export const VER = 'kk1', AB = 'ACDEFHJKMNPRTWXY3479'; // 0·O, 1·I·L, 2·Z, 5·S, 6·G, 8·B, U·V는 뺐다
+export const VER = 'kk2', AB = 'ACDEFHJKMNPRTWXY3479'; // 0·O, 1·I·L, 2·Z, 5·S, 6·G, 8·B, U·V는 뺐다
 export const mkCode = () => Array.from(crypto.getRandomValues(new Uint8Array(5)), b => AB[b % AB.length]).join('');
 export const fixCode = s => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 const Qs = new URLSearchParams(location.search); // 시험할 때만 다른 중계를 쓴다: ?mq=ws://…&norelay=1&nortc=1
 const BROKERS = Qs.get('mq') ? Qs.get('mq').split(',') : ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://test.mosquitto.org:8081/mqtt'];
 const ICE = [{ urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] }, { urls: 'stun:stun.cloudflare.com:3478' }];
 const te = new TextEncoder(), td = new TextDecoder(), rid = () => Array.from(crypto.getRandomValues(new Uint8Array(8)), b => (b % 36).toString(36)).join(''), wait = ms => new Promise(r => setTimeout(r, ms));
-export const WHY = { rtc: '이 브라우저는 파티에 필요한 연결을 지원하지 않습니다.', secure: '보안 연결(https)이 아니라서 파티를 열 수 없습니다.', broker: '연결을 도와주는 공개 중계 서버에 닿지 못했습니다. 회사·학교 와이파이나 일부 통신망은 이 연결을 막습니다. 다른 와이파이나 휴대폰 데이터로 바꿔 보세요.', none: '그 코드로 열린 방을 찾지 못했습니다. 코드가 맞는지, 방장의 화면이 켜져 있는지 확인해 주세요.', full: '방이 가득 찼습니다. 세 명까지 할 수 있습니다.', started: '이미 시작한 방입니다. 시작한 뒤에는 들어갈 수 없습니다.', ver: '게임 버전이 서로 다릅니다. 두 사람 모두 새로고침한 뒤 다시 해 주세요.', lost: '방장과 연결이 끊겼습니다.', bye: '방장이 나갔습니다.', kicked: '방이 닫혔습니다.' };
+export const WHY = { rtc: '이 브라우저는 파티에 필요한 연결을 지원하지 않습니다.', secure: '보안 연결(https)이 아니라서 파티를 열 수 없습니다.', broker: '연결을 도와주는 공개 중계 서버에 닿지 못했습니다. 회사·학교 와이파이나 일부 통신망은 이 연결을 막습니다. 다른 와이파이나 휴대폰 데이터로 바꿔 보세요.', none: '그 코드로 열린 방을 찾지 못했습니다. 코드가 맞는지, 방장의 화면이 켜져 있는지 확인해 주세요. 그래도 안 되면 둘 다 새로고침해 주세요.', full: '방이 가득 찼습니다. 세 명까지 할 수 있습니다.', started: '이미 시작한 방입니다. 시작한 뒤에는 들어갈 수 없습니다.', ver: '게임 버전이 서로 다릅니다. 두 사람 모두 새로고침한 뒤 다시 해 주세요.', lost: '방장과 연결이 끊겼습니다.', bye: '방장이 나갔습니다.', kicked: '방이 닫혔습니다.' };
 // ── 우편함: 코드에서 주제와 열쇠를 만들고, 모든 글은 암호화한다 ──
 class Post {
   constructor(code, id, on, up) { this.id = id; this.on = on; this.seen = new Map(); this.up = up; this.code = code; }
