@@ -49,7 +49,7 @@ src/client    화면, 소리, 조작              → StarterPlayerScripts
 | box | 누가 막대를 만지면 그 사람이 B. AI가 있으면 AI가 만진다 |
 | peek → chase1 | 반대쪽 방울, 나무 뒤 얼굴, 추격 시작 |
 | chase1 | 울타리에서 한 명이 걸리고 다른 사람이 `pullNeed`초 당기면 풀린다. 잡히면 벌칙 없이 `setBack`m 앞에서 다시 |
-| house | `grandma1 → explore → show → truth`. 장롱의 흰 문양을 찾아 할머니에게 보여 준다. `hintAfter`초 지나면 혼잣말 힌트 한 번 |
+| house | `grandma1 → explore → show → truth`. 장롱의 거미 문양을 찾아 할머니에게 보여 준다. `hintAfter`초 지나면 혼잣말 힌트 한 번 |
 | night2 | `enter → hunt → escape`. 막대를 모으고, 놓고, 달아난다 |
 | ending | 아래 6번 표 |
 

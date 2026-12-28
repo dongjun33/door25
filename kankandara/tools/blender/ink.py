@@ -96,7 +96,10 @@ class Art:
 def crest(s,cx,cy,r,k,al,white=False):
     im=Image.open(A+'/tex/print.webp').convert('RGBA'); i,j=k; t=im.width//4; q=im.crop((i*t,j*t,(i+1)*t,(j+1)*t)).resize((int(r*2),)*2,Image.LANCZOS); a=np.asarray(q,float); m=np.zeros((H,W)); al2=a[...,3]/255*(np.clip(a[...,:3].mean(2)/max(1,np.percentile(a[...,:3].mean(2),99)),0,1) if white else 1); al2=al2/max(.01,np.percentile(al2,99)); x,y=int(cx-r),int(cy-r); m[y:y+al2.shape[0],x:x+al2.shape[1]]=al2
     if not white and cy>750: return s.ink(m,al*1.25,wob=2,soft=.6,edge=.1)
-    s.lift(m,al,(.99,.98,.95) if white else (.70,.64,.52))
+    s.lift(m,al,(.88,.76,.50) if white else (.70,.64,.52))
+def spider(s,cx,cy,r,k=1):
+    """또렷한 거미 무늬: 짙은 먹으로 긋고 종이에 번지게"""
+    import crest as sp; a,b=sp.spider(); q=lambda m:np.asarray(Image.fromarray((m*255).astype('uint8')).resize((int(r*2),)*2,Image.LANCZOS),float)/255; x,y=int(cx-r),int(cy-r); m=np.zeros((H,W)); n=m.copy(); z=q(a); m[y:y+z.shape[0],x:x+z.shape[1]]=z; n[y:y+z.shape[0],x:x+z.shape[1]]=q(b); s.ink(nd.gaussian_filter(n,r*.05),.42*k,(.16,.12,.09),wob=3,soft=1,edge=.2); s.ink(m,.96*k,wob=1,soft=.5,edge=.1,wash=.15)
 def c1():
     s=Art(1); s.ink(s.mask(lambda d:d.ellipse([1130*SS,110*SS,1290*SS,270*SS],fill=255)),.55,(.62,.15,.07),wob=3,wash=.5); t=s.mountains(330,70,.34,11); t=s.mountains(430,80,.5,12); s.pines(t,60,26,.4,1); s.mist(520,60,.8,21)
     s.snake([(-80,470),(140,400),(330,470),(470,590),(700,620),(900,520),(1060,400),(1230,380),(1320,470),(1240,560),(1090,540),(1040,450),(1085,350),(1010,265),(880,240)],lambda t:30+58*math.sin(min(1,t*1.25)*2.0)*(1-.30*max(0,t-.72)/.28)); s.head(800,238,1.55,-1,.12,.55)
@@ -130,6 +133,6 @@ def c5():
     s.ink(s.poly([(470,551),(765,558),(1060,551),(1060,561),(765,568),(470,561)],False),.95,wob=2); [s.ink(s.poly([(x-3,560),(x+3,560),(x+dx+3,622),(x+dx-3,622)],False),.95,wob=1) for x,dx in((700,-14),(830,14))]; bx=[(655,618),(875,618),(875,712),(655,712)]; s.ink(s.poly(bx,False),.97,(.13,.075,.045),wob=3); s.ink(s.poly([(643,606),(887,606),(887,624),(643,624)],False),.97,wob=2)
     ks=[(0,0),(1,0),(2,0),(3,0),(0,1),(1,1)]
     for i,k in enumerate(ks): crest(s,674+i*29,652,13,k,.55)
-    crest(s,846,686,21,(2,1),1,True); [crest(s,232+i*190,806,62,k,.30+.05*i) for i,k in enumerate(ks)]; m=nd.gaussian_filter(s.mask(lambda d:d.ellipse([1290*SS,725*SS,1455*SS,890*SS],fill=255)),14); s.ink(m,.72,wob=14,soft=4); crest(s,1372,806,66,(2,1),1,True); s.spatter(50,6); s.save(5)
+    crest(s,846,684,23,(2,1),1,True); [crest(s,232+i*190,806,62,k,.30+.05*i) for i,k in enumerate(ks)]; spider(s,1372,806,78); s.spatter(50,6); s.save(5)
 if __name__=='__main__':
     for n in(sys.argv[1:] or '12345'): globals()['c'+n]()

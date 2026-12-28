@@ -33,4 +33,4 @@ for _ in range(70): x, yy, r = R.random() * w, R.random() * h, R.random() ** 4 *
 a = np.maximum(a, np.asarray(S, float) / 255 * .8); a = np.asarray(Image.fromarray((np.clip(a, 0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(.7)), float) / 255
 rgb = np.ones((h, w, 3)) * np.array([232, 224, 206]); o = np.dstack([rgb, a * 255]).astype('uint8'); Image.fromarray(o).resize((w * 2 // 3, h * 2 // 3), Image.LANCZOS).save(OUT + '/title.webp', quality=88); print('title', w, h, os.path.getsize(OUT + '/title.webp'))
 # 아이콘: 붉은 끝의 막대와 흰 무늬
-c = Image.open(OUT + '/tex/crest_white.webp').convert('RGBA').resize((150, 150), Image.LANCZOS); ic = Image.new('RGB', (192, 192), (10, 12, 15)); ic.paste(c, (21, 21), c); ic.save(OUT + '/icon.png')
+c = Image.open(OUT + '/tex/crest.webp').convert('RGBA').resize((168, 168), Image.LANCZOS); ic = Image.new('RGB', (192, 192), (24, 16, 11)); ic.paste(c, (12, 12), c); ic.save(OUT + '/icon.png')

@@ -92,7 +92,7 @@ def metal():
     h=noise(N,14,6,83); fi=noise(N,110,3,89); g=sm(noise(N,16,6,84)+.25*(fi-.5),.45,.75); c=mix(mix(C(.50,.35,.16),C(.80,.62,.32),h*.6+fi*.4),C(.24,.30,.23),g*.6); S(c,'brass',82); S(nr(h*.5+g*.2,1.2,.36+.45*g),'brass_n',84)
 FD=os.environ.get('KKFONT','/tmp/dl/font/')
 def crest(k,s=512):
-    """새로 디자인한 무늬 7개(실제 가문의 것이 아님). 6번이 새하얀 무늬"""
+    """새로 디자인한 바랜 무늬 6개(실제 가문의 것이 아님). 또렷한 거미 무늬는 crest.py"""
     i=Image.new('L',(s*2,s*2),0); d=ImageDraw.Draw(i); c=s; R=s*.86; w=int(s*.07); P=lambda a,r:(c+np.cos(a)*r*s,c+np.sin(a)*r*s)
     ring=lambda r,w,a0=0,a1=360:d.arc([c-r*s,c-r*s,c+r*s,c+r*s],a0,a1,fill=255,width=int(w*s))
     if k==0:
@@ -105,14 +105,6 @@ def crest(k,s=512):
     if k==3: ring(.86,.05); ring(.76,.03); [d.ellipse([P(a,.42)[0]-.17*s,P(a,.42)[1]-.17*s,P(a,.42)[0]+.17*s,P(a,.42)[1]+.17*s],outline=255,width=int(.06*s)) for a in np.arange(5)*1.2566-1.5708]
     if k==4: d.polygon([P(a,.88) for a in np.arange(6)*1.0472],outline=255,width=int(.08*s)); [d.line([P(a,.2),P(a,.7)],fill=255,width=int(.09*s)) for a in np.arange(3)*2.0944+.5236]; d.ellipse([c-.2*s,c-.2*s,c+.2*s,c+.2*s],outline=255,width=int(.06*s))
     if k==5: ring(.86,.05); [d.line([(c+x*s,c+(y0+.10*np.sin(x*7+y0*9))*s) for x in np.linspace(-np.sqrt(.70-y0*y0),np.sqrt(.70-y0*y0),40)],fill=255,width=int(.085*s)) for y0 in(-.42,-.14,.14,.42)]
-    if k==6: # 끊긴 고리 안에서 여섯 줄기가 저마다 다르게 휜다
-        ring(.86,.085,-62,242)
-        for j,a in enumerate(np.array([-2.5,-3.05,2.6,-.64,-.09,.54])):
-            pts=[]; cv=[.5,-.25,-.55,-.5,.25,.55][j]
-            for t in np.linspace(0,1,14): pts.append((P(a+cv*t*t,.16+.5*t),.075*(1-.55*t)*s))
-            for (x,y),r in pts: d.ellipse([x-r,y-r,x+r,y+r],fill=255)
-            for q in range(13): d.line([pts[q][0],pts[q+1][0]],fill=255,width=int(pts[q][1]*1.9))
-        d.polygon([(c,c-.42*s),(c+.1*s,c),(c,c+.62*s),(c-.1*s,c)],fill=255)
     return i.resize((s,s),Image.LANCZOS)
 @job
 def prints():
@@ -120,7 +112,7 @@ def prints():
     def put(ix,iy,rgba,w=1,h=1): a=np.asarray(rgba.convert('RGBA').resize((T*w,T*h),Image.LANCZOS),float)/255; at[iy*T:(iy+h)*T,ix*T:(ix+w)*T]=a
     for k in range(6):
         m=np.asarray(crest(k),float)/255; wear=sm(noise(512,9,6,200+k)*.7+noise(512,60,2,210+k)*.3,.42,.62); a=m*(1-wear)*[.42,.3,.36,.24,.4,.28][k]; put(k%4,k//4,Image.fromarray((np.dstack([np.full_like(m,v) for v in(.74,.70,.60)]+[a])*255).astype('uint8')))
-    m=np.asarray(crest(6),float)/255; put(2,1,Image.fromarray((np.dstack([np.full_like(m,v) for v in(1,1,.985)]+[m])*255).astype('uint8')))
+    import crest as sp; put(2,1,sp.cell(512))
     m=np.asarray(crest(0),float)/255; put(3,1,Image.fromarray((np.dstack([np.full_like(m,v) for v in(.86,.82,.70)]+[m*.85])*255).astype('uint8')))
     pap=lambda w,h,c=(222,212,186):Image.fromarray((np.clip((np.array(c)/255)*(.82+.25*noise(512,5,6,int(rn.integers(999)))[:h,:w,None]),0,1)*255).astype('uint8'))
     # 달력
@@ -142,7 +134,7 @@ def prints():
     d.ellipse([140,140,372,372],fill=(24,23,23,255)); d.ellipse([176,176,336,336],fill=(206,196,170,255)); put(1,3,i)
     i=pap(512,512,(226,220,200)); d=ImageDraw.Draw(i); [d.text((256,96+j*108),t,font=F('boku',112),fill=(150,28,22) if j==0 else (28,24,22),anchor='mm') for j,t in enumerate('鎮不可触')]; put(2,3,i)
     i=Image.new('RGB',(512,512),(38,52,74)); c=crest(0,300); i.paste((206,200,180),(106,106),c); a=np.asarray(i,float)/255; g=.8+.3*noise(512,5,5,235)[...,None]+.05*np.sin(np.arange(512)*1.6)[None,:,None]; put(3,3,Image.fromarray((np.clip(a*g,0,1)*255).astype('uint8')))
-    al=at[...,3]; Image.fromarray((at.clip(0,1)*255).astype('uint8')).save(OUT+'/print.webp',quality=88,method=6,exact=True); crest(6,512).save(OUT+'/crest_white.webp',quality=90)
+    al=at[...,3]; Image.fromarray((at.clip(0,1)*255).astype('uint8')).save(OUT+'/print.webp',quality=88,method=6,exact=True); sp.cell(512).save(OUT+'/crest.webp',quality=90,method=6)
 @job
 def yard():
     # 눈부신 마당: 초점이 나간 울타리와 나무, 노란 하늘
