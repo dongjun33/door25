@@ -1,0 +1,5691 @@
+{
+ "kankandara": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "칸칸다라 윗몸(첫째 밤, 둘째 밤 공용). 손가락 끝마디 30개와 꼬리 뼈 46개를 뺐다",
+  "meshes": {
+   "kankandara__kk_skin": {
+    "obj": "kankandara",
+    "mat": "kk_skin",
+    "tri": 8288,
+    "vert": 5190,
+    "center": [
+     -0.0059,
+     3.6852,
+     0.3714
+    ],
+    "size": [
+     4.9726,
+     3.0701,
+     1.7987
+    ],
+    "infl": 4
+   },
+   "kankandara__kk_head": {
+    "obj": "kankandara",
+    "mat": "kk_head",
+    "tri": 3129,
+    "vert": 2231,
+    "center": [
+     0.0,
+     5.5697,
+     -0.1716
+    ],
+    "size": [
+     0.7604,
+     1.3908,
+     0.8555
+    ],
+    "infl": 4
+   },
+   "kankandara__kk_hair_a": {
+    "obj": "kankandara",
+    "mat": "kk_hair",
+    "tri": 13200,
+    "vert": 10794,
+    "center": [
+     0.0,
+     4.1444,
+     -0.5731
+    ],
+    "size": [
+     1.6256,
+     4.3066,
+     0.925
+    ],
+    "infl": 3
+   },
+   "kankandara__kk_hair_b": {
+    "obj": "kankandara",
+    "mat": "kk_hair",
+    "tri": 13280,
+    "vert": 10724,
+    "center": [
+     0.04,
+     4.3008,
+     -0.0866
+    ],
+    "size": [
+     2.239,
+     4.0264,
+     1.1343
+    ],
+    "infl": 4
+   },
+   "kankandara__kk_robe": {
+    "obj": "kankandara",
+    "mat": "kk_robe",
+    "tri": 3724,
+    "vert": 3418,
+    "center": [
+     -0.076,
+     3.3311,
+     -0.0524
+    ],
+    "size": [
+     2.5351,
+     3.8063,
+     1.7287
+    ],
+    "infl": 3
+   }
+  },
+  "bones": 100,
+  "bonesWeb": 175,
+  "short": null,
+  "tri": 41621,
+  "bytes": 4807588
+ },
+ "kk_tail": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "칸칸다라 뱀 몸(둘째 밤). 윗몸과 같은 자리에 겹쳐 놓는다",
+  "meshes": {
+   "kk_tail__kk_scale": {
+    "obj": "kk_tail",
+    "mat": "kk_scale",
+    "tri": 6776,
+    "vert": 3940,
+    "center": [
+     -0.0,
+     -16.6897,
+     -0.1642
+    ],
+    "size": [
+     1.6481,
+     41.055,
+     1.4923
+    ],
+    "infl": 3
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 175,
+  "short": null,
+  "tri": 6776,
+  "bytes": 1226296
+ },
+ "susumu": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "주인공. 게임 안에서 1.09배로 키운다",
+  "meshes": {
+   "susumu__susumu_body": {
+    "obj": "susumu",
+    "mat": "susumu_body",
+    "tri": 3776,
+    "vert": 2348,
+    "center": [
+     -0.0,
+     2.185,
+     0.091
+    ],
+    "size": [
+     3.8024,
+     4.3599,
+     0.9323
+    ],
+    "infl": 4
+   },
+   "susumu__susumu_head": {
+    "obj": "susumu",
+    "mat": "susumu_head",
+    "tri": 3092,
+    "vert": 1733,
+    "center": [
+     -0.0008,
+     4.6333,
+     0.0992
+    ],
+    "size": [
+     0.5461,
+     0.8924,
+     0.6536
+    ],
+    "infl": 4
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 47,
+  "short": null,
+  "tri": 6868,
+  "bytes": 760256
+ },
+ "hiroshi": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "주인공. 게임 안에서 1.09배로 키운다",
+  "meshes": {
+   "hiroshi__hiroshi_body": {
+    "obj": "hiroshi",
+    "mat": "hiroshi_body",
+    "tri": 3776,
+    "vert": 2348,
+    "center": [
+     -0.0,
+     2.185,
+     0.091
+    ],
+    "size": [
+     3.8024,
+     4.3599,
+     0.9323
+    ],
+    "infl": 4
+   },
+   "hiroshi__hiroshi_head": {
+    "obj": "hiroshi",
+    "mat": "hiroshi_head",
+    "tri": 3092,
+    "vert": 1733,
+    "center": [
+     -0.0002,
+     4.6323,
+     0.096
+    ],
+    "size": [
+     0.5116,
+     0.8904,
+     0.644
+    ],
+    "infl": 4
+   },
+   "hiroshi__spec_frame": {
+    "obj": "hiroshi",
+    "mat": "spec_frame",
+    "tri": 1167,
+    "vert": 1261,
+    "center": [
+     0.0,
+     4.7409,
+     0.1644
+    ],
+    "size": [
+     0.4566,
+     0.1345,
+     0.4314
+    ],
+    "infl": 1
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 47,
+  "short": null,
+  "tri": 8035,
+  "bytes": 852128
+ },
+ "yutaka": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "주인공. 게임 안에서 1.09배로 키운다",
+  "meshes": {
+   "yutaka__yutaka_body": {
+    "obj": "yutaka",
+    "mat": "yutaka_body",
+    "tri": 4382,
+    "vert": 2837,
+    "center": [
+     0.0,
+     2.1598,
+     0.0912
+    ],
+    "size": [
+     3.8024,
+     4.3246,
+     0.9509
+    ],
+    "infl": 4
+   },
+   "yutaka__yutaka_head": {
+    "obj": "yutaka",
+    "mat": "yutaka_head",
+    "tri": 3132,
+    "vert": 1775,
+    "center": [
+     -0.001,
+     4.5257,
+     0.1031
+    ],
+    "size": [
+     0.593,
+     1.0787,
+     0.6581
+    ],
+    "infl": 4
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 47,
+  "short": null,
+  "tri": 7514,
+  "bytes": 809452
+ },
+ "fumi": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "이튿날부터 나온다",
+  "meshes": {
+   "fumi__fumi_body": {
+    "obj": "fumi",
+    "mat": "fumi_body",
+    "tri": 3551,
+    "vert": 2337,
+    "center": [
+     0.1689,
+     2.7099,
+     -0.0752
+    ],
+    "size": [
+     4.0084,
+     5.4185,
+     1.0682
+    ],
+    "infl": 4
+   },
+   "fumi__fumi_head": {
+    "obj": "fumi",
+    "mat": "fumi_head",
+    "tri": 3386,
+    "vert": 1936,
+    "center": [
+     -0.003,
+     5.536,
+     -0.2906
+    ],
+    "size": [
+     0.6197,
+     1.3234,
+     1.0661
+    ],
+    "infl": 4
+   },
+   "fumi__fumi_hair": {
+    "obj": "fumi",
+    "mat": "fumi_hair",
+    "tri": 556,
+    "vert": 564,
+    "center": [
+     -0.0324,
+     5.8487,
+     -0.3519
+    ],
+    "size": [
+     0.6772,
+     0.6042,
+     1.0606
+    ],
+    "infl": 3
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 52,
+  "short": null,
+  "tri": 7493,
+  "bytes": 1284892
+ },
+ "man1": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "이튿날부터 나온다",
+  "meshes": {
+   "man1__man1_body": {
+    "obj": "man1",
+    "mat": "man1_body",
+    "tri": 3994,
+    "vert": 2503,
+    "center": [
+     -0.0,
+     2.8268,
+     0.1452
+    ],
+    "size": [
+     4.8132,
+     5.6603,
+     1.1469
+    ],
+    "infl": 4
+   },
+   "man1__man1_head": {
+    "obj": "man1",
+    "mat": "man1_head",
+    "tri": 3038,
+    "vert": 1700,
+    "center": [
+     -0.0,
+     5.8236,
+     0.1092
+    ],
+    "size": [
+     0.639,
+     1.29,
+     0.8073
+    ],
+    "infl": 4
+   },
+   "man1__man1_hair": {
+    "obj": "man1",
+    "mat": "man1_hair",
+    "tri": 230,
+    "vert": 242,
+    "center": [
+     0.0053,
+     6.2497,
+     0.0431
+    ],
+    "size": [
+     0.6275,
+     0.5123,
+     0.6752
+    ],
+    "infl": 1
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 47,
+  "short": null,
+  "tri": 7262,
+  "bytes": 979200
+ },
+ "man2": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "이튿날부터 나온다",
+  "meshes": {
+   "man2__man2_body": {
+    "obj": "man2",
+    "mat": "man2_body",
+    "tri": 4214,
+    "vert": 2737,
+    "center": [
+     0.0,
+     2.8093,
+     0.0793
+    ],
+    "size": [
+     4.8132,
+     5.6251,
+     1.2867
+    ],
+    "infl": 4
+   },
+   "man2__man2_head": {
+    "obj": "man2",
+    "mat": "man2_head",
+    "tri": 3078,
+    "vert": 1741,
+    "center": [
+     -0.0068,
+     5.8403,
+     0.04
+    ],
+    "size": [
+     0.7405,
+     1.3297,
+     0.9223
+    ],
+    "infl": 4
+   },
+   "man2__man2_hair": {
+    "obj": "man2",
+    "mat": "man2_hair",
+    "tri": 186,
+    "vert": 200,
+    "center": [
+     0.0525,
+     6.0703,
+     -0.0272
+    ],
+    "size": [
+     0.6203,
+     0.9183,
+     0.8169
+    ],
+    "infl": 3
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 47,
+  "short": null,
+  "tri": 7478,
+  "bytes": 964712
+ },
+ "mother": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "이튿날부터 나온다",
+  "meshes": {
+   "mother__mother_body": {
+    "obj": "mother",
+    "mat": "mother_body",
+    "tri": 4594,
+    "vert": 2954,
+    "center": [
+     0.0,
+     2.6846,
+     -0.0154
+    ],
+    "size": [
+     4.3455,
+     5.3729,
+     1.1145
+    ],
+    "infl": 4
+   },
+   "mother__mother_head": {
+    "obj": "mother",
+    "mat": "mother_head",
+    "tri": 2866,
+    "vert": 1869,
+    "center": [
+     0.0002,
+     5.5726,
+     -0.18
+    ],
+    "size": [
+     0.5986,
+     1.0241,
+     0.8674
+    ],
+    "infl": 4
+   }
+  },
+  "bones": 48,
+  "bonesWeb": 47,
+  "short": null,
+  "tri": 7460,
+  "bytes": 990108
+ },
+ "forest": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "나무(이름 끝 _l0 가까운 것, _l1 먼 것)와 풀·돌·뿌리. 원점에 겹쳐 있다: 틀로만 쓴다",
+  "meshes": {
+   "axis_o__dark": {
+    "obj": "axis_o",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_x__dark": {
+    "obj": "axis_x",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_z__dark": {
+    "obj": "axis_z",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "fern0__fern": {
+    "obj": "fern0",
+    "mat": "fern",
+    "tri": 32,
+    "vert": 46,
+    "center": [
+     0.0,
+     0.7503,
+     0.0
+    ],
+    "size": [
+     3.927,
+     1.5006,
+     3.8776
+    ]
+   },
+   "fern1__fern": {
+    "obj": "fern1",
+    "mat": "fern",
+    "tri": 32,
+    "vert": 70,
+    "center": [
+     0.0,
+     1.1901,
+     0.0
+    ],
+    "size": [
+     4.4268,
+     2.3802,
+     3.6946
+    ]
+   },
+   "fern2__fern": {
+    "obj": "fern2",
+    "mat": "fern",
+    "tri": 33,
+    "vert": 69,
+    "center": [
+     0.0,
+     0.9404,
+     0.0
+    ],
+    "size": [
+     4.284,
+     1.8807,
+     3.8165
+    ]
+   },
+   "fir0_l0__bark_f": {
+    "obj": "fir0_l0",
+    "mat": "bark_f",
+    "tri": 1480,
+    "vert": 1258,
+    "center": [
+     0.1051,
+     33.1467,
+     1.0826
+    ],
+    "size": [
+     3.5623,
+     68.7924,
+     5.7128
+    ]
+   },
+   "fir0_l0__leaf": {
+    "obj": "fir0_l0",
+    "mat": "leaf",
+    "tri": 510,
+    "vert": 780,
+    "center": [
+     -1.7981,
+     36.0712,
+     0.0159
+    ],
+    "size": [
+     26.7879,
+     61.8205,
+     26.4788
+    ]
+   },
+   "fir0_l1__bark_f": {
+    "obj": "fir0_l1",
+    "mat": "bark_f",
+    "tri": 320,
+    "vert": 269,
+    "center": [
+     0.2152,
+     33.1467,
+     1.0794
+    ],
+    "size": [
+     3.3421,
+     68.7924,
+     5.7064
+    ]
+   },
+   "fir0_l1__leaf": {
+    "obj": "fir0_l1",
+    "mat": "leaf",
+    "tri": 108,
+    "vert": 216,
+    "center": [
+     1.066,
+     38.2298,
+     2.0647
+    ],
+    "size": [
+     32.4795,
+     55.8454,
+     32.9432
+    ]
+   },
+   "fir1_l0__bark_f": {
+    "obj": "fir1_l0",
+    "mat": "bark_f",
+    "tri": 1480,
+    "vert": 1258,
+    "center": [
+     0.1498,
+     34.7479,
+     -0.0437
+    ],
+    "size": [
+     3.6563,
+     71.9948,
+     3.0555
+    ]
+   },
+   "fir1_l0__leaf": {
+    "obj": "fir1_l0",
+    "mat": "leaf",
+    "tri": 510,
+    "vert": 780,
+    "center": [
+     -0.4301,
+     37.6191,
+     -0.4674
+    ],
+    "size": [
+     24.004,
+     64.4878,
+     24.9105
+    ]
+   },
+   "fir1_l1__bark_f": {
+    "obj": "fir1_l1",
+    "mat": "bark_f",
+    "tri": 320,
+    "vert": 269,
+    "center": [
+     0.1652,
+     34.7479,
+     -0.0061
+    ],
+    "size": [
+     3.6254,
+     71.9948,
+     2.9803
+    ]
+   },
+   "fir1_l1__leaf": {
+    "obj": "fir1_l1",
+    "mat": "leaf",
+    "tri": 108,
+    "vert": 216,
+    "center": [
+     1.3481,
+     38.8812,
+     -0.5809
+    ],
+    "size": [
+     31.0235,
+     60.3651,
+     28.3958
+    ]
+   },
+   "grass0__grass": {
+    "obj": "grass0",
+    "mat": "grass",
+    "tri": 109,
+    "vert": 261,
+    "center": [
+     0.0,
+     0.5559,
+     0.0
+    ],
+    "size": [
+     2.5704,
+     1.1118,
+     2.5704
+    ]
+   },
+   "grass1__grass": {
+    "obj": "grass1",
+    "mat": "grass",
+    "tri": 56,
+    "vert": 107,
+    "center": [
+     0.0,
+     0.7426,
+     0.0
+    ],
+    "size": [
+     2.2572,
+     1.4851,
+     2.4276
+    ]
+   },
+   "log0__log": {
+    "obj": "log0",
+    "mat": "log",
+    "tri": 712,
+    "vert": 1261,
+    "center": [
+     0.0,
+     0.4926,
+     0.0
+    ],
+    "size": [
+     14.28,
+     1.3423,
+     1.3893
+    ]
+   },
+   "pine0_l0__bark_p": {
+    "obj": "pine0_l0",
+    "mat": "bark_p",
+    "tri": 1280,
+    "vert": 1068,
+    "center": [
+     2.2542,
+     26.1018,
+     3.954
+    ],
+    "size": [
+     7.8172,
+     54.7026,
+     10.8929
+    ]
+   },
+   "pine0_l0__leaf": {
+    "obj": "pine0_l0",
+    "mat": "leaf",
+    "tri": 158,
+    "vert": 316,
+    "center": [
+     4.3487,
+     30.4079,
+     3.0069
+    ],
+    "size": [
+     22.3208,
+     51.623,
+     28.4634
+    ]
+   },
+   "pine0_l1__bark_p": {
+    "obj": "pine0_l1",
+    "mat": "bark_p",
+    "tri": 288,
+    "vert": 235,
+    "center": [
+     2.1947,
+     26.1018,
+     3.954
+    ],
+    "size": [
+     7.3015,
+     54.7026,
+     10.8929
+    ]
+   },
+   "pine0_l1__leaf": {
+    "obj": "pine0_l1",
+    "mat": "leaf",
+    "tri": 44,
+    "vert": 88,
+    "center": [
+     3.3346,
+     32.8883,
+     6.0258
+    ],
+    "size": [
+     21.6507,
+     42.9665,
+     23.0865
+    ]
+   },
+   "pine1_l0__bark_p": {
+    "obj": "pine1_l0",
+    "mat": "bark_p",
+    "tri": 1280,
+    "vert": 1068,
+    "center": [
+     1.5716,
+     26.37,
+     -4.1438
+    ],
+    "size": [
+     8.0922,
+     55.239,
+     11.9593
+    ]
+   },
+   "pine1_l0__leaf": {
+    "obj": "pine1_l0",
+    "mat": "leaf",
+    "tri": 158,
+    "vert": 316,
+    "center": [
+     1.0423,
+     30.5182,
+     -4.3845
+    ],
+    "size": [
+     24.9544,
+     49.8761,
+     27.5476
+    ]
+   },
+   "pine1_l1__bark_p": {
+    "obj": "pine1_l1",
+    "mat": "bark_p",
+    "tri": 288,
+    "vert": 235,
+    "center": [
+     1.7436,
+     26.37,
+     -4.3009
+    ],
+    "size": [
+     7.744,
+     55.239,
+     11.607
+    ]
+   },
+   "pine1_l1__leaf": {
+    "obj": "pine1_l1",
+    "mat": "leaf",
+    "tri": 44,
+    "vert": 88,
+    "center": [
+     3.1704,
+     29.3798,
+     -6.2112
+    ],
+    "size": [
+     17.2903,
+     47.5994,
+     24.6982
+    ]
+   },
+   "rock0__rock": {
+    "obj": "rock0",
+    "mat": "rock",
+    "tri": 320,
+    "vert": 960,
+    "center": [
+     0.1156,
+     0.1559,
+     -0.0715
+    ],
+    "size": [
+     2.8655,
+     1.7798,
+     2.7869
+    ]
+   },
+   "rock1__rock": {
+    "obj": "rock1",
+    "mat": "rock",
+    "tri": 320,
+    "vert": 960,
+    "center": [
+     0.1857,
+     0.0584,
+     -0.0102
+    ],
+    "size": [
+     5.0093,
+     2.4172,
+     3.6498
+    ]
+   },
+   "rock2__rock": {
+    "obj": "rock2",
+    "mat": "rock",
+    "tri": 80,
+    "vert": 240,
+    "center": [
+     -0.0202,
+     -0.0359,
+     -0.0913
+    ],
+    "size": [
+     1.9419,
+     1.1247,
+     2.0433
+    ]
+   },
+   "rock3__rock": {
+    "obj": "rock3",
+    "mat": "rock",
+    "tri": 1280,
+    "vert": 3840,
+    "center": [
+     -0.2754,
+     0.0993,
+     -0.036
+    ],
+    "size": [
+     8.8528,
+     5.405,
+     5.9628
+    ]
+   },
+   "rock4__rock": {
+    "obj": "rock4",
+    "mat": "rock",
+    "tri": 20,
+    "vert": 60,
+    "center": [
+     0.1284,
+     0.0304,
+     -0.0263
+    ],
+    "size": [
+     1.0392,
+     0.592,
+     0.7332
+    ]
+   },
+   "root0__root": {
+    "obj": "root0",
+    "mat": "root",
+    "tri": 596,
+    "vert": 1229,
+    "center": [
+     0.0,
+     0.1372,
+     0.0
+    ],
+    "size": [
+     7.854,
+     0.7028,
+     3.9592
+    ]
+   },
+   "root1__root2": {
+    "obj": "root1",
+    "mat": "root2",
+    "tri": 450,
+    "vert": 895,
+    "center": [
+     0.0,
+     0.1449,
+     0.0
+    ],
+    "size": [
+     7.14,
+     0.7182,
+     3.9671
+    ]
+   },
+   "sap0__bark_f": {
+    "obj": "sap0",
+    "mat": "bark_f",
+    "tri": 132,
+    "vert": 103,
+    "center": [
+     -0.3239,
+     4.1909,
+     -0.5597
+    ],
+    "size": [
+     1.393,
+     10.8809,
+     1.4531
+    ]
+   },
+   "sap0__leaf": {
+    "obj": "sap0",
+    "mat": "leaf",
+    "tri": 52,
+    "vert": 104,
+    "center": [
+     -0.0365,
+     3.5521,
+     -0.3954
+    ],
+    "size": [
+     10.1394,
+     11.3252,
+     8.4294
+    ]
+   },
+   "sap1__bark_f": {
+    "obj": "sap1",
+    "mat": "bark_f",
+    "tri": 132,
+    "vert": 103,
+    "center": [
+     1.0296,
+     4.0635,
+     0.5856
+    ],
+    "size": [
+     2.5282,
+     10.626,
+     1.513
+    ]
+   },
+   "sap1__leaf": {
+    "obj": "sap1",
+    "mat": "leaf",
+    "tri": 52,
+    "vert": 104,
+    "center": [
+     -0.3515,
+     3.6094,
+     0.0685
+    ],
+    "size": [
+     9.4612,
+     10.6732,
+     9.4691
+    ]
+   },
+   "sasa0__leaf": {
+    "obj": "sasa0",
+    "mat": "leaf",
+    "tri": 308,
+    "vert": 476,
+    "center": [
+     -0.1195,
+     1.0268,
+     0.0057
+    ],
+    "size": [
+     4.9734,
+     2.0535,
+     4.945
+    ]
+   },
+   "sasa1__leaf": {
+    "obj": "sasa1",
+    "mat": "leaf",
+    "tri": 396,
+    "vert": 612,
+    "center": [
+     -0.0911,
+     1.7063,
+     0.0934
+    ],
+    "size": [
+     6.0974,
+     3.4126,
+     6.6438
+    ]
+   },
+   "sasa2__leaf": {
+    "obj": "sasa2",
+    "mat": "leaf",
+    "tri": 852,
+    "vert": 1318,
+    "center": [
+     -0.2298,
+     2.0914,
+     -0.0515
+    ],
+    "size": [
+     9.2343,
+     4.1828,
+     9.847
+    ]
+   },
+   "snag0_l0__log": {
+    "obj": "snag0_l0",
+    "mat": "log",
+    "tri": 640,
+    "vert": 524,
+    "center": [
+     0.121,
+     11.635,
+     -2.3297
+    ],
+    "size": [
+     3.9394,
+     25.7691,
+     7.5797
+    ]
+   },
+   "snag0_l0__leaf": {
+    "obj": "snag0_l0",
+    "mat": "leaf",
+    "tri": 18,
+    "vert": 36,
+    "center": [
+     3.2831,
+     17.6622,
+     -5.2154
+    ],
+    "size": [
+     10.9016,
+     13.8483,
+     12.1023
+    ]
+   },
+   "snag0_l1__log": {
+    "obj": "snag0_l1",
+    "mat": "log",
+    "tri": 182,
+    "vert": 140,
+    "center": [
+     0.034,
+     11.635,
+     -2.3417
+    ],
+    "size": [
+     3.7361,
+     25.7691,
+     7.478
+    ]
+   },
+   "snag0_l1__leaf": {
+    "obj": "snag0_l1",
+    "mat": "leaf",
+    "tri": 8,
+    "vert": 16,
+    "center": [
+     3.2964,
+     17.6622,
+     -3.8414
+    ],
+    "size": [
+     9.0915,
+     13.8483,
+     8.2735
+    ]
+   },
+   "stump0__stump": {
+    "obj": "stump0",
+    "mat": "stump",
+    "tri": 436,
+    "vert": 723,
+    "center": [
+     0.0,
+     0.7545,
+     0.0
+    ],
+    "size": [
+     5.355,
+     2.0803,
+     5.2262
+    ]
+   },
+   "sugi0_l0__bark_s": {
+    "obj": "sugi0_l0",
+    "mat": "bark_s",
+    "tri": 1452,
+    "vert": 1216,
+    "center": [
+     0.0633,
+     33.505,
+     -0.4274
+    ],
+    "size": [
+     3.9751,
+     69.509,
+     4.2678
+    ]
+   },
+   "sugi0_l0__leaf": {
+    "obj": "sugi0_l0",
+    "mat": "leaf",
+    "tri": 582,
+    "vert": 884,
+    "center": [
+     -0.6606,
+     36.9592,
+     -1.128
+    ],
+    "size": [
+     27.9008,
+     62.1103,
+     26.8111
+    ]
+   },
+   "sugi0_l1__bark_s": {
+    "obj": "sugi0_l1",
+    "mat": "bark_s",
+    "tri": 320,
+    "vert": 269,
+    "center": [
+     0.0448,
+     33.505,
+     -0.4767
+    ],
+    "size": [
+     3.9292,
+     69.509,
+     4.1019
+    ]
+   },
+   "sugi0_l1__leaf": {
+    "obj": "sugi0_l1",
+    "mat": "leaf",
+    "tri": 122,
+    "vert": 244,
+    "center": [
+     -1.4416,
+     36.8653,
+     0.0196
+    ],
+    "size": [
+     35.4256,
+     61.152,
+     34.5048
+    ]
+   },
+   "sugi1_l0__bark_s": {
+    "obj": "sugi1_l0",
+    "mat": "bark_s",
+    "tri": 1496,
+    "vert": 1264,
+    "center": [
+     -0.2976,
+     37.0824,
+     0.2973
+    ],
+    "size": [
+     4.2836,
+     76.6639,
+     5.3153
+    ]
+   },
+   "sugi1_l0__leaf": {
+    "obj": "sugi1_l0",
+    "mat": "leaf",
+    "tri": 582,
+    "vert": 884,
+    "center": [
+     -0.8324,
+     41.7345,
+     0.1336
+    ],
+    "size": [
+     27.2888,
+     67.1285,
+     30.369
+    ]
+   },
+   "sugi1_l1__bark_s": {
+    "obj": "sugi1_l1",
+    "mat": "bark_s",
+    "tri": 320,
+    "vert": 269,
+    "center": [
+     -0.2375,
+     37.0824,
+     0.4555
+    ],
+    "size": [
+     4.1249,
+     76.6639,
+     4.9664
+    ]
+   },
+   "sugi1_l1__leaf": {
+    "obj": "sugi1_l1",
+    "mat": "leaf",
+    "tri": 122,
+    "vert": 244,
+    "center": [
+     -0.4066,
+     42.2074,
+     -0.2274
+    ],
+    "size": [
+     32.6377,
+     66.653,
+     33.3511
+    ]
+   },
+   "sugi2_l0__bark_s": {
+    "obj": "sugi2_l0",
+    "mat": "bark_s",
+    "tri": 1452,
+    "vert": 1216,
+    "center": [
+     0.0848,
+     34.121,
+     -0.1511
+    ],
+    "size": [
+     3.47,
+     70.7409,
+     5.3196
+    ]
+   },
+   "sugi2_l0__leaf": {
+    "obj": "sugi2_l0",
+    "mat": "leaf",
+    "tri": 582,
+    "vert": 884,
+    "center": [
+     0.1674,
+     38.8969,
+     -1.6634
+    ],
+    "size": [
+     27.8381,
+     60.1082,
+     27.1871
+    ]
+   },
+   "sugi2_l1__bark_s": {
+    "obj": "sugi2_l1",
+    "mat": "bark_s",
+    "tri": 320,
+    "vert": 269,
+    "center": [
+     0.0848,
+     34.121,
+     -0.2402
+    ],
+    "size": [
+     3.47,
+     70.7409,
+     5.1411
+    ]
+   },
+   "sugi2_l1__leaf": {
+    "obj": "sugi2_l1",
+    "mat": "leaf",
+    "tri": 122,
+    "vert": 244,
+    "center": [
+     -1.111,
+     39.7404,
+     -3.0101
+    ],
+    "size": [
+     34.3598,
+     58.3823,
+     34.3211
+    ]
+   }
+  },
+  "tri": 23132,
+  "bytes": 6657044
+ },
+ "props": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "물건 틀. 원점에 겹쳐 있다: 틀로만 쓴다",
+  "meshes": {
+   "axis_o__dark": {
+    "obj": "axis_o",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_x__dark": {
+    "obj": "axis_x",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_z__dark": {
+    "obj": "axis_z",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "bell_b__brass": {
+    "obj": "bell_b",
+    "mat": "brass",
+    "tri": 494,
+    "vert": 345,
+    "center": [
+     0.0,
+     -0.3194,
+     0.0
+    ],
+    "size": [
+     0.6615,
+     0.7267,
+     0.6449
+    ]
+   },
+   "bell_b__dark": {
+    "obj": "bell_b",
+    "mat": "dark",
+    "tri": 60,
+    "vert": 66,
+    "center": [
+     0.0,
+     -0.6281,
+     0.0
+    ],
+    "size": [
+     0.5766,
+     0.1517,
+     0.1051
+    ]
+   },
+   "bell_m__brass": {
+    "obj": "bell_m",
+    "mat": "brass",
+    "tri": 362,
+    "vert": 253,
+    "center": [
+     0.0,
+     -0.1879,
+     0.0
+    ],
+    "size": [
+     0.3891,
+     0.4275,
+     0.3891
+    ]
+   },
+   "bell_m__dark": {
+    "obj": "bell_m",
+    "mat": "dark",
+    "tri": 60,
+    "vert": 66,
+    "center": [
+     0.0,
+     -0.3695,
+     0.0
+    ],
+    "size": [
+     0.3391,
+     0.0892,
+     0.0618
+    ]
+   },
+   "bell_s__brass": {
+    "obj": "bell_s",
+    "mat": "brass",
+    "tri": 390,
+    "vert": 285,
+    "center": [
+     0.0,
+     -0.1203,
+     0.0
+    ],
+    "size": [
+     0.249,
+     0.2736,
+     0.2369
+    ]
+   },
+   "bell_s__dark": {
+    "obj": "bell_s",
+    "mat": "dark",
+    "tri": 60,
+    "vert": 66,
+    "center": [
+     0.0,
+     -0.2365,
+     0.0
+    ],
+    "size": [
+     0.2171,
+     0.0571,
+     0.0396
+    ]
+   },
+   "bellpost__wood": {
+    "obj": "bellpost",
+    "mat": "wood",
+    "tri": 264,
+    "vert": 281,
+    "center": [
+     0.5466,
+     4.2809,
+     0.0092
+    ],
+    "size": [
+     3.5363,
+     9.3324,
+     4.0759
+    ]
+   },
+   "bellpost__rope": {
+    "obj": "bellpost",
+    "mat": "rope",
+    "tri": 98,
+    "vert": 92,
+    "center": [
+     0.0,
+     5.6584,
+     0.0
+    ],
+    "size": [
+     0.5355,
+     4.1769,
+     0.5355
+    ]
+   },
+   "bellpost__paper": {
+    "obj": "bellpost",
+    "mat": "paper",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     0.0731,
+     5.6513,
+     -0.0729
+    ],
+    "size": [
+     0.5134,
+     2.6204,
+     0.5189
+    ]
+   },
+   "bellpost__brass": {
+    "obj": "bellpost",
+    "mat": "brass",
+    "tri": 2854,
+    "vert": 2019,
+    "center": [
+     -0.0106,
+     5.411,
+     0.017
+    ],
+    "size": [
+     0.8074,
+     3.5591,
+     0.9038
+    ]
+   },
+   "bellpost__dark": {
+    "obj": "bellpost",
+    "mat": "dark",
+    "tri": 420,
+    "vert": 462,
+    "center": [
+     -0.0183,
+     5.0635,
+     -0.0182
+    ],
+    "size": [
+     0.5263,
+     2.8827,
+     0.7382
+    ]
+   },
+   "box__wood": {
+    "obj": "box",
+    "mat": "wood",
+    "tri": 108,
+    "vert": 216,
+    "center": [
+     0.0,
+     0.6402,
+     -0.0
+    ],
+    "size": [
+     3.2991,
+     1.2908,
+     2.5147
+    ]
+   },
+   "box__rust": {
+    "obj": "box",
+    "mat": "rust",
+    "tri": 192,
+    "vert": 384,
+    "center": [
+     0.0016,
+     0.654,
+     0.004
+    ],
+    "size": [
+     3.3477,
+     1.1766,
+     2.5684
+    ]
+   },
+   "box__print": {
+    "obj": "box",
+    "mat": "print",
+    "tri": 30,
+    "vert": 60,
+    "center": [
+     0.0,
+     0.6604,
+     0.0
+    ],
+    "size": [
+     3.313,
+     0.9282,
+     2.5276
+    ]
+   },
+   "box__cloth": {
+    "obj": "box",
+    "mat": "cloth",
+    "tri": 2,
+    "vert": 4,
+    "center": [
+     0.0,
+     0.1999,
+     0.0
+    ],
+    "size": [
+     3.0559,
+     0.0,
+     2.2705
+    ]
+   },
+   "boxlid__wood": {
+    "obj": "boxlid",
+    "mat": "wood",
+    "tri": 60,
+    "vert": 120,
+    "center": [
+     -0.002,
+     0.107,
+     0.0033
+    ],
+    "size": [
+     3.293,
+     0.2292,
+     2.6274
+    ]
+   },
+   "chochin__lampshade": {
+    "obj": "chochin",
+    "mat": "lampshade",
+    "tri": 560,
+    "vert": 315,
+    "center": [
+     0.0,
+     -0.7497,
+     0.0
+    ],
+    "size": [
+     0.9519,
+     1.071,
+     0.9281
+    ]
+   },
+   "chochin__dark": {
+    "obj": "chochin",
+    "mat": "dark",
+    "tri": 144,
+    "vert": 104,
+    "center": [
+     0.0,
+     -0.7319,
+     0.0
+    ],
+    "size": [
+     0.5712,
+     1.1781,
+     0.5712
+    ]
+   },
+   "chochin__rust": {
+    "obj": "chochin",
+    "mat": "rust",
+    "tri": 32,
+    "vert": 25,
+    "center": [
+     0.0,
+     0.0597,
+     0.0
+    ],
+    "size": [
+     0.4567,
+     0.409,
+     0.0286
+    ]
+   },
+   "flashlight__steel": {
+    "obj": "flashlight",
+    "mat": "steel",
+    "tri": 1068,
+    "vert": 760,
+    "center": [
+     0.0,
+     -0.0,
+     0.0286
+    ],
+    "size": [
+     0.252,
+     0.2495,
+     0.7568
+    ]
+   },
+   "flashlight__dark": {
+    "obj": "flashlight",
+    "mat": "dark",
+    "tri": 716,
+    "vert": 530,
+    "center": [
+     0.0,
+     0.0102,
+     -0.0571
+    ],
+    "size": [
+     0.1357,
+     0.1546,
+     0.3998
+    ]
+   },
+   "flashlight__lens": {
+    "obj": "flashlight",
+    "mat": "lens",
+    "tri": 88,
+    "vert": 69,
+    "center": [
+     0.0,
+     -0.0,
+     0.3909
+    ],
+    "size": [
+     0.2178,
+     0.2156,
+     0.0107
+    ]
+   },
+   "geta__wood": {
+    "obj": "geta",
+    "mat": "wood",
+    "tri": 216,
+    "vert": 432,
+    "center": [
+     0.0198,
+     0.1017,
+     -0.0375
+    ],
+    "size": [
+     0.8057,
+     0.1892,
+     0.7758
+    ]
+   },
+   "geta__cloth": {
+    "obj": "geta",
+    "mat": "cloth",
+    "tri": 224,
+    "vert": 160,
+    "center": [
+     0.0143,
+     0.2484,
+     -0.0313
+    ],
+    "size": [
+     0.7985,
+     0.1407,
+     0.5299
+    ]
+   },
+   "jar__glaze": {
+    "obj": "jar",
+    "mat": "glaze",
+    "tri": 252,
+    "vert": 150,
+    "center": [
+     0.0,
+     0.2213,
+     0.0
+    ],
+    "size": [
+     0.3998,
+     0.4427,
+     0.3898
+    ]
+   },
+   "jar__paper": {
+    "obj": "jar",
+    "mat": "paper",
+    "tri": 72,
+    "vert": 52,
+    "center": [
+     0.0,
+     0.4391,
+     0.0
+    ],
+    "size": [
+     0.307,
+     0.1214,
+     0.307
+    ]
+   },
+   "jar__rope": {
+    "obj": "jar",
+    "mat": "rope",
+    "tri": 96,
+    "vert": 65,
+    "center": [
+     -0.0002,
+     0.3998,
+     0.0
+    ],
+    "size": [
+     0.2637,
+     0.0286,
+     0.2642
+    ]
+   },
+   "lm_boulder__rock": {
+    "obj": "lm_boulder",
+    "mat": "rock",
+    "tri": 1280,
+    "vert": 3840,
+    "center": [
+     -0.3102,
+     1.1109,
+     -0.9575
+    ],
+    "size": [
+     17.3433,
+     15.8365,
+     17.1745
+    ]
+   },
+   "lm_boulder__rope": {
+    "obj": "lm_boulder",
+    "mat": "rope",
+    "tri": 896,
+    "vert": 641,
+    "center": [
+     1.5709,
+     3.57,
+     0.6172
+    ],
+    "size": [
+     12.3723,
+     1.2285,
+     13.0241
+    ]
+   },
+   "lm_boulder__paper": {
+    "obj": "lm_boulder",
+    "mat": "paper",
+    "tri": 60,
+    "vert": 120,
+    "center": [
+     1.0406,
+     2.7175,
+     0.5611
+    ],
+    "size": [
+     11.8055,
+     2.2144,
+     13.0773
+    ]
+   },
+   "lm_fallen__bark_s": {
+    "obj": "lm_fallen",
+    "mat": "bark_s",
+    "tri": 692,
+    "vert": 618,
+    "center": [
+     -0.077,
+     3.2718,
+     0.5179
+    ],
+    "size": [
+     31.7854,
+     7.1523,
+     8.7494
+    ]
+   },
+   "lm_fallen__root": {
+    "obj": "lm_fallen",
+    "mat": "root",
+    "tri": 312,
+    "vert": 273,
+    "center": [
+     -16.7101,
+     0.8939,
+     -0.1942
+    ],
+    "size": [
+     2.6662,
+     9.5176,
+     10.5722
+    ]
+   },
+   "lm_fallen__dirt": {
+    "obj": "lm_fallen",
+    "mat": "dirt",
+    "tri": 72,
+    "vert": 56,
+    "center": [
+     -16.315,
+     1.4994,
+     0.0
+    ],
+    "size": [
+     1.0713,
+     6.783,
+     6.783
+    ]
+   },
+   "lm_gate__beam": {
+    "obj": "lm_gate",
+    "mat": "beam",
+    "tri": 490,
+    "vert": 542,
+    "center": [
+     0.2213,
+     4.6997,
+     -0.0339
+    ],
+    "size": [
+     15.3682,
+     11.5903,
+     1.3242
+    ]
+   },
+   "lm_gate__wood": {
+    "obj": "lm_gate",
+    "mat": "wood",
+    "tri": 104,
+    "vert": 168,
+    "center": [
+     0.1848,
+     5.3045,
+     -0.8991
+    ],
+    "size": [
+     16.4227,
+     10.9873,
+     3.4937
+    ]
+   },
+   "lm_gate__rope": {
+    "obj": "lm_gate",
+    "mat": "rope",
+    "tri": 140,
+    "vert": 96,
+    "center": [
+     -1.7897,
+     4.867,
+     0.541
+    ],
+    "size": [
+     7.2328,
+     6.172,
+     0.4315
+    ]
+   },
+   "lm_gate__paper": {
+    "obj": "lm_gate",
+    "mat": "paper",
+    "tri": 18,
+    "vert": 36,
+    "center": [
+     -1.9365,
+     6.106,
+     0.5104
+    ],
+    "size": [
+     4.6639,
+     2.0151,
+     0.1105
+    ]
+   },
+   "lm_jizo__stone": {
+    "obj": "lm_jizo",
+    "mat": "stone",
+    "tri": 912,
+    "vert": 702,
+    "center": [
+     0.0877,
+     1.8299,
+     -0.1219
+    ],
+    "size": [
+     6.4338,
+     4.4789,
+     1.7823
+    ]
+   },
+   "lm_jizo__bib": {
+    "obj": "lm_jizo",
+    "mat": "bib",
+    "tri": 252,
+    "vert": 180,
+    "center": [
+     0.1872,
+     2.3507,
+     -0.0183
+    ],
+    "size": [
+     5.7629,
+     1.3857,
+     1.1768
+    ]
+   },
+   "lm_jizo__glaze": {
+    "obj": "lm_jizo",
+    "mat": "glaze",
+    "tri": 200,
+    "vert": 132,
+    "center": [
+     0.0,
+     0.2499,
+     1.3566
+    ],
+    "size": [
+     2.8917,
+     0.357,
+     0.3735
+    ]
+   },
+   "lm_kiln__stone": {
+    "obj": "lm_kiln",
+    "mat": "stone",
+    "tri": 1948,
+    "vert": 3888,
+    "center": [
+     1.2275,
+     2.979,
+     -0.0537
+    ],
+    "size": [
+     21.8007,
+     7.7176,
+     19.1979
+    ]
+   },
+   "lm_kiln__dirt": {
+    "obj": "lm_kiln",
+    "mat": "dirt",
+    "tri": 168,
+    "vert": 144,
+    "center": [
+     0.0,
+     2.3205,
+     0.0
+    ],
+    "size": [
+     16.2792,
+     4.998,
+     16.2792
+    ]
+   },
+   "lm_kiln__dark": {
+    "obj": "lm_kiln",
+    "mat": "dark",
+    "tri": 32,
+    "vert": 34,
+    "center": [
+     0.0,
+     0.2499,
+     0.0
+    ],
+    "size": [
+     16.422,
+     0.357,
+     16.422
+    ]
+   },
+   "lm_kiln__charcoal": {
+    "obj": "lm_kiln",
+    "mat": "charcoal",
+    "tri": 120,
+    "vert": 150,
+    "center": [
+     -9.1973,
+     0.482,
+     3.927
+    ],
+    "size": [
+     2.7938,
+     0.8433,
+     3.5752
+    ]
+   },
+   "lm_lantern__stone": {
+    "obj": "lm_lantern",
+    "mat": "stone",
+    "tri": 408,
+    "vert": 440,
+    "center": [
+     0.1778,
+     3.8841,
+     0.079
+    ],
+    "size": [
+     4.7768,
+     9.0647,
+     4.2917
+    ]
+   },
+   "lm_lantern__dark": {
+    "obj": "lm_lantern",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     0.1785,
+     5.355,
+     0.0714
+    ],
+    "size": [
+     1.071,
+     1.071,
+     1.071
+    ]
+   },
+   "lm_well__stone": {
+    "obj": "lm_well",
+    "mat": "stone",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     0.0403,
+     1.5216,
+     -0.0038
+    ],
+    "size": [
+     8.7215,
+     3.3896,
+     8.6648
+    ]
+   },
+   "lm_well__dark": {
+    "obj": "lm_well",
+    "mat": "dark",
+    "tri": 56,
+    "vert": 45,
+    "center": [
+     0.0,
+     0.1785,
+     0.0
+    ],
+    "size": [
+     5.712,
+     4.641,
+     5.5688
+    ]
+   },
+   "lm_well__wood": {
+    "obj": "lm_well",
+    "mat": "wood",
+    "tri": 132,
+    "vert": 216,
+    "center": [
+     0.0375,
+     3.4977,
+     -0.5281
+    ],
+    "size": [
+     4.6041,
+     0.4675,
+     7.9368
+    ]
+   },
+   "lm_well__beam": {
+    "obj": "lm_well",
+    "mat": "beam",
+    "tri": 268,
+    "vert": 296,
+    "center": [
+     -0.0932,
+     3.2715,
+     -0.0089
+    ],
+    "size": [
+     9.1471,
+     7.9798,
+     0.5533
+    ]
+   },
+   "lm_well__rope": {
+    "obj": "lm_well",
+    "mat": "rope",
+    "tri": 60,
+    "vert": 62,
+    "center": [
+     0.8209,
+     5.2623,
+     -0.031
+    ],
+    "size": [
+     0.3089,
+     3.0415,
+     0.1619
+    ]
+   },
+   "pole__beam": {
+    "obj": "pole",
+    "mat": "beam",
+    "tri": 260,
+    "vert": 284,
+    "center": [
+     0.0,
+     11.2455,
+     0.0
+    ],
+    "size": [
+     6.069,
+     26.061,
+     1.1424
+    ]
+   },
+   "pole__glaze": {
+    "obj": "pole",
+    "mat": "glaze",
+    "tri": 384,
+    "vert": 288,
+    "center": [
+     0.0,
+     22.4374,
+     0.0
+    ],
+    "size": [
+     5.48,
+     2.0349,
+     0.3213
+    ]
+   },
+   "pole__rust": {
+    "obj": "pole",
+    "mat": "rust",
+    "tri": 166,
+    "vert": 115,
+    "center": [
+     0.0,
+     10.3552,
+     2.1701
+    ],
+    "size": [
+     1.785,
+     8.2869,
+     3.6832
+    ]
+   },
+   "pole__bulb": {
+    "obj": "pole",
+    "mat": "bulb",
+    "tri": 60,
+    "vert": 44,
+    "center": [
+     0.0,
+     13.8159,
+     3.1416
+    ],
+    "size": [
+     0.3213,
+     0.4284,
+     0.3056
+    ]
+   },
+   "pole__print": {
+    "obj": "pole",
+    "mat": "print",
+    "tri": 2,
+    "vert": 4,
+    "center": [
+     0.0,
+     7.3185,
+     0.6069
+    ],
+    "size": [
+     1.4994,
+     2.2134,
+     0.0
+    ]
+   },
+   "shrine__stone": {
+    "obj": "shrine",
+    "mat": "stone",
+    "tri": 540,
+    "vert": 1080,
+    "center": [
+     -0.0062,
+     0.5242,
+     0.0134
+    ],
+    "size": [
+     12.5899,
+     1.7891,
+     13.6788
+    ]
+   },
+   "shrine__dirt": {
+    "obj": "shrine",
+    "mat": "dirt",
+    "tri": 116,
+    "vert": 176,
+    "center": [
+     0.0057,
+     0.9671,
+     -0.0034
+    ],
+    "size": [
+     10.7479,
+     0.3631,
+     11.4669
+    ]
+   },
+   "shrine__beam": {
+    "obj": "shrine",
+    "mat": "beam",
+    "tri": 756,
+    "vert": 1296,
+    "center": [
+     -0.0215,
+     6.6803,
+     -0.2213
+    ],
+    "size": [
+     12.7177,
+     11.6142,
+     14.2935
+    ]
+   },
+   "shrine__wood": {
+    "obj": "shrine",
+    "mat": "wood",
+    "tri": 4019,
+    "vert": 7307,
+    "center": [
+     -0.0005,
+     6.699,
+     -0.0548
+    ],
+    "size": [
+     13.0351,
+     10.6222,
+     14.2709
+    ]
+   },
+   "shrine__brass": {
+    "obj": "shrine",
+    "mat": "brass",
+    "tri": 216,
+    "vert": 169,
+    "center": [
+     -0.0053,
+     3.9922,
+     -4.7686
+    ],
+    "size": [
+     1.2355,
+     1.2118,
+     0.3692
+    ]
+   },
+   "shrine__glaze": {
+    "obj": "shrine",
+    "mat": "glaze",
+    "tri": 160,
+    "vert": 110,
+    "center": [
+     0.0,
+     3.3558,
+     -4.2126
+    ],
+    "size": [
+     3.3201,
+     0.6426,
+     0.3056
+    ]
+   },
+   "shrine__print": {
+    "obj": "shrine",
+    "mat": "print",
+    "tri": 4,
+    "vert": 8,
+    "center": [
+     0.0,
+     5.2479,
+     -5.4621
+    ],
+    "size": [
+     4.9623,
+     1.4994,
+     0.0
+    ]
+   },
+   "shrine__rope": {
+    "obj": "shrine",
+    "mat": "rope",
+    "tri": 360,
+    "vert": 246,
+    "center": [
+     0.0,
+     6.8449,
+     4.1839
+    ],
+    "size": [
+     9.6835,
+     1.152,
+     0.4501
+    ]
+   },
+   "shrine__paper": {
+    "obj": "shrine",
+    "mat": "paper",
+    "tri": 24,
+    "vert": 48,
+    "center": [
+     0.1151,
+     5.832,
+     4.2683
+    ],
+    "size": [
+     7.2481,
+     1.7663,
+     0.1917
+    ]
+   },
+   "sign__beam": {
+    "obj": "sign",
+    "mat": "beam",
+    "tri": 24,
+    "vert": 48,
+    "center": [
+     0.0101,
+     2.3164,
+     0.0066
+    ],
+    "size": [
+     2.4301,
+     5.7424,
+     0.2932
+    ]
+   },
+   "sign__wood": {
+    "obj": "sign",
+    "mat": "wood",
+    "tri": 36,
+    "vert": 72,
+    "center": [
+     -0.0206,
+     3.5334,
+     0.184
+    ],
+    "size": [
+     2.8578,
+     2.8776,
+     0.1466
+    ]
+   },
+   "sign__print": {
+    "obj": "sign",
+    "mat": "print",
+    "tri": 2,
+    "vert": 4,
+    "center": [
+     0.0,
+     3.57,
+     0.2463
+    ],
+    "size": [
+     1.785,
+     2.7846,
+     0.0
+    ]
+   },
+   "spot__stone": {
+    "obj": "spot",
+    "mat": "stone",
+    "tri": 60,
+    "vert": 120,
+    "center": [
+     -0.0281,
+     0.1052,
+     -0.0594
+    ],
+    "size": [
+     1.767,
+     0.6649,
+     1.9432
+    ]
+   },
+   "spot__wood": {
+    "obj": "spot",
+    "mat": "wood",
+    "tri": 20,
+    "vert": 18,
+    "center": [
+     0.2032,
+     1.5706,
+     -0.6003
+    ],
+    "size": [
+     0.2327,
+     3.8607,
+     0.2703
+    ]
+   },
+   "spot__paper": {
+    "obj": "spot",
+    "mat": "paper",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     0.1926,
+     2.4383,
+     -0.7506
+    ],
+    "size": [
+     0.5371,
+     1.9064,
+     0.4605
+    ]
+   },
+   "steps__stone": {
+    "obj": "steps",
+    "mat": "stone",
+    "tri": 300,
+    "vert": 600,
+    "center": [
+     0.0126,
+     1.1465,
+     -3.014
+    ],
+    "size": [
+     11.6732,
+     3.461,
+     7.8795
+    ]
+   },
+   "stick__cedar": {
+    "obj": "stick",
+    "mat": "cedar",
+    "tri": 44,
+    "vert": 43,
+    "center": [
+     0.0,
+     -0.1285,
+     0.0
+    ],
+    "size": [
+     0.0893,
+     0.814,
+     0.0893
+    ]
+   },
+   "stick__redtip": {
+    "obj": "stick",
+    "mat": "redtip",
+    "tri": 44,
+    "vert": 43,
+    "center": [
+     0.0,
+     0.407,
+     0.0
+    ],
+    "size": [
+     0.0814,
+     0.257,
+     0.0814
+    ]
+   },
+   "treerope__rope": {
+    "obj": "treerope",
+    "mat": "rope",
+    "tri": 604,
+    "vert": 389,
+    "center": [
+     0.0474,
+     -0.6267,
+     0.0
+    ],
+    "size": [
+     8.3415,
+     2.3543,
+     8.2467
+    ]
+   },
+   "treerope__paper": {
+    "obj": "treerope",
+    "mat": "paper",
+    "tri": 36,
+    "vert": 72,
+    "center": [
+     -0.01,
+     -1.1605,
+     -0.005
+    ],
+    "size": [
+     8.2119,
+     1.8926,
+     8.4779
+    ]
+   },
+   "truck__tire": {
+    "obj": "truck",
+    "mat": "tire",
+    "tri": 1404,
+    "vert": 810,
+    "center": [
+     -0.0089,
+     1.1781,
+     -1.2856
+    ],
+    "size": [
+     5.6228,
+     2.3562,
+     12.0502
+    ]
+   },
+   "truck__rust": {
+    "obj": "truck",
+    "mat": "rust",
+    "tri": 532,
+    "vert": 822,
+    "center": [
+     0.0,
+     3.0077,
+     1.8956
+    ],
+    "size": [
+     6.1333,
+     3.9091,
+     10.2173
+    ]
+   },
+   "truck__dark": {
+    "obj": "truck",
+    "mat": "dark",
+    "tri": 840,
+    "vert": 1320,
+    "center": [
+     0.0,
+     3.2307,
+     2.6739
+    ],
+    "size": [
+     6.2189,
+     4.9626,
+     8.5109
+    ]
+   },
+   "truck__wood": {
+    "obj": "truck",
+    "mat": "wood",
+    "tri": 1008,
+    "vert": 1656,
+    "center": [
+     0.0001,
+     3.6709,
+     2.7308
+    ],
+    "size": [
+     5.95,
+     2.3663,
+     8.127
+    ]
+   },
+   "truck__paintg": {
+    "obj": "truck",
+    "mat": "paintg",
+    "tri": 632,
+    "vert": 1093,
+    "center": [
+     0.0,
+     3.0166,
+     -4.7016
+    ],
+    "size": [
+     4.7838,
+     2.3205,
+     6.1187
+    ]
+   },
+   "truck__tarp": {
+    "obj": "truck",
+    "mat": "tarp",
+    "tri": 876,
+    "vert": 1134,
+    "center": [
+     0.0,
+     5.2012,
+     -3.3379
+    ],
+    "size": [
+     4.3814,
+     2.8339,
+     3.4629
+    ]
+   },
+   "truck__glass": {
+    "obj": "truck",
+    "mat": "glass",
+    "tri": 14,
+    "vert": 28,
+    "center": [
+     0.0,
+     5.1765,
+     -3.3183
+    ],
+    "size": [
+     3.57,
+     1.2852,
+     3.6093
+    ]
+   },
+   "truck__headlight": {
+    "obj": "truck",
+    "mat": "headlight",
+    "tri": 84,
+    "vert": 60,
+    "center": [
+     0.0,
+     3.4986,
+     -7.5684
+    ],
+    "size": [
+     0.8211,
+     0.8005,
+     0.2142
+    ]
+   },
+   "truck__taillight": {
+    "obj": "truck",
+    "mat": "taillight",
+    "tri": 144,
+    "vert": 104,
+    "center": [
+     0.0,
+     2.2134,
+     6.8294
+    ],
+    "size": [
+     4.5839,
+     0.2999,
+     0.1642
+    ]
+   },
+   "truck__paintw": {
+    "obj": "truck",
+    "mat": "paintw",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     0.0,
+     1.9992,
+     6.8901
+    ],
+    "size": [
+     0.9282,
+     0.4649,
+     0.0517
+    ]
+   },
+   "truck__rope": {
+    "obj": "truck",
+    "mat": "rope",
+    "tri": 1620,
+    "vert": 1500,
+    "center": [
+     -0.0005,
+     4.1241,
+     2.7703
+    ],
+    "size": [
+     5.7437,
+     1.3157,
+     7.9044
+    ]
+   },
+   "truck__straw": {
+    "obj": "truck",
+    "mat": "straw",
+    "tri": 1128,
+    "vert": 2256,
+    "center": [
+     -0.1015,
+     2.9016,
+     2.8607
+    ],
+    "size": [
+     5.7051,
+     0.5202,
+     8.2165
+    ]
+   },
+   "stake__wood": {
+    "obj": "stake",
+    "mat": "wood",
+    "tri": 18,
+    "vert": 22,
+    "center": [
+     0.0,
+     1.785,
+     0.0
+    ],
+    "size": [
+     0.2285,
+     3.57,
+     0.1979
+    ]
+   },
+   "shide__paper": {
+    "obj": "shide",
+    "mat": "paper",
+    "tri": 8,
+    "vert": 16,
+    "center": [
+     0.3927,
+     -1.8528,
+     0.1071
+    ],
+    "size": [
+     1.9992,
+     3.7057,
+     0.2142
+    ]
+   }
+  },
+  "tri": 34747,
+  "bytes": 6984672
+ },
+ "stage": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "울타리·방울 줄·금줄. 세상 좌표 그대로라 원점을 (0,0,0)에 맞춰 놓는다",
+  "meshes": {
+   "axis_o__dark": {
+    "obj": "axis_o",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_x__dark": {
+    "obj": "axis_x",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_z__dark": {
+    "obj": "axis_z",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "fence_0__brass": {
+    "obj": "fence_0",
+    "mat": "brass",
+    "tri": 4752,
+    "vert": 4356,
+    "center": [
+     180.569,
+     78.4977,
+     -53.6492
+    ],
+    "size": [
+     61.4593,
+     14.3914,
+     148.7414
+    ]
+   },
+   "fence_0__paper": {
+    "obj": "fence_0",
+    "mat": "paper",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     180.695,
+     79.4908,
+     -53.9151
+    ],
+    "size": [
+     60.412,
+     12.3145,
+     148.1492
+    ]
+   },
+   "fence_0__rope": {
+    "obj": "fence_0",
+    "mat": "rope",
+    "tri": 2208,
+    "vert": 2232,
+    "center": [
+     180.3487,
+     78.985,
+     -53.656
+    ],
+    "size": [
+     61.8706,
+     14.3777,
+     149.8077
+    ]
+   },
+   "fence_0__rust": {
+    "obj": "fence_0",
+    "mat": "rust",
+    "tri": 1872,
+    "vert": 2112,
+    "center": [
+     179.7954,
+     79.4255,
+     -53.8652
+    ],
+    "size": [
+     62.3447,
+     16.5121,
+     149.5931
+    ]
+   },
+   "fence_0__wood": {
+    "obj": "fence_0",
+    "mat": "wood",
+    "tri": 192,
+    "vert": 264,
+    "center": [
+     185.9545,
+     78.1435,
+     -58.1214
+    ],
+    "size": [
+     51.4212,
+     17.8724,
+     141.6419
+    ]
+   },
+   "fence_1__brass": {
+    "obj": "fence_1",
+    "mat": "brass",
+    "tri": 4212,
+    "vert": 3861,
+    "center": [
+     85.5685,
+     78.2589,
+     47.9781
+    ],
+    "size": [
+     128.0074,
+     10.8614,
+     53.8362
+    ]
+   },
+   "fence_1__paper": {
+    "obj": "fence_1",
+    "mat": "paper",
+    "tri": 504,
+    "vert": 1008,
+    "center": [
+     85.1573,
+     79.1602,
+     48.0272
+    ],
+    "size": [
+     126.7211,
+     8.7819,
+     53.0189
+    ]
+   },
+   "fence_1__rope": {
+    "obj": "fence_1",
+    "mat": "rope",
+    "tri": 1840,
+    "vert": 1860,
+    "center": [
+     88.0779,
+     78.6675,
+     47.1908
+    ],
+    "size": [
+     123.3089,
+     10.924,
+     53.0147
+    ]
+   },
+   "fence_1__rust": {
+    "obj": "fence_1",
+    "mat": "rust",
+    "tri": 1560,
+    "vert": 1760,
+    "center": [
+     87.7483,
+     79.1148,
+     46.4551
+    ],
+    "size": [
+     123.6971,
+     13.0466,
+     53.7469
+    ]
+   },
+   "fence_1__wood": {
+    "obj": "fence_1",
+    "mat": "wood",
+    "tri": 160,
+    "vert": 220,
+    "center": [
+     94.43,
+     77.8143,
+     44.5171
+    ],
+    "size": [
+     111.481,
+     14.4463,
+     47.5494
+    ]
+   },
+   "fence_2__brass": {
+    "obj": "fence_2",
+    "mat": "brass",
+    "tri": 4212,
+    "vert": 3861,
+    "center": [
+     -87.5616,
+     79.2532,
+     51.0638
+    ],
+    "size": [
+     131.996,
+     8.7405,
+     51.3617
+    ]
+   },
+   "fence_2__paper": {
+    "obj": "fence_2",
+    "mat": "paper",
+    "tri": 504,
+    "vert": 1008,
+    "center": [
+     -87.3175,
+     80.0896,
+     51.1765
+    ],
+    "size": [
+     131.6221,
+     7.0013,
+     50.4733
+    ]
+   },
+   "fence_2__rope": {
+    "obj": "fence_2",
+    "mat": "rope",
+    "tri": 1840,
+    "vert": 1860,
+    "center": [
+     -90.4426,
+     79.6148,
+     50.7108
+    ],
+    "size": [
+     127.0761,
+     9.0057,
+     51.1831
+    ]
+   },
+   "fence_2__rust": {
+    "obj": "fence_2",
+    "mat": "rust",
+    "tri": 1560,
+    "vert": 1760,
+    "center": [
+     -90.2139,
+     80.05,
+     50.1743
+    ],
+    "size": [
+     126.8841,
+     11.1475,
+     51.6242
+    ]
+   },
+   "fence_2__wood": {
+    "obj": "fence_2",
+    "mat": "wood",
+    "tri": 160,
+    "vert": 220,
+    "center": [
+     -86.023,
+     78.7882,
+     56.6504
+    ],
+    "size": [
+     118.9642,
+     12.4579,
+     40.0686
+    ]
+   },
+   "fence_3__brass": {
+    "obj": "fence_3",
+    "mat": "brass",
+    "tri": 4752,
+    "vert": 4356,
+    "center": [
+     -178.3916,
+     78.9666,
+     -51.8394
+    ],
+    "size": [
+     48.6453,
+     10.4622,
+     153.2954
+    ]
+   },
+   "fence_3__paper": {
+    "obj": "fence_3",
+    "mat": "paper",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     -178.357,
+     79.9561,
+     -51.7874
+    ],
+    "size": [
+     48.206,
+     8.2463,
+     151.6254
+    ]
+   },
+   "fence_3__rope": {
+    "obj": "fence_3",
+    "mat": "rope",
+    "tri": 2208,
+    "vert": 2232,
+    "center": [
+     -178.1572,
+     79.4909,
+     -51.5665
+    ],
+    "size": [
+     49.4907,
+     10.2693,
+     153.9826
+    ]
+   },
+   "fence_3__rust": {
+    "obj": "fence_3",
+    "mat": "rust",
+    "tri": 1872,
+    "vert": 2112,
+    "center": [
+     -177.3985,
+     79.9269,
+     -51.6675
+    ],
+    "size": [
+     50.1947,
+     12.4147,
+     153.9246
+    ]
+   },
+   "fence_3__wood": {
+    "obj": "fence_3",
+    "mat": "wood",
+    "tri": 192,
+    "vert": 264,
+    "center": [
+     -177.9403,
+     78.6697,
+     -44.8639
+    ],
+    "size": [
+     48.9383,
+     13.7289,
+     141.4797
+    ]
+   },
+   "fence_4__brass": {
+    "obj": "fence_4",
+    "mat": "brass",
+    "tri": 4752,
+    "vert": 4356,
+    "center": [
+     -172.975,
+     77.9596,
+     -200.0144
+    ],
+    "size": [
+     60.1307,
+     12.1072,
+     142.3069
+    ]
+   },
+   "fence_4__paper": {
+    "obj": "fence_4",
+    "mat": "paper",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     -173.019,
+     79.0101,
+     -200.0993
+    ],
+    "size": [
+     59.0935,
+     10.2459,
+     140.6607
+    ]
+   },
+   "fence_4__rope": {
+    "obj": "fence_4",
+    "mat": "rope",
+    "tri": 2208,
+    "vert": 2232,
+    "center": [
+     -172.7671,
+     78.5433,
+     -200.0641
+    ],
+    "size": [
+     60.1834,
+     12.2714,
+     143.1423
+    ]
+   },
+   "fence_4__rust": {
+    "obj": "fence_4",
+    "mat": "rust",
+    "tri": 1872,
+    "vert": 2112,
+    "center": [
+     -172.0863,
+     78.9664,
+     -199.9196
+    ],
+    "size": [
+     60.9118,
+     14.4389,
+     142.9742
+    ]
+   },
+   "fence_4__wood": {
+    "obj": "fence_4",
+    "mat": "wood",
+    "tri": 192,
+    "vert": 264,
+    "center": [
+     -176.688,
+     77.7541,
+     -194.5036
+    ],
+    "size": [
+     53.0997,
+     15.654,
+     132.7865
+    ]
+   },
+   "fence_5__brass": {
+    "obj": "fence_5",
+    "mat": "brass",
+    "tri": 4752,
+    "vert": 4356,
+    "center": [
+     -71.5073,
+     75.3308,
+     -311.104
+    ],
+    "size": [
+     142.0337,
+     9.1175,
+     77.8647
+    ]
+   },
+   "fence_5__paper": {
+    "obj": "fence_5",
+    "mat": "paper",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     -71.4925,
+     76.4382,
+     -311.0283
+    ],
+    "size": [
+     140.9926,
+     6.7749,
+     77.2898
+    ]
+   },
+   "fence_5__rope": {
+    "obj": "fence_5",
+    "mat": "rope",
+    "tri": 2208,
+    "vert": 2232,
+    "center": [
+     -71.5438,
+     75.9576,
+     -310.6719
+    ],
+    "size": [
+     143.1027,
+     8.8071,
+     78.8433
+    ]
+   },
+   "fence_5__rust": {
+    "obj": "fence_5",
+    "mat": "rust",
+    "tri": 1872,
+    "vert": 2112,
+    "center": [
+     -71.4564,
+     76.3712,
+     -310.1015
+    ],
+    "size": [
+     142.7823,
+     10.993,
+     79.2647
+    ]
+   },
+   "fence_5__wood": {
+    "obj": "fence_5",
+    "mat": "wood",
+    "tri": 192,
+    "vert": 264,
+    "center": [
+     -78.7953,
+     75.0714,
+     -310.8252
+    ],
+    "size": [
+     129.3112,
+     12.384,
+     79.2138
+    ]
+   },
+   "fence_6__brass": {
+    "obj": "fence_6",
+    "mat": "brass",
+    "tri": 4752,
+    "vert": 4356,
+    "center": [
+     69.4616,
+     80.3546,
+     -306.6788
+    ],
+    "size": [
+     138.1933,
+     15.1354,
+     79.1406
+    ]
+   },
+   "fence_6__paper": {
+    "obj": "fence_6",
+    "mat": "paper",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     69.4438,
+     81.2724,
+     -306.654
+    ],
+    "size": [
+     136.5192,
+     13.384,
+     77.8939
+    ]
+   },
+   "fence_6__rope": {
+    "obj": "fence_6",
+    "mat": "rope",
+    "tri": 2208,
+    "vert": 2232,
+    "center": [
+     69.3588,
+     80.7691,
+     -306.7072
+    ],
+    "size": [
+     139.0822,
+     15.4315,
+     79.4733
+    ]
+   },
+   "fence_6__rust": {
+    "obj": "fence_6",
+    "mat": "rust",
+    "tri": 1872,
+    "vert": 2112,
+    "center": [
+     69.0304,
+     81.1641,
+     -306.017
+    ],
+    "size": [
+     139.3149,
+     17.663,
+     80.2504
+    ]
+   },
+   "fence_6__wood": {
+    "obj": "fence_6",
+    "mat": "wood",
+    "tri": 192,
+    "vert": 264,
+    "center": [
+     63.8486,
+     79.8265,
+     -310.2808
+    ],
+    "size": [
+     128.4797,
+     19.1534,
+     73.1001
+    ]
+   },
+   "fence_7__brass": {
+    "obj": "fence_7",
+    "mat": "brass",
+    "tri": 4752,
+    "vert": 4356,
+    "center": [
+     175.2867,
+     80.7419,
+     -197.8463
+    ],
+    "size": [
+     71.981,
+     9.5609,
+     138.2496
+    ]
+   },
+   "fence_7__paper": {
+    "obj": "fence_7",
+    "mat": "paper",
+    "tri": 576,
+    "vert": 1152,
+    "center": [
+     175.0841,
+     81.8042,
+     -198.3154
+    ],
+    "size": [
+     71.8819,
+     7.2306,
+     137.118
+    ]
+   },
+   "fence_7__rope": {
+    "obj": "fence_7",
+    "mat": "rope",
+    "tri": 2208,
+    "vert": 2232,
+    "center": [
+     174.9295,
+     81.3351,
+     -197.9508
+    ],
+    "size": [
+     72.7963,
+     9.2373,
+     138.9039
+    ]
+   },
+   "fence_7__rust": {
+    "obj": "fence_7",
+    "mat": "rust",
+    "tri": 1872,
+    "vert": 2112,
+    "center": [
+     174.3674,
+     81.6795,
+     -197.8292
+    ],
+    "size": [
+     73.1782,
+     11.4364,
+     138.6377
+    ]
+   },
+   "fence_7__wood": {
+    "obj": "fence_7",
+    "mat": "wood",
+    "tri": 192,
+    "vert": 264,
+    "center": [
+     175.0409,
+     80.2511,
+     -204.8994
+    ],
+    "size": [
+     73.0976,
+     12.5903,
+     125.7239
+    ]
+   },
+   "fence_climb__brass_a": {
+    "obj": "fence_climb",
+    "mat": "brass",
+    "tri": 10762,
+    "vert": 7597,
+    "center": [
+     -0.1746,
+     80.337,
+     76.4017
+    ],
+    "size": [
+     42.7334,
+     6.1903,
+     2.9922
+    ]
+   },
+   "fence_climb__brass_b": {
+    "obj": "fence_climb",
+    "mat": "brass",
+    "tri": 10810,
+    "vert": 7613,
+    "center": [
+     -2.7737,
+     79.8819,
+     77.8818
+    ],
+    "size": [
+     22.7921,
+     6.1035,
+     1.3089
+    ]
+   },
+   "fence_climb__dark": {
+    "obj": "fence_climb",
+    "mat": "dark",
+    "tri": 3240,
+    "vert": 3564,
+    "center": [
+     -0.1758,
+     79.9548,
+     76.7164
+    ],
+    "size": [
+     42.6328,
+     6.291,
+     3.4846
+    ]
+   },
+   "fence_climb__paper": {
+    "obj": "fence_climb",
+    "mat": "paper",
+    "tri": 368,
+    "vert": 736,
+    "center": [
+     -0.3813,
+     79.9404,
+     75.8829
+    ],
+    "size": [
+     51.6259,
+     6.7917,
+     4.7397
+    ]
+   },
+   "fence_climb__rope": {
+    "obj": "fence_climb",
+    "mat": "rope",
+    "tri": 3280,
+    "vert": 2604,
+    "center": [
+     0.0463,
+     80.677,
+     75.9141
+    ],
+    "size": [
+     54.0119,
+     6.5521,
+     5.9875
+    ]
+   },
+   "fence_climb__rust": {
+    "obj": "fence_climb",
+    "mat": "rust",
+    "tri": 4488,
+    "vert": 6228,
+    "center": [
+     -0.161,
+     81.0249,
+     75.0364
+    ],
+    "size": [
+     53.5098,
+     8.5617,
+     6.4278
+    ]
+   },
+   "fence_climb__wood": {
+    "obj": "fence_climb",
+    "mat": "wood",
+    "tri": 784,
+    "vert": 720,
+    "center": [
+     6.5652,
+     79.7513,
+     76.0615
+    ],
+    "size": [
+     41.0604,
+     9.9223,
+     5.779
+    ]
+   },
+   "ropes_0__brass": {
+    "obj": "ropes_0",
+    "mat": "brass",
+    "tri": 4050,
+    "vert": 3060,
+    "center": [
+     -23.2903,
+     75.4171,
+     -15.9252
+    ],
+    "size": [
+     207.0751,
+     7.8046,
+     97.9128
+    ]
+   },
+   "ropes_0__paper": {
+    "obj": "ropes_0",
+    "mat": "paper",
+    "tri": 120,
+    "vert": 240,
+    "center": [
+     -23.275,
+     75.0166,
+     -16.6634
+    ],
+    "size": [
+     202.0969,
+     7.7016,
+     94.4671
+    ]
+   },
+   "ropes_0__rope": {
+    "obj": "ropes_0",
+    "mat": "rope",
+    "tri": 1600,
+    "vert": 1290,
+    "center": [
+     -23.2735,
+     75.694,
+     -15.6312
+    ],
+    "size": [
+     208.7279,
+     7.7883,
+     98.9054
+    ]
+   },
+   "ropes_0__wood": {
+    "obj": "ropes_0",
+    "mat": "wood",
+    "tri": 180,
+    "vert": 220,
+    "center": [
+     -23.2764,
+     74.3872,
+     -15.6187
+    ],
+    "size": [
+     208.9307,
+     10.7461,
+     99.0512
+    ]
+   },
+   "ropes_1__brass": {
+    "obj": "ropes_1",
+    "mat": "brass",
+    "tri": 4050,
+    "vert": 3060,
+    "center": [
+     1.0104,
+     75.9016,
+     -118.8488
+    ],
+    "size": [
+     247.6674,
+     11.0442,
+     125.674
+    ]
+   },
+   "ropes_1__paper": {
+    "obj": "ropes_1",
+    "mat": "paper",
+    "tri": 120,
+    "vert": 240,
+    "center": [
+     0.8793,
+     75.6751,
+     -118.8109
+    ],
+    "size": [
+     242.6537,
+     11.177,
+     124.4122
+    ]
+   },
+   "ropes_1__rope": {
+    "obj": "ropes_1",
+    "mat": "rope",
+    "tri": 1600,
+    "vert": 1290,
+    "center": [
+     1.0839,
+     76.1961,
+     -118.863
+    ],
+    "size": [
+     249.3167,
+     10.8182,
+     125.9221
+    ]
+   },
+   "ropes_1__wood": {
+    "obj": "ropes_1",
+    "mat": "wood",
+    "tri": 180,
+    "vert": 220,
+    "center": [
+     1.0889,
+     74.9282,
+     -118.8632
+    ],
+    "size": [
+     249.5216,
+     13.6974,
+     126.0404
+    ]
+   },
+   "ropes_2__brass": {
+    "obj": "ropes_2",
+    "mat": "brass",
+    "tri": 4050,
+    "vert": 3060,
+    "center": [
+     0.0342,
+     75.2146,
+     -225.0706
+    ],
+    "size": [
+     124.9701,
+     7.3247,
+     75.0707
+    ]
+   },
+   "ropes_2__paper": {
+    "obj": "ropes_2",
+    "mat": "paper",
+    "tri": 120,
+    "vert": 240,
+    "center": [
+     0.0791,
+     74.9343,
+     -224.8645
+    ],
+    "size": [
+     121.921,
+     7.3671,
+     70.3379
+    ]
+   },
+   "ropes_2__rope": {
+    "obj": "ropes_2",
+    "mat": "rope",
+    "tri": 1600,
+    "vert": 1290,
+    "center": [
+     0.0362,
+     75.5107,
+     -225.172
+    ],
+    "size": [
+     125.8736,
+     7.1232,
+     76.6122
+    ]
+   },
+   "ropes_2__wood": {
+    "obj": "ropes_2",
+    "mat": "wood",
+    "tri": 180,
+    "vert": 220,
+    "center": [
+     0.0357,
+     74.3099,
+     -225.1777
+    ],
+    "size": [
+     126.0353,
+     9.8675,
+     76.7744
+    ]
+   },
+   "sacred__paper": {
+    "obj": "sacred",
+    "mat": "paper",
+    "tri": 288,
+    "vert": 576,
+    "center": [
+     0.0,
+     82.5915,
+     -121.38
+    ],
+    "size": [
+     53.3738,
+     2.9933,
+     57.8475
+    ]
+   },
+   "sacred__rope": {
+    "obj": "sacred",
+    "mat": "rope",
+    "tri": 2016,
+    "vert": 1344,
+    "center": [
+     0.0096,
+     83.7408,
+     -121.38
+    ],
+    "size": [
+     53.5664,
+     2.5854,
+     61.7432
+    ]
+   },
+   "wires__wire": {
+    "obj": "wires",
+    "mat": "wire",
+    "tri": 336,
+    "vert": 180,
+    "center": [
+     22.6017,
+     23.3289,
+     531.93
+    ],
+    "size": [
+     9.402,
+     41.4206,
+     193.3533
+    ]
+   }
+  },
+  "tri": 128410,
+  "bytes": 6565200
+ },
+ "ground": {
+  "group": "night1",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "땅(39m 조각), 산길과 마당. 세상 좌표 그대로라 원점을 (0,0,0)에 맞춰 놓는다",
+  "meshes": {
+   "axis_o__dark": {
+    "obj": "axis_o",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_x__dark": {
+    "obj": "axis_x",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_z__dark": {
+    "obj": "axis_z",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "ground_0_0__ground_leaf": {
+    "obj": "ground_0_0",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     91.6295,
+     -337.365
+    ],
+    "size": [
+     139.23,
+     45.4057,
+     139.23
+    ]
+   },
+   "ground_0_1__ground_leaf": {
+    "obj": "ground_0_1",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     75.9946,
+     -198.135
+    ],
+    "size": [
+     139.23,
+     61.9661,
+     139.23
+    ]
+   },
+   "ground_0_2__ground_leaf": {
+    "obj": "ground_0_2",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     57.1974,
+     -58.905
+    ],
+    "size": [
+     139.23,
+     40.7036,
+     139.23
+    ]
+   },
+   "ground_0_3__ground_leaf": {
+    "obj": "ground_0_3",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     63.6029,
+     80.325
+    ],
+    "size": [
+     139.23,
+     68.7699,
+     139.23
+    ]
+   },
+   "ground_0_4__ground_leaf": {
+    "obj": "ground_0_4",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     73.0748,
+     219.555
+    ],
+    "size": [
+     139.23,
+     36.906,
+     139.23
+    ]
+   },
+   "ground_0_5__ground_leaf": {
+    "obj": "ground_0_5",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     50.8675,
+     358.785
+    ],
+    "size": [
+     139.23,
+     28.4211,
+     139.23
+    ]
+   },
+   "ground_0_6__ground_leaf": {
+    "obj": "ground_0_6",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -208.845,
+     27.9358,
+     498.015
+    ],
+    "size": [
+     139.23,
+     32.2808,
+     139.23
+    ]
+   },
+   "ground_0_7__ground_leaf": {
+    "obj": "ground_0_7",
+    "mat": "ground_leaf",
+    "tri": 936,
+    "vert": 1053,
+    "center": [
+     -208.845,
+     6.5759,
+     615.825
+    ],
+    "size": [
+     139.23,
+     19.8779,
+     96.39
+    ]
+   },
+   "ground_1_0__ground_leaf": {
+    "obj": "ground_1_0",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     83.6396,
+     -337.365
+    ],
+    "size": [
+     139.23,
+     29.5153,
+     139.23
+    ]
+   },
+   "ground_1_1__ground_leaf": {
+    "obj": "ground_1_1",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     71.4687,
+     -198.135
+    ],
+    "size": [
+     139.23,
+     7.0296,
+     139.23
+    ]
+   },
+   "ground_1_2__ground_leaf": {
+    "obj": "ground_1_2",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     72.2987,
+     -58.905
+    ],
+    "size": [
+     139.23,
+     8.5109,
+     139.23
+    ]
+   },
+   "ground_1_3__ground_leaf": {
+    "obj": "ground_1_3",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     85.9882,
+     80.325
+    ],
+    "size": [
+     139.23,
+     30.5699,
+     139.23
+    ]
+   },
+   "ground_1_4__ground_leaf": {
+    "obj": "ground_1_4",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     65.6233,
+     219.555
+    ],
+    "size": [
+     139.23,
+     60.744,
+     139.23
+    ]
+   },
+   "ground_1_5__ground_leaf": {
+    "obj": "ground_1_5",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     40.9038,
+     358.785
+    ],
+    "size": [
+     139.23,
+     39.4208,
+     139.23
+    ]
+   },
+   "ground_1_6__ground_leaf": {
+    "obj": "ground_1_6",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     -69.615,
+     19.3082,
+     498.015
+    ],
+    "size": [
+     139.23,
+     55.233,
+     139.23
+    ]
+   },
+   "ground_1_7__ground_leaf": {
+    "obj": "ground_1_7",
+    "mat": "ground_leaf",
+    "tri": 936,
+    "vert": 1053,
+    "center": [
+     -69.615,
+     -3.8407,
+     615.825
+    ],
+    "size": [
+     139.23,
+     37.0362,
+     96.39
+    ]
+   },
+   "ground_2_0__ground_leaf": {
+    "obj": "ground_2_0",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     90.2753,
+     -337.365
+    ],
+    "size": [
+     139.23,
+     38.4469,
+     139.23
+    ]
+   },
+   "ground_2_1__ground_leaf": {
+    "obj": "ground_2_1",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     74.692,
+     -198.135
+    ],
+    "size": [
+     139.23,
+     11.6647,
+     139.23
+    ]
+   },
+   "ground_2_2__ground_leaf": {
+    "obj": "ground_2_2",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     75.7068,
+     -58.905
+    ],
+    "size": [
+     139.23,
+     11.1387,
+     139.23
+    ]
+   },
+   "ground_2_3__ground_leaf": {
+    "obj": "ground_2_3",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     73.1405,
+     80.325
+    ],
+    "size": [
+     139.23,
+     13.651,
+     139.23
+    ]
+   },
+   "ground_2_4__ground_leaf": {
+    "obj": "ground_2_4",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     49.5928,
+     219.555
+    ],
+    "size": [
+     139.23,
+     52.5433,
+     139.23
+    ]
+   },
+   "ground_2_5__ground_leaf": {
+    "obj": "ground_2_5",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     26.4519,
+     358.785
+    ],
+    "size": [
+     139.23,
+     23.0428,
+     139.23
+    ]
+   },
+   "ground_2_6__ground_leaf": {
+    "obj": "ground_2_6",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     69.615,
+     3.0438,
+     498.015
+    ],
+    "size": [
+     139.23,
+     46.2792,
+     139.23
+    ]
+   },
+   "ground_2_7__ground_leaf": {
+    "obj": "ground_2_7",
+    "mat": "ground_leaf",
+    "tri": 936,
+    "vert": 1053,
+    "center": [
+     69.615,
+     -19.0642,
+     615.825
+    ],
+    "size": [
+     139.23,
+     29.5861,
+     96.39
+    ]
+   },
+   "ground_3_0__ground_leaf": {
+    "obj": "ground_3_0",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     96.3676,
+     -337.365
+    ],
+    "size": [
+     139.23,
+     44.4752,
+     139.23
+    ]
+   },
+   "ground_3_1__ground_leaf": {
+    "obj": "ground_3_1",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     77.8333,
+     -198.135
+    ],
+    "size": [
+     139.23,
+     56.4675,
+     139.23
+    ]
+   },
+   "ground_3_2__ground_leaf": {
+    "obj": "ground_3_2",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     61.2754,
+     -58.905
+    ],
+    "size": [
+     139.23,
+     39.3488,
+     139.23
+    ]
+   },
+   "ground_3_3__ground_leaf": {
+    "obj": "ground_3_3",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     51.3774,
+     80.325
+    ],
+    "size": [
+     139.23,
+     51.5991,
+     139.23
+    ]
+   },
+   "ground_3_4__ground_leaf": {
+    "obj": "ground_3_4",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     44.5048,
+     219.555
+    ],
+    "size": [
+     139.23,
+     43.6204,
+     139.23
+    ]
+   },
+   "ground_3_5__ground_leaf": {
+    "obj": "ground_3_5",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     19.498,
+     358.785
+    ],
+    "size": [
+     139.23,
+     16.4599,
+     139.23
+    ]
+   },
+   "ground_3_6__ground_leaf": {
+    "obj": "ground_3_6",
+    "mat": "ground_leaf",
+    "tri": 1352,
+    "vert": 1521,
+    "center": [
+     208.845,
+     -1.3122,
+     498.015
+    ],
+    "size": [
+     139.23,
+     37.9022,
+     139.23
+    ]
+   },
+   "ground_3_7__ground_leaf": {
+    "obj": "ground_3_7",
+    "mat": "ground_leaf",
+    "tri": 936,
+    "vert": 1053,
+    "center": [
+     208.845,
+     -24.7744,
+     615.825
+    ],
+    "size": [
+     139.23,
+     22.652,
+     96.39
+    ]
+   },
+   "soil_yard__ground_soil": {
+    "obj": "soil_yard",
+    "mat": "ground_soil",
+    "tri": 1927,
+    "vert": 1511,
+    "center": [
+     0.0086,
+     75.0396,
+     -121.38
+    ],
+    "size": [
+     41.4661,
+     0.0021,
+     41.4748
+    ]
+   },
+   "soil_entry__ground_soil": {
+    "obj": "soil_entry",
+    "mat": "ground_soil",
+    "tri": 2779,
+    "vert": 2156,
+    "center": [
+     0.0077,
+     -5.2007,
+     556.92
+    ],
+    "size": [
+     49.322,
+     11.7544,
+     49.3297
+    ]
+   },
+   "soil_trail__ground_path": {
+    "obj": "soil_trail",
+    "mat": "ground_path",
+    "tri": 2344,
+    "vert": 1838,
+    "center": [
+     -8.5796,
+     34.0316,
+     324.6087
+    ],
+    "size": [
+     115.9359,
+     85.5243,
+     491.2981
+    ]
+   },
+   "soil_paths__ground_path": {
+    "obj": "soil_paths",
+    "mat": "ground_path",
+    "tri": 10072,
+    "vert": 8513,
+    "center": [
+     -3.4391,
+     74.6726,
+     -103.3211
+    ],
+    "size": [
+     304.8869,
+     13.2765,
+     375.8603
+    ]
+   },
+   "soil_yard__ground_path": {
+    "obj": "soil_yard",
+    "mat": "ground_path",
+    "tri": 840,
+    "vert": 642,
+    "center": [
+     0.011,
+     74.9913,
+     -121.38
+    ],
+    "size": [
+     52.814,
+     0.1685,
+     52.825
+    ]
+   },
+   "soil_entry__ground_path": {
+    "obj": "soil_entry",
+    "mat": "ground_path",
+    "tri": 968,
+    "vert": 738,
+    "center": [
+     0.0095,
+     -4.4022,
+     556.92
+    ],
+    "size": [
+     60.6711,
+     15.947,
+     60.6805
+    ]
+   }
+  },
+  "tri": 60566,
+  "bytes": 8313852
+ },
+ "house": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "할머니 집(이튿날). 재질마다 메시 하나. 제 좌표 그대로다",
+  "meshes": {
+   "axis_o__dark": {
+    "obj": "axis_o",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_x__dark": {
+    "obj": "axis_x",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_z__dark": {
+    "obj": "axis_z",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "house__tatami": {
+    "obj": "house",
+    "mat": "tatami",
+    "tri": 406,
+    "vert": 644,
+    "center": [
+     -6.426,
+     0.0,
+     -7.2292
+    ],
+    "size": [
+     32.1014,
+     0.0,
+     30.4949
+    ]
+   },
+   "house__heri": {
+    "obj": "house",
+    "mat": "heri",
+    "tri": 702,
+    "vert": 1404,
+    "center": [
+     -3.927,
+     -0.0901,
+     -7.2364
+    ],
+    "size": [
+     37.128,
+     0.191,
+     30.5092
+    ]
+   },
+   "house__floor": {
+    "obj": "house",
+    "mat": "floor",
+    "tri": 684,
+    "vert": 1062,
+    "center": [
+     12.1334,
+     -0.0714,
+     -7.2293
+    ],
+    "size": [
+     4.9887,
+     0.1428,
+     30.5235
+    ]
+   },
+   "house__dirt": {
+    "obj": "house",
+    "mat": "dirt",
+    "tri": 60,
+    "vert": 90,
+    "center": [
+     0.0,
+     -1.1424,
+     13.6553
+    ],
+    "size": [
+     19.278,
+     0.0,
+     11.2455
+    ]
+   },
+   "house__pillar": {
+    "obj": "house",
+    "mat": "pillar",
+    "tri": 6084,
+    "vert": 9767,
+    "center": [
+     -3.927,
+     4.9266,
+     -1.5708
+    ],
+    "size": [
+     37.6278,
+     12.2808,
+     42.2688
+    ]
+   },
+   "house__stone": {
+    "obj": "house",
+    "mat": "stone",
+    "tri": 28,
+    "vert": 48,
+    "center": [
+     0.0,
+     -0.7854,
+     9.639
+    ],
+    "size": [
+     5.712,
+     0.714,
+     1.785
+    ]
+   },
+   "house__wall": {
+    "obj": "house",
+    "mat": "wall",
+    "tri": 1738,
+    "vert": 2806,
+    "center": [
+     -3.927,
+     4.873,
+     -1.6065
+    ],
+    "size": [
+     37.3779,
+     12.0309,
+     42.0189
+    ]
+   },
+   "house__cedar": {
+    "obj": "house",
+    "mat": "cedar",
+    "tri": 4138,
+    "vert": 7285,
+    "center": [
+     -3.9092,
+     4.9266,
+     -1.5173
+    ],
+    "size": [
+     37.1994,
+     11.9952,
+     41.9475
+    ]
+   },
+   "house__shoji": {
+    "obj": "house",
+    "mat": "shoji",
+    "tri": 120,
+    "vert": 240,
+    "center": [
+     -3.9092,
+     4.0212,
+     -6.069
+    ],
+    "size": [
+     37.1066,
+     4.581,
+     27.6175
+    ]
+   },
+   "house__glassd": {
+    "obj": "house",
+    "mat": "glassd",
+    "tri": 36,
+    "vert": 72,
+    "center": [
+     7.2685,
+     3.4058,
+     6.7759
+    ],
+    "size": [
+     14.7512,
+     5.812,
+     25.0328
+    ]
+   },
+   "house__fusuma": {
+    "obj": "house",
+    "mat": "fusuma",
+    "tri": 84,
+    "vert": 168,
+    "center": [
+     2.4419,
+     3.213,
+     -4.6267
+    ],
+    "size": [
+     23.9618,
+     6.2832,
+     18.821
+    ]
+   },
+   "house__laq": {
+    "obj": "house",
+    "mat": "laq",
+    "tri": 904,
+    "vert": 1480,
+    "center": [
+     -3.8199,
+     3.922,
+     -7.2114
+    ],
+    "size": [
+     36.6282,
+     7.8641,
+     30.1308
+    ]
+   },
+   "house__brass": {
+    "obj": "house",
+    "mat": "brass",
+    "tri": 608,
+    "vert": 814,
+    "center": [
+     -3.8163,
+     2.1688,
+     -3.5896
+    ],
+    "size": [
+     34.3363,
+     2.017,
+     20.9452
+    ]
+   },
+   "house__zabu": {
+    "obj": "house",
+    "mat": "zabu",
+    "tri": 48,
+    "vert": 96,
+    "center": [
+     0.0213,
+     0.1071,
+     0.2381
+    ],
+    "size": [
+     8.9753,
+     0.1785,
+     8.7229
+    ]
+   },
+   "house__rust": {
+    "obj": "house",
+    "mat": "rust",
+    "tri": 64,
+    "vert": 88,
+    "center": [
+     7.4934,
+     1.1245,
+     6.426
+    ],
+    "size": [
+     0.0785,
+     1.0639,
+     0.1
+    ]
+   },
+   "house__glaze": {
+    "obj": "house",
+    "mat": "glaze",
+    "tri": 432,
+    "vert": 439,
+    "center": [
+     0.0179,
+     0.3659,
+     2.027
+    ],
+    "size": [
+     18.1713,
+     3.0166,
+     34.0421
+    ]
+   },
+   "house__laqr": {
+    "obj": "house",
+    "mat": "laqr",
+    "tri": 48,
+    "vert": 96,
+    "center": [
+     6.4974,
+     2.7757,
+     -7.4613
+    ],
+    "size": [
+     5.4978,
+     1.0889,
+     29.3454
+    ]
+   },
+   "house__print": {
+    "obj": "house",
+    "mat": "print",
+    "tri": 18,
+    "vert": 36,
+    "center": [
+     1.4601,
+     5.1051,
+     -6.9079
+    ],
+    "size": [
+     21.7127,
+     5.6406,
+     29.2383
+    ]
+   },
+   "house__celadon": {
+    "obj": "house",
+    "mat": "celadon",
+    "tri": 1524,
+    "vert": 1896,
+    "center": [
+     -4.0609,
+     4.6945,
+     -9.8685
+    ],
+    "size": [
+     25.9361,
+     4.2483,
+     22.3604
+    ]
+   },
+   "house__speaker": {
+    "obj": "house",
+    "mat": "speaker",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     7.9147,
+     2.6953,
+     6.069
+    ],
+    "size": [
+     0.0357,
+     0.5355,
+     0.8568
+    ]
+   },
+   "house__dial": {
+    "obj": "house",
+    "mat": "dial",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     7.9147,
+     2.8025,
+     6.8544
+    ],
+    "size": [
+     0.0357,
+     0.3213,
+     0.4998
+    ]
+   },
+   "house__dark": {
+    "obj": "house",
+    "mat": "dark",
+    "tri": 168,
+    "vert": 260,
+    "center": [
+     -1.969,
+     3.7485,
+     -0.809
+    ],
+    "size": [
+     28.9346,
+     9.3534,
+     33.6052
+    ]
+   },
+   "house__tansu": {
+    "obj": "house",
+    "mat": "tansu",
+    "tri": 120,
+    "vert": 240,
+    "center": [
+     -4.4625,
+     2.7846,
+     -21.3129
+    ],
+    "size": [
+     6.8544,
+     5.5692,
+     1.8564
+    ]
+   },
+   "house__iron": {
+    "obj": "house",
+    "mat": "iron",
+    "tri": 2208,
+    "vert": 2972,
+    "center": [
+     -4.8373,
+     2.8382,
+     -2.0385
+    ],
+    "size": [
+     7.1757,
+     4.9623,
+     36.7781
+    ]
+   },
+   "house__paperbox": {
+    "obj": "house",
+    "mat": "paperbox",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     -2.856,
+     5.8191,
+     -21.3665
+    ],
+    "size": [
+     1.785,
+     0.4998,
+     0.9639
+    ]
+   },
+   "house__gold": {
+    "obj": "house",
+    "mat": "gold",
+    "tri": 48,
+    "vert": 96,
+    "center": [
+     5.5335,
+     4.5517,
+     -21.9252
+    ],
+    "size": [
+     3.57,
+     2.4633,
+     0.4891
+    ]
+   },
+   "house__glassl": {
+    "obj": "house",
+    "mat": "glassl",
+    "tri": 112,
+    "vert": 95,
+    "center": [
+     -20.706,
+     2.2134,
+     6.6045
+    ],
+    "size": [
+     0.3713,
+     0.8925,
+     0.362
+    ]
+   },
+   "house__futon": {
+    "obj": "house",
+    "mat": "futon",
+    "tri": 36,
+    "vert": 72,
+    "center": [
+     -15.016,
+     0.83,
+     -1.8554
+    ],
+    "size": [
+     9.8093,
+     1.66,
+     11.2077
+    ]
+   },
+   "house__futonb": {
+    "obj": "house",
+    "mat": "futonb",
+    "tri": 572,
+    "vert": 379,
+    "center": [
+     -15.1028,
+     0.598,
+     -1.7401
+    ],
+    "size": [
+     9.9213,
+     1.0531,
+     11.3342
+    ]
+   },
+   "house__cloth": {
+    "obj": "house",
+    "mat": "cloth",
+    "tri": 24,
+    "vert": 48,
+    "center": [
+     -16.399,
+     0.4185,
+     -3.049
+    ],
+    "size": [
+     4.5442,
+     0.4482,
+     1.649
+    ]
+   },
+   "house__steel": {
+    "obj": "house",
+    "mat": "steel",
+    "tri": 604,
+    "vert": 684,
+    "center": [
+     -7.5454,
+     2.9139,
+     7.9429
+    ],
+    "size": [
+     15.147,
+     5.8277,
+     22.1847
+    ]
+   },
+   "house__rope": {
+    "obj": "house",
+    "mat": "rope",
+    "tri": 1752,
+    "vert": 2196,
+    "center": [
+     7.9351,
+     -0.0565,
+     17.1167
+    ],
+    "size": [
+     4.7009,
+     2.0492,
+     3.1932
+    ]
+   },
+   "house__strawc": {
+    "obj": "house",
+    "mat": "strawc",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     4.8195,
+     2.7846,
+     18.921
+    ],
+    "size": [
+     1.5045,
+     1.863,
+     0.301
+    ]
+   },
+   "house__paper": {
+    "obj": "house",
+    "mat": "paper",
+    "tri": 2,
+    "vert": 4,
+    "center": [
+     6.2475,
+     5.4264,
+     19.0281
+    ],
+    "size": [
+     0.0036,
+     0.0036,
+     0.0
+    ]
+   },
+   "house__bulb": {
+    "obj": "house",
+    "mat": "bulb",
+    "tri": 180,
+    "vert": 216,
+    "center": [
+     -8.211,
+     6.4974,
+     -7.14
+    ],
+    "size": [
+     16.6648,
+     0.357,
+     15.9389
+    ]
+   },
+   "house__phone": {
+    "obj": "house",
+    "mat": "phone",
+    "tri": 468,
+    "vert": 515,
+    "center": [
+     12.138,
+     2.9256,
+     -17.0167
+    ],
+    "size": [
+     0.9282,
+     0.5319,
+     0.7027
+    ]
+   },
+   "house__P_Television_01": {
+    "obj": "house",
+    "mat": "P_Television_01",
+    "tri": 1900,
+    "vert": 2318,
+    "center": [
+     -8.0325,
+     2.6719,
+     -6.6402
+    ],
+    "size": [
+     1.6808,
+     1.6309,
+     2.142
+    ]
+   },
+   "house__P_vintage_grandfather_clock_01": {
+    "obj": "house",
+    "mat": "P_vintage_grandfather_clock_01",
+    "tri": 5983,
+    "vert": 8227,
+    "center": [
+     8.7108,
+     3.5974,
+     -6.8901
+    ],
+    "size": [
+     1.4017,
+     7.1948,
+     2.0549
+    ]
+   },
+   "house__P_wooden_bucket_01": {
+    "obj": "house",
+    "mat": "P_wooden_bucket_01",
+    "tri": 1798,
+    "vert": 2665,
+    "center": [
+     -3.5721,
+     -0.1577,
+     17.4902
+    ],
+    "size": [
+     1.2248,
+     1.9695,
+     1.2394
+    ]
+   },
+   "house__P_tea_set_01": {
+    "obj": "house",
+    "mat": "P_tea_set_01",
+    "tri": 1236,
+    "vert": 1502,
+    "center": [
+     0.8044,
+     1.298,
+     0.0401
+    ],
+    "size": [
+     0.51,
+     0.2184,
+     1.6854
+    ]
+   },
+   "house__P_brass_candleholders_01": {
+    "obj": "house",
+    "mat": "P_brass_candleholders_01",
+    "tri": 4584,
+    "vert": 4217,
+    "center": [
+     5.5335,
+     3.0175,
+     -21.3486
+    ],
+    "size": [
+     3.4634,
+     0.8943,
+     0.2504
+    ]
+   },
+   "noren__noren": {
+    "obj": "noren",
+    "mat": "noren",
+    "tri": 32,
+    "vert": 40,
+    "center": [
+     0.0,
+     5.355,
+     7.5973
+    ],
+    "size": [
+     11.6382,
+     2.142,
+     0.0577
+    ]
+   },
+   "noren__print": {
+    "obj": "noren",
+    "mat": "print",
+    "tri": 16,
+    "vert": 20,
+    "center": [
+     0.0,
+     5.355,
+     7.5973
+    ],
+    "size": [
+     3.7842,
+     2.142,
+     0.0577
+    ]
+   },
+   "noren__cedar": {
+    "obj": "noren",
+    "mat": "cedar",
+    "tri": 132,
+    "vert": 144,
+    "center": [
+     0.0,
+     6.426,
+     7.5684
+    ],
+    "size": [
+     12.2808,
+     0.0742,
+     0.0857
+    ]
+   },
+   "yard__yard": {
+    "obj": "yard",
+    "mat": "yard",
+    "tri": 6,
+    "vert": 12,
+    "center": [
+     -3.927,
+     4.998,
+     -0.5355
+    ],
+    "size": [
+     60.69,
+     17.85,
+     59.619
+    ]
+   },
+   "yard__dirt": {
+    "obj": "yard",
+    "mat": "dirt",
+    "tri": 310,
+    "vert": 464,
+    "center": [
+     7.854,
+     -1.3923,
+     2.3205
+    ],
+    "size": [
+     37.128,
+     0.2142,
+     54.621
+    ]
+   }
+  },
+  "tri": 40101,
+  "bytes": 7020036
+ },
+ "class": {
+  "group": "later",
+  "unit": "Studs",
+  "scale": "이미 1m = 3.57스터드로 바꿔 둠",
+  "note": "교실(엔딩). 재질마다 메시 하나. 제 좌표 그대로다",
+  "meshes": {
+   "axis_o__dark": {
+    "obj": "axis_o",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_x__dark": {
+    "obj": "axis_x",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     10.0,
+     0.0,
+     0.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "axis_z__dark": {
+    "obj": "axis_z",
+    "mat": "dark",
+    "tri": 12,
+    "vert": 8,
+    "center": [
+     0.0,
+     0.0,
+     10.0
+    ],
+    "size": [
+     0.2,
+     0.2,
+     0.2
+    ]
+   },
+   "classroom__floor": {
+    "obj": "classroom",
+    "mat": "floor",
+    "tri": 897,
+    "vert": 1575,
+    "center": [
+     -0.0714,
+     3.8378,
+     0.5284
+    ],
+    "size": [
+     26.5608,
+     7.6755,
+     26.7607
+    ]
+   },
+   "classroom__iron": {
+    "obj": "classroom",
+    "mat": "iron",
+    "tri": 2714,
+    "vert": 2608,
+    "center": [
+     0.0,
+     5.1765,
+     0.5355
+    ],
+    "size": [
+     28.56,
+     11.067,
+     28.917
+    ]
+   },
+   "classroom__plaster": {
+    "obj": "classroom",
+    "mat": "plaster",
+    "tri": 1150,
+    "vert": 1734,
+    "center": [
+     0.0,
+     7.0508,
+     0.5355
+    ],
+    "size": [
+     26.8464,
+     7.3185,
+     27.2034
+    ]
+   },
+   "classroom__cedar": {
+    "obj": "classroom",
+    "mat": "cedar",
+    "tri": 3812,
+    "vert": 7224,
+    "center": [
+     -0.0,
+     3.8378,
+     0.5355
+    ],
+    "size": [
+     26.775,
+     7.6755,
+     27.132
+    ]
+   },
+   "classroom__pillar": {
+    "obj": "classroom",
+    "mat": "pillar",
+    "tri": 4860,
+    "vert": 9096,
+    "center": [
+     0.0892,
+     5.355,
+     0.5355
+    ],
+    "size": [
+     26.8107,
+     10.71,
+     27.3462
+    ]
+   },
+   "classroom__glassl": {
+    "obj": "classroom",
+    "mat": "glassl",
+    "tri": 384,
+    "vert": 472,
+    "center": [
+     0.0,
+     8.2824,
+     1.428
+    ],
+    "size": [
+     12.495,
+     0.5712,
+     9.639
+    ]
+   },
+   "classroom__board": {
+    "obj": "classroom",
+    "mat": "board",
+    "tri": 12,
+    "vert": 24,
+    "center": [
+     2.0885,
+     5.7834,
+     0.5355
+    ],
+    "size": [
+     20.9559,
+     6.243,
+     26.2395
+    ]
+   },
+   "classroom__paperbox": {
+    "obj": "classroom",
+    "mat": "paperbox",
+    "tri": 36,
+    "vert": 72,
+    "center": [
+     1.7047,
+     2.6632,
+     -12.5129
+    ],
+    "size": [
+     7.6934,
+     0.0428,
+     0.0357
+    ]
+   },
+   "classroom__futonb": {
+    "obj": "classroom",
+    "mat": "futonb",
+    "tri": 108,
+    "vert": 216,
+    "center": [
+     -0.3815,
+     2.6882,
+     -2.3782
+    ],
+    "size": [
+     14.9054,
+     0.2285,
+     20.3765
+    ]
+   },
+   "classroom__laq": {
+    "obj": "classroom",
+    "mat": "laq",
+    "tri": 132,
+    "vert": 264,
+    "center": [
+     -0.9639,
+     3.3477,
+     -1.0531
+    ],
+    "size": [
+     14.0301,
+     1.5513,
+     17.3146
+    ]
+   },
+   "classroom__paper": {
+    "obj": "classroom",
+    "mat": "paper",
+    "tri": 132,
+    "vert": 264,
+    "center": [
+     -0.3567,
+     3.4022,
+     -0.9166
+    ],
+    "size": [
+     14.9798,
+     1.478,
+     17.5161
+    ]
+   },
+   "classroom__tansu": {
+    "obj": "classroom",
+    "mat": "tansu",
+    "tri": 60,
+    "vert": 120,
+    "center": [
+     -2.0377,
+     2.6132,
+     1.0179
+    ],
+    "size": [
+     9.6874,
+     0.0785,
+     12.0204
+    ]
+   }
+  },
+  "tri": 14333,
+  "bytes": 2244684
+ }
+}

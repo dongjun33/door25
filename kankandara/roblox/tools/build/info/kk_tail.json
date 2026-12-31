@@ -1,0 +1,1 @@
+{"group": "later", "unit": "Studs", "scale": "이미 1m = 3.57스터드로 바꿔 둠", "note": "칸칸다라 뱀 몸(둘째 밤). 윗몸과 같은 자리에 겹쳐 놓는다", "meshes": {"kk_tail__kk_scale": {"obj": "kk_tail", "mat": "kk_scale", "tri": 6776, "vert": 3940, "center": [-0.0, -16.6897, -0.1642], "size": [1.6481, 41.055, 1.4923], "infl": 3}}, "bones": 48, "bonesWeb": 175, "short": null, "tri": 6776, "bytes": 1226296}

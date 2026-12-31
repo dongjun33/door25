@@ -1,0 +1,4 @@
+// node compare.cjs 주소 출력폴더 '[["이름","모델",{설정}],...]' — 각 장면을 원본(왼쪽)·새 모델(오른쪽)로 저장
+const { chromium } = require('playwright'), fs = require('fs'); const [base, out, js] = process.argv.slice(2);
+(async () => { const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 640, height: 720 } }); p.on('pageerror', e => console.log('PAGEERR', e.stack.slice(0, 500))); p.on('console', m => m.type() === 'error' && console.log(m.text().slice(0, 200)));
+  await p.goto(base); await p.waitForFunction(() => window.ready, null, { timeout: 90000 }); for (const [n, m, o] of JSON.parse(js)) { const r = await p.evaluate(([m, o]) => window.shoot(m, o), [m, o]); r.forEach((d, i) => fs.writeFileSync(`${out}/${n}_${i}.png`, Buffer.from(d.split(',')[1], 'base64'))); } await b.close(); })();

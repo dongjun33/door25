@@ -1,0 +1,2651 @@
+{
+ "규칙": {
+  "법선": "OpenGL 탄젠트 공간(+Y). 원본도 같은 방향이라 뒤집지 않았다",
+  "거칠기": "회색 한 줄. 1이 거칠다",
+  "자리": "SurfaceAppearance의 ColorMap·NormalMap·RoughnessMap. MetalnessMap은 쓰지 않는다"
+ },
+ "textures": {
+  "bark_s_color.jpg": {
+   "size": [
+    512,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "bark_s"
+   ]
+  },
+  "bark_s_normal.jpg": {
+   "size": [
+    512,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "bark_s"
+   ]
+  },
+  "bark_s_rough.jpg": {
+   "size": [
+    512,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "bark_s"
+   ]
+  },
+  "bark_p_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "bark_p"
+   ]
+  },
+  "bark_p_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "bark_p"
+   ]
+  },
+  "bark_p_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "bark_p"
+   ]
+  },
+  "bark_f_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "bark_f"
+   ]
+  },
+  "bark_f_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "bark_f"
+   ]
+  },
+  "flat_rough_100.png": {
+   "size": [
+    16,
+    16
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "bark_f",
+    "log",
+    "root",
+    "root2",
+    "paper",
+    "dirt",
+    "cloth",
+    "tatami",
+    "wall",
+    "rope",
+    "plaster"
+   ]
+  },
+  "rock_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "rock"
+   ]
+  },
+  "rock_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "rock"
+   ]
+  },
+  "rock_rough.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "rock"
+   ]
+  },
+  "stone_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "stone"
+   ]
+  },
+  "stone_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "stone"
+   ]
+  },
+  "stone_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "stone"
+   ]
+  },
+  "log_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "log"
+   ]
+  },
+  "log_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "log"
+   ]
+  },
+  "stump_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "stump"
+   ]
+  },
+  "stump_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "stump"
+   ]
+  },
+  "stump_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "stump"
+   ]
+  },
+  "root_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "root"
+   ]
+  },
+  "root_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "root"
+   ]
+  },
+  "root2_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "root2"
+   ]
+  },
+  "root2_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "root2"
+   ]
+  },
+  "beam_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "beam"
+   ]
+  },
+  "beam_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "beam"
+   ]
+  },
+  "beam_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "beam"
+   ]
+  },
+  "wood_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "wood"
+   ]
+  },
+  "wood_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "wood"
+   ]
+  },
+  "wood_rough.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "wood"
+   ]
+  },
+  "brass_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "brass"
+   ]
+  },
+  "brass_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "brass"
+   ]
+  },
+  "brass_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "brass"
+   ]
+  },
+  "rust_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "rust"
+   ]
+  },
+  "rust_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "rust"
+   ]
+  },
+  "rust_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "rust"
+   ]
+  },
+  "paper_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "paper"
+   ]
+  },
+  "paper_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "paper"
+   ]
+  },
+  "dirt_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "dirt"
+   ]
+  },
+  "dirt_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "dirt"
+   ]
+  },
+  "cloth_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "cloth"
+   ]
+  },
+  "cloth_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "cloth"
+   ]
+  },
+  "cedar_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "cedar"
+   ]
+  },
+  "cedar_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "cedar"
+   ]
+  },
+  "cedar_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "cedar"
+   ]
+  },
+  "pillar_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "pillar"
+   ]
+  },
+  "pillar_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "pillar"
+   ]
+  },
+  "pillar_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "pillar"
+   ]
+  },
+  "floor_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "floor"
+   ]
+  },
+  "floor_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "floor"
+   ]
+  },
+  "floor_rough.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "floor"
+   ]
+  },
+  "tatami_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "tatami"
+   ]
+  },
+  "tatami_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "tatami"
+   ]
+  },
+  "wall_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "wall"
+   ]
+  },
+  "wall_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "wall",
+    "plaster"
+   ]
+  },
+  "leaf_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "leaf"
+   ]
+  },
+  "leaf_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "leaf"
+   ]
+  },
+  "leaf_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "leaf"
+   ]
+  },
+  "fern_color.png": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "fern"
+   ]
+  },
+  "fern_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "fern"
+   ]
+  },
+  "fern_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "fern"
+   ]
+  },
+  "grass_color.png": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "grass"
+   ]
+  },
+  "grass_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "grass"
+   ]
+  },
+  "grass_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "grass"
+   ]
+  },
+  "rope_color.jpg": {
+   "size": [
+    1024,
+    256
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "rope"
+   ]
+  },
+  "rope_normal.jpg": {
+   "size": [
+    1024,
+    256
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "rope"
+   ]
+  },
+  "ground_leaf_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "ground_leaf"
+   ]
+  },
+  "ground_leaf_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "ground_leaf"
+   ]
+  },
+  "ground_leaf_rough.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "ground_leaf"
+   ]
+  },
+  "ground_soil_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "ground_soil"
+   ]
+  },
+  "ground_soil_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "ground_soil",
+    "ground_path"
+   ]
+  },
+  "ground_soil_rough.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "ground_soil",
+    "ground_path"
+   ]
+  },
+  "ground_path_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "ground_path"
+   ]
+  },
+  "print_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "print"
+   ]
+  },
+  "board_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "board"
+   ]
+  },
+  "plaster_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "plaster"
+   ]
+  },
+  "yard_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "yard"
+   ]
+  },
+  "P_Television_01_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "P_Television_01"
+   ]
+  },
+  "P_Television_01_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "P_Television_01"
+   ]
+  },
+  "P_Television_01_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "P_Television_01"
+   ]
+  },
+  "P_vintage_grandfather_clock_01_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "P_vintage_grandfather_clock_01"
+   ]
+  },
+  "P_vintage_grandfather_clock_01_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "P_vintage_grandfather_clock_01"
+   ]
+  },
+  "P_vintage_grandfather_clock_01_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "P_vintage_grandfather_clock_01"
+   ]
+  },
+  "P_wooden_bucket_01_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "P_wooden_bucket_01"
+   ]
+  },
+  "P_wooden_bucket_01_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "P_wooden_bucket_01"
+   ]
+  },
+  "P_wooden_bucket_01_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "P_wooden_bucket_01"
+   ]
+  },
+  "P_tea_set_01_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "P_tea_set_01"
+   ]
+  },
+  "P_tea_set_01_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "P_tea_set_01"
+   ]
+  },
+  "P_tea_set_01_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "P_tea_set_01"
+   ]
+  },
+  "P_brass_candleholders_01_color.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "P_brass_candleholders_01"
+   ]
+  },
+  "P_brass_candleholders_01_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "P_brass_candleholders_01"
+   ]
+  },
+  "P_brass_candleholders_01_rough.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "P_brass_candleholders_01"
+   ]
+  },
+  "kk_skin_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "kk_skin"
+   ]
+  },
+  "kk_skin_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "kk_skin"
+   ]
+  },
+  "kk_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "kk_head"
+   ]
+  },
+  "kk_head_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "kk_head"
+   ]
+  },
+  "kk_hair_color.png": {
+   "size": [
+    512,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "kk_hair"
+   ]
+  },
+  "kk_robe_color.png": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "kk_robe"
+   ]
+  },
+  "kk_robe_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "kk_robe"
+   ]
+  },
+  "kk_scale_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "kk_scale"
+   ]
+  },
+  "kk_scale_normal.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "kk_scale"
+   ]
+  },
+  "kk_scale_rough.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "RoughnessMap",
+   "materials": [
+    "kk_scale"
+   ]
+  },
+  "susumu_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "susumu_body"
+   ]
+  },
+  "susumu_body_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "susumu_body"
+   ]
+  },
+  "susumu_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "susumu_head"
+   ]
+  },
+  "susumu_head_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "susumu_head"
+   ]
+  },
+  "hiroshi_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "hiroshi_body"
+   ]
+  },
+  "hiroshi_body_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "hiroshi_body"
+   ]
+  },
+  "hiroshi_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "hiroshi_head"
+   ]
+  },
+  "hiroshi_head_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "hiroshi_head"
+   ]
+  },
+  "yutaka_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "yutaka_body"
+   ]
+  },
+  "yutaka_body_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "yutaka_body"
+   ]
+  },
+  "yutaka_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "yutaka_head"
+   ]
+  },
+  "yutaka_head_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "yutaka_head"
+   ]
+  },
+  "fumi_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "fumi_body"
+   ]
+  },
+  "fumi_body_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "fumi_body"
+   ]
+  },
+  "fumi_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "fumi_head"
+   ]
+  },
+  "fumi_head_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "fumi_head"
+   ]
+  },
+  "fumi_hair_color.png": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "fumi_hair"
+   ]
+  },
+  "man1_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "man1_body"
+   ]
+  },
+  "man1_body_normal.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "man1_body"
+   ]
+  },
+  "man1_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "man1_head"
+   ]
+  },
+  "man1_head_normal.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "man1_head"
+   ]
+  },
+  "man1_hair_color.png": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "man1_hair"
+   ]
+  },
+  "man2_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "man2_body"
+   ]
+  },
+  "man2_body_normal.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "man2_body"
+   ]
+  },
+  "man2_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "man2_head"
+   ]
+  },
+  "man2_head_normal.jpg": {
+   "size": [
+    256,
+    256
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "man2_head"
+   ]
+  },
+  "man2_hair_color.png": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "man2_hair"
+   ]
+  },
+  "mother_body_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "mother_body"
+   ]
+  },
+  "mother_body_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "mother_body"
+   ]
+  },
+  "mother_head_color.jpg": {
+   "size": [
+    1024,
+    1024
+   ],
+   "slot": "ColorMap",
+   "materials": [
+    "mother_head"
+   ]
+  },
+  "mother_head_normal.jpg": {
+   "size": [
+    512,
+    512
+   ],
+   "slot": "NormalMap",
+   "materials": [
+    "mother_head"
+   ]
+  }
+ },
+ "materials": {
+  "bark_s": {
+   "ColorMap": "bark_s_color.jpg",
+   "NormalMap": "bark_s_normal.jpg",
+   "RoughnessMap": "bark_s_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/sugi0_l0__bark_s",
+    "forest.glb/sugi0_l1__bark_s",
+    "forest.glb/sugi1_l0__bark_s",
+    "forest.glb/sugi1_l1__bark_s",
+    "forest.glb/sugi2_l0__bark_s",
+    "forest.glb/sugi2_l1__bark_s",
+    "props.glb/lm_fallen__bark_s"
+   ]
+  },
+  "bark_p": {
+   "ColorMap": "bark_p_color.jpg",
+   "NormalMap": "bark_p_normal.jpg",
+   "RoughnessMap": "bark_p_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/pine0_l0__bark_p",
+    "forest.glb/pine0_l1__bark_p",
+    "forest.glb/pine1_l0__bark_p",
+    "forest.glb/pine1_l1__bark_p"
+   ]
+  },
+  "bark_f": {
+   "ColorMap": "bark_f_color.jpg",
+   "NormalMap": "bark_f_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/fir0_l0__bark_f",
+    "forest.glb/fir0_l1__bark_f",
+    "forest.glb/fir1_l0__bark_f",
+    "forest.glb/fir1_l1__bark_f",
+    "forest.glb/sap0__bark_f",
+    "forest.glb/sap1__bark_f"
+   ]
+  },
+  "rock": {
+   "ColorMap": "rock_color.jpg",
+   "NormalMap": "rock_normal.jpg",
+   "RoughnessMap": "rock_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/rock0__rock",
+    "forest.glb/rock1__rock",
+    "forest.glb/rock2__rock",
+    "forest.glb/rock3__rock",
+    "forest.glb/rock4__rock",
+    "props.glb/lm_boulder__rock"
+   ]
+  },
+  "stone": {
+   "ColorMap": "stone_color.jpg",
+   "NormalMap": "stone_normal.jpg",
+   "RoughnessMap": "stone_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/lm_jizo__stone",
+    "props.glb/lm_kiln__stone",
+    "props.glb/lm_lantern__stone",
+    "props.glb/lm_well__stone",
+    "props.glb/shrine__stone",
+    "props.glb/spot__stone",
+    "props.glb/steps__stone",
+    "house.glb/house__stone"
+   ]
+  },
+  "log": {
+   "ColorMap": "log_color.jpg",
+   "NormalMap": "log_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/log0__log",
+    "forest.glb/snag0_l0__log",
+    "forest.glb/snag0_l1__log"
+   ]
+  },
+  "stump": {
+   "ColorMap": "stump_color.jpg",
+   "NormalMap": "stump_normal.jpg",
+   "RoughnessMap": "stump_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/stump0__stump"
+   ]
+  },
+  "root": {
+   "ColorMap": "root_color.jpg",
+   "NormalMap": "root_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/root0__root",
+    "props.glb/lm_fallen__root"
+   ]
+  },
+  "root2": {
+   "ColorMap": "root2_color.jpg",
+   "NormalMap": "root2_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "forest.glb/root1__root2"
+   ]
+  },
+  "beam": {
+   "ColorMap": "beam_color.jpg",
+   "NormalMap": "beam_normal.jpg",
+   "RoughnessMap": "beam_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/lm_gate__beam",
+    "props.glb/lm_well__beam",
+    "props.glb/pole__beam",
+    "props.glb/shrine__beam",
+    "props.glb/sign__beam"
+   ]
+  },
+  "wood": {
+   "ColorMap": "wood_color.jpg",
+   "NormalMap": "wood_normal.jpg",
+   "RoughnessMap": "wood_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/bellpost__wood",
+    "props.glb/box__wood",
+    "props.glb/boxlid__wood",
+    "props.glb/geta__wood",
+    "props.glb/lm_gate__wood",
+    "props.glb/lm_well__wood",
+    "props.glb/shrine__wood",
+    "props.glb/sign__wood",
+    "props.glb/spot__wood",
+    "props.glb/truck__wood",
+    "props.glb/stake__wood",
+    "stage.glb/fence_0__wood",
+    "stage.glb/fence_1__wood",
+    "stage.glb/fence_2__wood",
+    "stage.glb/fence_3__wood",
+    "stage.glb/fence_4__wood",
+    "stage.glb/fence_5__wood",
+    "stage.glb/fence_6__wood",
+    "stage.glb/fence_7__wood",
+    "stage.glb/fence_climb__wood",
+    "stage.glb/ropes_0__wood",
+    "stage.glb/ropes_1__wood",
+    "stage.glb/ropes_2__wood"
+   ]
+  },
+  "brass": {
+   "ColorMap": "brass_color.jpg",
+   "NormalMap": "brass_normal.jpg",
+   "RoughnessMap": "brass_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/bell_b__brass",
+    "props.glb/bell_m__brass",
+    "props.glb/bell_s__brass",
+    "props.glb/bellpost__brass",
+    "props.glb/shrine__brass",
+    "stage.glb/fence_0__brass",
+    "stage.glb/fence_1__brass",
+    "stage.glb/fence_2__brass",
+    "stage.glb/fence_3__brass",
+    "stage.glb/fence_4__brass",
+    "stage.glb/fence_5__brass",
+    "stage.glb/fence_6__brass",
+    "stage.glb/fence_7__brass",
+    "stage.glb/fence_climb__brass_a",
+    "stage.glb/fence_climb__brass_b",
+    "stage.glb/ropes_0__brass",
+    "stage.glb/ropes_1__brass",
+    "stage.glb/ropes_2__brass",
+    "house.glb/house__brass"
+   ]
+  },
+  "rust": {
+   "ColorMap": "rust_color.jpg",
+   "NormalMap": "rust_normal.jpg",
+   "RoughnessMap": "rust_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/box__rust",
+    "props.glb/chochin__rust",
+    "props.glb/pole__rust",
+    "props.glb/truck__rust",
+    "stage.glb/fence_0__rust",
+    "stage.glb/fence_1__rust",
+    "stage.glb/fence_2__rust",
+    "stage.glb/fence_3__rust",
+    "stage.glb/fence_4__rust",
+    "stage.glb/fence_5__rust",
+    "stage.glb/fence_6__rust",
+    "stage.glb/fence_7__rust",
+    "stage.glb/fence_climb__rust",
+    "house.glb/house__rust"
+   ]
+  },
+  "paper": {
+   "ColorMap": "paper_color.jpg",
+   "NormalMap": "paper_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "props.glb/bellpost__paper",
+    "props.glb/jar__paper",
+    "props.glb/lm_boulder__paper",
+    "props.glb/lm_gate__paper",
+    "props.glb/shrine__paper",
+    "props.glb/spot__paper",
+    "props.glb/treerope__paper",
+    "props.glb/shide__paper",
+    "stage.glb/fence_0__paper",
+    "stage.glb/fence_1__paper",
+    "stage.glb/fence_2__paper",
+    "stage.glb/fence_3__paper",
+    "stage.glb/fence_4__paper",
+    "stage.glb/fence_5__paper",
+    "stage.glb/fence_6__paper",
+    "stage.glb/fence_7__paper",
+    "stage.glb/fence_climb__paper",
+    "stage.glb/ropes_0__paper",
+    "stage.glb/ropes_1__paper",
+    "stage.glb/ropes_2__paper",
+    "stage.glb/sacred__paper",
+    "house.glb/house__paper",
+    "class.glb/classroom__paper"
+   ]
+  },
+  "dirt": {
+   "ColorMap": "dirt_color.jpg",
+   "NormalMap": "dirt_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/lm_fallen__dirt",
+    "props.glb/lm_kiln__dirt",
+    "props.glb/shrine__dirt",
+    "house.glb/house__dirt",
+    "house.glb/yard__dirt"
+   ]
+  },
+  "cloth": {
+   "ColorMap": "cloth_color.jpg",
+   "NormalMap": "cloth_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "props.glb/box__cloth",
+    "props.glb/geta__cloth",
+    "house.glb/house__cloth"
+   ]
+  },
+  "cedar": {
+   "ColorMap": "cedar_color.jpg",
+   "NormalMap": "cedar_normal.jpg",
+   "RoughnessMap": "cedar_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "props.glb/stick__cedar",
+    "house.glb/house__cedar",
+    "house.glb/noren__cedar",
+    "class.glb/classroom__cedar"
+   ]
+  },
+  "pillar": {
+   "ColorMap": "pillar_color.jpg",
+   "NormalMap": "pillar_normal.jpg",
+   "RoughnessMap": "pillar_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__pillar",
+    "class.glb/classroom__pillar"
+   ]
+  },
+  "floor": {
+   "ColorMap": "floor_color.jpg",
+   "NormalMap": "floor_normal.jpg",
+   "RoughnessMap": "floor_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__floor",
+    "class.glb/classroom__floor"
+   ]
+  },
+  "tatami": {
+   "ColorMap": "tatami_color.jpg",
+   "NormalMap": "tatami_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__tatami"
+   ]
+  },
+  "wall": {
+   "ColorMap": "wall_color.jpg",
+   "NormalMap": "wall_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__wall"
+   ]
+  },
+  "leaf": {
+   "ColorMap": "leaf_color.png",
+   "NormalMap": "leaf_normal.jpg",
+   "RoughnessMap": "leaf_rough.jpg",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "forest.glb/fir0_l0__leaf",
+    "forest.glb/fir0_l1__leaf",
+    "forest.glb/fir1_l0__leaf",
+    "forest.glb/fir1_l1__leaf",
+    "forest.glb/pine0_l0__leaf",
+    "forest.glb/pine0_l1__leaf",
+    "forest.glb/pine1_l0__leaf",
+    "forest.glb/pine1_l1__leaf",
+    "forest.glb/sap0__leaf",
+    "forest.glb/sap1__leaf",
+    "forest.glb/sasa0__leaf",
+    "forest.glb/sasa1__leaf",
+    "forest.glb/sasa2__leaf",
+    "forest.glb/snag0_l0__leaf",
+    "forest.glb/snag0_l1__leaf",
+    "forest.glb/sugi0_l0__leaf",
+    "forest.glb/sugi0_l1__leaf",
+    "forest.glb/sugi1_l0__leaf",
+    "forest.glb/sugi1_l1__leaf",
+    "forest.glb/sugi2_l0__leaf",
+    "forest.glb/sugi2_l1__leaf"
+   ]
+  },
+  "fern": {
+   "ColorMap": "fern_color.png",
+   "NormalMap": "fern_normal.jpg",
+   "RoughnessMap": "fern_rough.jpg",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "forest.glb/fern0__fern",
+    "forest.glb/fern1__fern",
+    "forest.glb/fern2__fern"
+   ]
+  },
+  "grass": {
+   "ColorMap": "grass_color.png",
+   "NormalMap": "grass_normal.jpg",
+   "RoughnessMap": "grass_rough.jpg",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "forest.glb/grass0__grass",
+    "forest.glb/grass1__grass"
+   ]
+  },
+  "rope": {
+   "ColorMap": "rope_color.jpg",
+   "NormalMap": "rope_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "note": "가로로 네 번 반복된 그림이다",
+   "meshes": [
+    "props.glb/bellpost__rope",
+    "props.glb/jar__rope",
+    "props.glb/lm_boulder__rope",
+    "props.glb/lm_gate__rope",
+    "props.glb/lm_well__rope",
+    "props.glb/shrine__rope",
+    "props.glb/treerope__rope",
+    "props.glb/truck__rope",
+    "stage.glb/fence_0__rope",
+    "stage.glb/fence_1__rope",
+    "stage.glb/fence_2__rope",
+    "stage.glb/fence_3__rope",
+    "stage.glb/fence_4__rope",
+    "stage.glb/fence_5__rope",
+    "stage.glb/fence_6__rope",
+    "stage.glb/fence_7__rope",
+    "stage.glb/fence_climb__rope",
+    "stage.glb/ropes_0__rope",
+    "stage.glb/ropes_1__rope",
+    "stage.glb/ropes_2__rope",
+    "stage.glb/sacred__rope",
+    "house.glb/house__rope"
+   ]
+  },
+  "ground_leaf": {
+   "ColorMap": "ground_leaf_color.jpg",
+   "NormalMap": "ground_leaf_normal.jpg",
+   "RoughnessMap": "ground_leaf_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "ground.glb/ground_0_0__ground_leaf",
+    "ground.glb/ground_0_1__ground_leaf",
+    "ground.glb/ground_0_2__ground_leaf",
+    "ground.glb/ground_0_3__ground_leaf",
+    "ground.glb/ground_0_4__ground_leaf",
+    "ground.glb/ground_0_5__ground_leaf",
+    "ground.glb/ground_0_6__ground_leaf",
+    "ground.glb/ground_0_7__ground_leaf",
+    "ground.glb/ground_1_0__ground_leaf",
+    "ground.glb/ground_1_1__ground_leaf",
+    "ground.glb/ground_1_2__ground_leaf",
+    "ground.glb/ground_1_3__ground_leaf",
+    "ground.glb/ground_1_4__ground_leaf",
+    "ground.glb/ground_1_5__ground_leaf",
+    "ground.glb/ground_1_6__ground_leaf",
+    "ground.glb/ground_1_7__ground_leaf",
+    "ground.glb/ground_2_0__ground_leaf",
+    "ground.glb/ground_2_1__ground_leaf",
+    "ground.glb/ground_2_2__ground_leaf",
+    "ground.glb/ground_2_3__ground_leaf",
+    "ground.glb/ground_2_4__ground_leaf",
+    "ground.glb/ground_2_5__ground_leaf",
+    "ground.glb/ground_2_6__ground_leaf",
+    "ground.glb/ground_2_7__ground_leaf",
+    "ground.glb/ground_3_0__ground_leaf",
+    "ground.glb/ground_3_1__ground_leaf",
+    "ground.glb/ground_3_2__ground_leaf",
+    "ground.glb/ground_3_3__ground_leaf",
+    "ground.glb/ground_3_4__ground_leaf",
+    "ground.glb/ground_3_5__ground_leaf",
+    "ground.glb/ground_3_6__ground_leaf",
+    "ground.glb/ground_3_7__ground_leaf"
+   ]
+  },
+  "ground_soil": {
+   "ColorMap": "ground_soil_color.jpg",
+   "NormalMap": "ground_soil_normal.jpg",
+   "RoughnessMap": "ground_soil_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": true,
+   "meshes": [
+    "ground.glb/soil_yard__ground_soil",
+    "ground.glb/soil_entry__ground_soil"
+   ]
+  },
+  "ground_path": {
+   "ColorMap": "ground_path_color.png",
+   "NormalMap": "ground_soil_normal.jpg",
+   "RoughnessMap": "ground_soil_rough.jpg",
+   "AlphaMode": "Transparency",
+   "DoubleSided": false,
+   "first": true,
+   "note": "법선과 거칠기는 ground_soil과 같은 그림",
+   "meshes": [
+    "ground.glb/soil_trail__ground_path",
+    "ground.glb/soil_paths__ground_path",
+    "ground.glb/soil_yard__ground_path",
+    "ground.glb/soil_entry__ground_path"
+   ]
+  },
+  "print": {
+   "ColorMap": "print_color.png",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "props.glb/box__print",
+    "props.glb/pole__print",
+    "props.glb/shrine__print",
+    "props.glb/sign__print",
+    "house.glb/house__print",
+    "house.glb/noren__print"
+   ]
+  },
+  "board": {
+   "ColorMap": "board_color.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "class.glb/classroom__board"
+   ]
+  },
+  "plaster": {
+   "ColorMap": "plaster_color.jpg",
+   "NormalMap": "wall_normal.jpg",
+   "RoughnessMap": "flat_rough_100.png",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "class.glb/classroom__plaster"
+   ]
+  },
+  "yard": {
+   "ColorMap": "yard_color.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "note": "창밖 마당 그림. 스스로 빛난다",
+   "meshes": [
+    "house.glb/yard__yard"
+   ]
+  },
+  "P_Television_01": {
+   "ColorMap": "P_Television_01_color.jpg",
+   "NormalMap": "P_Television_01_normal.jpg",
+   "RoughnessMap": "P_Television_01_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__P_Television_01"
+   ]
+  },
+  "P_vintage_grandfather_clock_01": {
+   "ColorMap": "P_vintage_grandfather_clock_01_color.jpg",
+   "NormalMap": "P_vintage_grandfather_clock_01_normal.jpg",
+   "RoughnessMap": "P_vintage_grandfather_clock_01_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__P_vintage_grandfather_clock_01"
+   ]
+  },
+  "P_wooden_bucket_01": {
+   "ColorMap": "P_wooden_bucket_01_color.jpg",
+   "NormalMap": "P_wooden_bucket_01_normal.jpg",
+   "RoughnessMap": "P_wooden_bucket_01_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__P_wooden_bucket_01"
+   ]
+  },
+  "P_tea_set_01": {
+   "ColorMap": "P_tea_set_01_color.jpg",
+   "NormalMap": "P_tea_set_01_normal.jpg",
+   "RoughnessMap": "P_tea_set_01_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__P_tea_set_01"
+   ]
+  },
+  "P_brass_candleholders_01": {
+   "ColorMap": "P_brass_candleholders_01_color.jpg",
+   "NormalMap": "P_brass_candleholders_01_normal.jpg",
+   "RoughnessMap": "P_brass_candleholders_01_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": false,
+   "first": false,
+   "meshes": [
+    "house.glb/house__P_brass_candleholders_01"
+   ]
+  },
+  "kk_skin": {
+   "ColorMap": "kk_skin_color.jpg",
+   "NormalMap": "kk_skin_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "kankandara.glb/kankandara__kk_skin"
+   ]
+  },
+  "kk_head": {
+   "ColorMap": "kk_head_color.jpg",
+   "NormalMap": "kk_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "kankandara.glb/kankandara__kk_head"
+   ]
+  },
+  "kk_hair": {
+   "ColorMap": "kk_hair_color.png",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "kankandara.glb/kankandara__kk_hair_a",
+    "kankandara.glb/kankandara__kk_hair_b"
+   ]
+  },
+  "kk_robe": {
+   "ColorMap": "kk_robe_color.png",
+   "NormalMap": "kk_robe_normal.jpg",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "kankandara.glb/kankandara__kk_robe"
+   ]
+  },
+  "kk_scale": {
+   "ColorMap": "kk_scale_color.jpg",
+   "NormalMap": "kk_scale_normal.jpg",
+   "RoughnessMap": "kk_scale_rough.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "kk_tail.glb/kk_tail__kk_scale"
+   ]
+  },
+  "susumu_body": {
+   "ColorMap": "susumu_body_color.jpg",
+   "NormalMap": "susumu_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "susumu.glb/susumu__susumu_body"
+   ]
+  },
+  "susumu_head": {
+   "ColorMap": "susumu_head_color.jpg",
+   "NormalMap": "susumu_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "susumu.glb/susumu__susumu_head"
+   ]
+  },
+  "hiroshi_body": {
+   "ColorMap": "hiroshi_body_color.jpg",
+   "NormalMap": "hiroshi_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "hiroshi.glb/hiroshi__hiroshi_body"
+   ]
+  },
+  "hiroshi_head": {
+   "ColorMap": "hiroshi_head_color.jpg",
+   "NormalMap": "hiroshi_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "hiroshi.glb/hiroshi__hiroshi_head"
+   ]
+  },
+  "yutaka_body": {
+   "ColorMap": "yutaka_body_color.jpg",
+   "NormalMap": "yutaka_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "yutaka.glb/yutaka__yutaka_body"
+   ]
+  },
+  "yutaka_head": {
+   "ColorMap": "yutaka_head_color.jpg",
+   "NormalMap": "yutaka_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": true,
+   "meshes": [
+    "yutaka.glb/yutaka__yutaka_head"
+   ]
+  },
+  "fumi_body": {
+   "ColorMap": "fumi_body_color.jpg",
+   "NormalMap": "fumi_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "fumi.glb/fumi__fumi_body"
+   ]
+  },
+  "fumi_head": {
+   "ColorMap": "fumi_head_color.jpg",
+   "NormalMap": "fumi_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "fumi.glb/fumi__fumi_head"
+   ]
+  },
+  "fumi_hair": {
+   "ColorMap": "fumi_hair_color.png",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "fumi.glb/fumi__fumi_hair"
+   ]
+  },
+  "man1_body": {
+   "ColorMap": "man1_body_color.jpg",
+   "NormalMap": "man1_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "man1.glb/man1__man1_body"
+   ]
+  },
+  "man1_head": {
+   "ColorMap": "man1_head_color.jpg",
+   "NormalMap": "man1_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "man1.glb/man1__man1_head"
+   ]
+  },
+  "man1_hair": {
+   "ColorMap": "man1_hair_color.png",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "man1.glb/man1__man1_hair"
+   ]
+  },
+  "man2_body": {
+   "ColorMap": "man2_body_color.jpg",
+   "NormalMap": "man2_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "man2.glb/man2__man2_body"
+   ]
+  },
+  "man2_head": {
+   "ColorMap": "man2_head_color.jpg",
+   "NormalMap": "man2_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "man2.glb/man2__man2_head"
+   ]
+  },
+  "man2_hair": {
+   "ColorMap": "man2_hair_color.png",
+   "AlphaMode": "Transparency",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "man2.glb/man2__man2_hair"
+   ]
+  },
+  "mother_body": {
+   "ColorMap": "mother_body_color.jpg",
+   "NormalMap": "mother_body_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "mother.glb/mother__mother_body"
+   ]
+  },
+  "mother_head": {
+   "ColorMap": "mother_head_color.jpg",
+   "NormalMap": "mother_head_normal.jpg",
+   "AlphaMode": "Overlay",
+   "DoubleSided": true,
+   "first": false,
+   "meshes": [
+    "mother.glb/mother__mother_head"
+   ]
+  }
+ },
+ "flat": {
+  "dark": {
+   "color": [
+    0.1121,
+    0.1121,
+    0.1177
+   ],
+   "roughness": 0.8,
+   "meshes": [
+    "forest.glb/axis_o__dark",
+    "forest.glb/axis_x__dark",
+    "forest.glb/axis_z__dark",
+    "props.glb/axis_o__dark",
+    "props.glb/axis_x__dark",
+    "props.glb/axis_z__dark",
+    "props.glb/bell_b__dark",
+    "props.glb/bell_m__dark",
+    "props.glb/bell_s__dark",
+    "props.glb/bellpost__dark",
+    "props.glb/chochin__dark",
+    "props.glb/flashlight__dark",
+    "props.glb/lm_kiln__dark",
+    "props.glb/lm_lantern__dark",
+    "props.glb/lm_well__dark",
+    "props.glb/truck__dark",
+    "stage.glb/axis_o__dark",
+    "stage.glb/axis_x__dark",
+    "stage.glb/axis_z__dark",
+    "stage.glb/fence_climb__dark",
+    "ground.glb/axis_o__dark",
+    "ground.glb/axis_x__dark",
+    "ground.glb/axis_z__dark",
+    "house.glb/axis_o__dark",
+    "house.glb/axis_x__dark",
+    "house.glb/axis_z__dark",
+    "house.glb/house__dark",
+    "class.glb/axis_o__dark",
+    "class.glb/axis_x__dark",
+    "class.glb/axis_z__dark"
+   ]
+  },
+  "redtip": {
+   "color": [
+    0.5838,
+    0.1428,
+    0.1121
+   ],
+   "roughness": 0.6,
+   "meshes": [
+    "props.glb/stick__redtip"
+   ]
+  },
+  "glaze": {
+   "color": [
+    0.4845,
+    0.4492,
+    0.3811
+   ],
+   "roughness": 0.25,
+   "meshes": [
+    "props.glb/jar__glaze",
+    "props.glb/lm_jizo__glaze",
+    "props.glb/pole__glaze",
+    "props.glb/shrine__glaze",
+    "house.glb/house__glaze"
+   ]
+  },
+  "bib": {
+   "color": [
+    0.6097,
+    0.206,
+    0.1718
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "props.glb/lm_jizo__bib"
+   ]
+  },
+  "charcoal": {
+   "color": [
+    0.1121,
+    0.1061,
+    0.0999
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "props.glb/lm_kiln__charcoal"
+   ]
+  },
+  "paintg": {
+   "color": [
+    0.3492,
+    0.4492,
+    0.4236
+   ],
+   "roughness": 0.42,
+   "meshes": [
+    "props.glb/truck__paintg"
+   ]
+  },
+  "tarp": {
+   "color": [
+    0.3575,
+    0.3492,
+    0.2934
+   ],
+   "roughness": 0.92,
+   "meshes": [
+    "props.glb/truck__tarp"
+   ]
+  },
+  "straw": {
+   "color": [
+    0.5169,
+    0.4553,
+    0.3406
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "props.glb/truck__straw"
+   ]
+  },
+  "paintw": {
+   "color": [
+    0.68,
+    0.68,
+    0.65
+   ],
+   "roughness": 0.5,
+   "meshes": [
+    "props.glb/truck__paintw"
+   ]
+  },
+  "glass": {
+   "color": [
+    0.2478,
+    0.2717,
+    0.2717
+   ],
+   "roughness": 0.12,
+   "meshes": [
+    "props.glb/truck__glass"
+   ]
+  },
+  "headlight": {
+   "color": [
+    0.9063,
+    0.8756,
+    0.7977
+   ],
+   "roughness": 0.2,
+   "meshes": [
+    "props.glb/truck__headlight"
+   ]
+  },
+  "taillight": {
+   "color": [
+    0.6652,
+    0.1517,
+    0.0999
+   ],
+   "roughness": 0.3,
+   "meshes": [
+    "props.glb/truck__taillight"
+   ]
+  },
+  "tire": {
+   "color": [
+    0.1121,
+    0.1121,
+    0.1121
+   ],
+   "roughness": 0.85,
+   "meshes": [
+    "props.glb/truck__tire"
+   ]
+  },
+  "steel": {
+   "color": [
+    0.4492,
+    0.4492,
+    0.443
+   ],
+   "roughness": 0.3,
+   "meshes": [
+    "props.glb/flashlight__steel",
+    "house.glb/house__steel"
+   ]
+  },
+  "lens": {
+   "color": [
+    0.9547,
+    0.9309,
+    0.8543
+   ],
+   "roughness": 0.2,
+   "meshes": [
+    "props.glb/flashlight__lens"
+   ]
+  },
+  "bulb": {
+   "color": [
+    0.9547,
+    0.9063,
+    0.7977
+   ],
+   "roughness": 0.3,
+   "meshes": [
+    "props.glb/pole__bulb",
+    "house.glb/house__bulb"
+   ]
+  },
+  "lampshade": {
+   "color": [
+    0.7674,
+    0.7797,
+    0.7484
+   ],
+   "roughness": 0.4,
+   "meshes": [
+    "props.glb/chochin__lampshade"
+   ]
+  },
+  "heri": {
+   "color": [
+    0.1428,
+    0.1756,
+    0.1428
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "house.glb/house__heri"
+   ]
+  },
+  "laq": {
+   "color": [
+    0.1121,
+    0.0932,
+    0.0861
+   ],
+   "roughness": 0.22,
+   "meshes": [
+    "house.glb/house__laq",
+    "class.glb/classroom__laq"
+   ]
+  },
+  "laqr": {
+   "color": [
+    0.4366,
+    0.1121,
+    0.0861
+   ],
+   "roughness": 0.25,
+   "meshes": [
+    "house.glb/house__laqr"
+   ]
+  },
+  "shoji": {
+   "color": [
+    0.9063,
+    0.8756,
+    0.7977
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "house.glb/house__shoji"
+   ]
+  },
+  "fusuma": {
+   "color": [
+    0.7484,
+    0.7152,
+    0.6343
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "house.glb/house__fusuma"
+   ]
+  },
+  "glassd": {
+   "color": [
+    0.8543,
+    0.865,
+    0.8095
+   ],
+   "roughness": 0.3,
+   "meshes": [
+    "house.glb/house__glassd"
+   ]
+  },
+  "zabu": {
+   "color": [
+    0.3492,
+    0.206,
+    0.2348
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "house.glb/house__zabu"
+   ]
+  },
+  "speaker": {
+   "color": [
+    0.2717,
+    0.2348,
+    0.1897
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "house.glb/house__speaker"
+   ]
+  },
+  "dial": {
+   "color": [
+    0.7354,
+    0.7014,
+    0.6097
+   ],
+   "roughness": 0.5,
+   "meshes": [
+    "house.glb/house__dial"
+   ]
+  },
+  "tansu": {
+   "color": [
+    0.2601,
+    0.1559,
+    0.0932
+   ],
+   "roughness": 0.38,
+   "meshes": [
+    "house.glb/house__tansu",
+    "class.glb/classroom__tansu"
+   ]
+  },
+  "iron": {
+   "color": [
+    0.1601,
+    0.1559,
+    0.1559
+   ],
+   "roughness": 0.5,
+   "meshes": [
+    "house.glb/house__iron",
+    "class.glb/classroom__iron"
+   ]
+  },
+  "gold": {
+   "color": [
+    0.7014,
+    0.5657,
+    0.2934
+   ],
+   "roughness": 0.32,
+   "meshes": [
+    "house.glb/house__gold"
+   ]
+  },
+  "celadon": {
+   "color": [
+    0.5838,
+    0.6652,
+    0.6097
+   ],
+   "roughness": 0.25,
+   "meshes": [
+    "house.glb/house__celadon"
+   ]
+  },
+  "futon": {
+   "color": [
+    0.7484,
+    0.7354,
+    0.7084
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "house.glb/house__futon"
+   ]
+  },
+  "futonb": {
+   "color": [
+    0.3492,
+    0.41,
+    0.5064
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "house.glb/house__futonb",
+    "class.glb/classroom__futonb"
+   ]
+  },
+  "glassl": {
+   "color": [
+    0.7354,
+    0.7354,
+    0.6652
+   ],
+   "roughness": 0.15,
+   "meshes": [
+    "house.glb/house__glassl",
+    "class.glb/classroom__glassl"
+   ]
+  },
+  "phone": {
+   "color": [
+    0.0999,
+    0.0999,
+    0.1061
+   ],
+   "roughness": 0.22,
+   "meshes": [
+    "house.glb/house__phone"
+   ]
+  },
+  "noren": {
+   "color": [
+    0.1897,
+    0.2348,
+    0.3492
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "house.glb/noren__noren"
+   ]
+  },
+  "paperbox": {
+   "color": [
+    0.68,
+    0.6097,
+    0.4845
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "house.glb/house__paperbox",
+    "class.glb/classroom__paperbox"
+   ]
+  },
+  "strawc": {
+   "color": [
+    0.6097,
+    0.5271,
+    0.3492
+   ],
+   "roughness": 0.95,
+   "meshes": [
+    "house.glb/house__strawc"
+   ]
+  },
+  "wire": {
+   "color": [
+    0.0507,
+    0.0507,
+    0.0507
+   ],
+   "roughness": 0.9,
+   "meshes": [
+    "stage.glb/wires__wire"
+   ]
+  },
+  "spec_frame": {
+   "color": [
+    0.1897,
+    0.1601,
+    0.1334
+   ],
+   "roughness": 0.28,
+   "meshes": [
+    "hiroshi.glb/hiroshi__spec_frame"
+   ]
+  }
+ }
+}
