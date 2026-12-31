@@ -904,7 +904,7 @@ function Game:lights(dt: number, Sm, cut, act)
 			return
 		end
 		local c, k = Mood.split(a[1], a[2], a[3])
-		q.p.Position, q.l.Range, q.l.Color, q.l.Brightness, q.l.Enabled = p * K, min(60, r * K), c, k * Mood.TUNE.point, true
+		q.p.CFrame, q.l.Range, q.l.Color, q.l.Brightness, q.l.Enabled = CFrame.new(p * K), min(60, r * K), c, k * Mood.TUNE.point, true
 	end
 	for k, l in self.lamps do
 		local a = act[k]

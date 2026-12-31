@@ -69,7 +69,7 @@ function Audio:spot(p: Vector3): Part
 	local q = Instance.new("Part")
 	q.Name, q.Size, q.Transparency, q.Anchored = "Spot", Vector3.one * 0.05, 1, true
 	q.CanCollide, q.CanTouch, q.CanQuery, q.CastShadow = false, false, false, false
-	q.Position = p * K
+	q.CFrame = CFrame.new(p * K)
 	q.Parent = self.home
 	return q
 end
@@ -156,7 +156,7 @@ function Audio:loop(n: string, g: number, o)
 		muffler(l.s, o.lp)
 	end
 	if l.q and o.p then
-		l.q.Position = o.p * K
+		l.q.CFrame = CFrame.new(o.p * K)
 	end
 end
 function Audio:step(dt: number)

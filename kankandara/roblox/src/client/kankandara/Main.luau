@@ -241,7 +241,7 @@ function Main:backdrop(on: boolean)
 			local l = A.item(n, "chochin", CFrame.new(x, y + 1.62, z))
 			self.g:glowing(l)
 			local p = self.g:lightPart("PointLight")
-			p.p.Position = Vector3.new(x, y + 1.35, z) * K
+			p.p.CFrame = CFrame.new(Vector3.new(x, y + 1.35, z) * K)
 			p.l.Color, p.l.Range, p.l.Enabled = Mood.split(3.0, 1.55, 0.55), 40, true
 			self.lamps[i] = { n = n, l = p }
 		end

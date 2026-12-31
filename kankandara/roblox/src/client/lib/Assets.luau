@@ -53,15 +53,22 @@ local Thing = {}
 Thing.__index = Thing
 function Thing:put(cf: CFrame, s: any) -- cf는 스터드, s는 숫자 하나 또는 축마다의 배율
 	local v = if type(s) == "number" then Vector3.one * s else s or Vector3.one
+	local turns = self.turns
 	if v ~= self.v then
 		self.v = v
 		for i, e in self.list do
-			self.parts[i].Size = e.s * v
+			local s2, t = e.s * v, turns[i]
+			if t then
+				s2 = t:Inverse() * s2
+				s2 = Vector3.new(math.abs(s2.X), math.abs(s2.Y), math.abs(s2.Z))
+			end
+			self.parts[i].Size = s2
 		end
 	end
 	self.cf = cf
 	for i, e in self.list do
-		self.parts[i].CFrame = cf * CFrame.new(e.c * v)
+		local at = cf * CFrame.new(e.c * v)
+		self.parts[i].CFrame = if turns[i] then at * turns[i] else at
 	end
 end
 function Thing:show(parent: Instance?)
@@ -84,11 +91,12 @@ end
 function A.thing(obj: string, shadow: boolean?)
 	local list = byObj[obj]
 	assert(list, "모델 이름이 없다: " .. obj)
-	local parts = {}
+	local parts, turns = {}, {}
 	for i, e in list do
 		parts[i] = copy(e, shadow ~= false)
+		turns[i] = parts[i]:GetAttribute("Turn") -- 돌아간 채 들어온 메시를 바로 세우는 값(설치 스크립트가 적는다)
 	end
-	return setmetatable({ obj = obj, list = list, parts = parts, v = nil, cf = nil, at = nil }, Thing)
+	return setmetatable({ obj = obj, list = list, parts = parts, turns = turns, v = nil, cf = nil, at = nil }, Thing)
 end
 -- 뼈가 있는 모델(Model 하나)
 function A.rigged(file: string): Model

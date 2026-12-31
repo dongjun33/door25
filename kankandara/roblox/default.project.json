@@ -2,16 +2,64 @@
   "name": "door25",
   "tree": {
     "$className": "DataModel",
-    "ReplicatedStorage": { "Shared": { "$path": "src/shared" } },
-    "ServerScriptService": { "Server": { "$path": "src/server" } },
+    "ReplicatedStorage": {
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "Server": {
+        "$path": "src/server"
+      }
+    },
     "StarterPlayer": {
-      "$properties": { "CameraMaxZoomDistance": 14, "CharacterWalkSpeed": 10, "LoadCharacterLayeredClothing": "Default" },
-      "StarterPlayerScripts": { "Client": { "$path": "src/client" } }
+      "$properties": {
+        "CameraMaxZoomDistance": 14,
+        "CharacterWalkSpeed": 10,
+        "LoadCharacterLayeredClothing": "Default"
+      },
+      "StarterPlayerScripts": {
+        "Client": {
+          "$path": "src/client"
+        }
+      }
     },
-    "Players": { "$properties": { "CharacterAutoLoads": false } },
+    "Players": {
+      "$properties": {
+        "CharacterAutoLoads": false
+      }
+    },
     "Lighting": {
-      "$properties": { "GlobalShadows": true, "ClockTime": 0, "Brightness": 0, "Ambient": [0.1, 0.1, 0.1], "OutdoorAmbient": [0.1, 0.12, 0.16], "EnvironmentDiffuseScale": 0.25, "EnvironmentSpecularScale": 0.3 }
+      "$properties": {
+        "GlobalShadows": true,
+        "ClockTime": 0,
+        "Brightness": 0,
+        "Ambient": [
+          0.1,
+          0.1,
+          0.1
+        ],
+        "OutdoorAmbient": [
+          0.1,
+          0.12,
+          0.16
+        ],
+        "EnvironmentDiffuseScale": 0.25,
+        "EnvironmentSpecularScale": 0.3,
+        "LightingStyle": "Realistic",
+        "PrioritizeLightingQuality": true
+      }
     },
-    "Workspace": { "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -500 } }
+    "Workspace": {
+      "$properties": {
+        "StreamingEnabled": false,
+        "FallenPartsDestroyHeight": -500
+      }
+    },
+    "ServerStorage": {
+      "Install": {
+        "$path": "src/tools/Install.luau"
+      }
+    }
   }
 }

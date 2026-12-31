@@ -30,7 +30,7 @@ function Glow:set(pos: Vector3, size: number, color: Color3, k: number)
 	if k <= 0.01 then
 		return
 	end
-	self.part.Position = pos
+	self.part.CFrame = CFrame.new(pos)
 	self.gui.Size = UDim2.fromScale(size, size)
 	for i, f in self.rings do
 		f.BackgroundColor3 = color

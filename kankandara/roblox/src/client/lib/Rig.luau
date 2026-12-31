@@ -31,7 +31,7 @@ function Rig.new(models: { Model }, bones, scale: number?)
 	self.parts, self.rest0, self.cfs, self.links, self.mat = {}, {}, {}, {}, {}
 	for _, m in models do
 		for _, part in m:GetDescendants() do
-			if part:IsA("MeshPart") then
+			if part:IsA("BasePart") then
 				table.insert(self.parts, part)
 				table.insert(self.rest0, part.CFrame)
 				table.insert(self.cfs, part.CFrame)

@@ -68,7 +68,7 @@ function Avatar:show(on: boolean, parent)
 end
 function Avatar:at(n: string): Vector3
 	local p = self.m and AT[n] and self.m:FindFirstChild(AT[n])
-	return if p and self.m.Parent then p.Position / K else self.r:at(n)
+	return if p and self.m.Parent then p.CFrame.Position / K else self.r:at(n)
 end
 function Avatar:hideHead(on: boolean)
 	if self.hid == on or not self.m then
