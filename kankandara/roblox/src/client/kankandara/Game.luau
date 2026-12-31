@@ -840,7 +840,7 @@ function Game:world(dt: number, Sm)
 				return (self:gy(x + a * cs + b * sn, z - a * sn + b * cs) - y) / h.s
 			end
 		end
-		local fp = k == me and not cut
+		local fp = k == me and not cut and not self:eyesOn(Sm) -- 잡혀서 칸칸다라의 눈으로 볼 때는 내 몸도 머리까지 보인다
 		h:hideHead(fp)
 		local px, pz = x, z
 		if fp then

@@ -3,12 +3,13 @@
 -- 자세 계산은 Human과 똑같이 하고(보이지 않는 뼈대), 몸통의 돌림과 손발의 자리를 아바타의 부위에 옮긴다.
 -- 부위는 전부 고정(Anchored)하고 자리를 직접 정한다. 그래서 관절이 Motor6D든 AnimationConstraint든 똑같이 움직인다.
 -- 아바타를 받아 오는 동안이나 받지 못했을 때는 우리 모델이 대신 나온다.
-local Players = game:GetService("Players")
+local ContentProvider, Players = game:GetService("ContentProvider"), game:GetService("Players")
 local S = require("../lib/Space")
 local K = require("@game/ReplicatedStorage/Shared/Units").K
 local Human = require("./Human")
 local v3, ID, abs, min, max, sqrt = Vector3.new, CFrame.identity, math.abs, math.min, math.max, math.sqrt
-local EYE = 1.42 * K -- 머리 한가운데가 오는 높이. 1인칭 화면의 눈높이(Game의 EY)와 같다
+local EYE = 1.42 * K -- 몸의 크기를 정하는 높이. 머리를 줄이기 전의 머리 한가운데가 여기에 온다. 1인칭 화면의 눈높이(Game의 EY)와 같다
+local HEAD = 0.272 * K -- 머리의 높이. 우리 소년 모델의 머리와 같다
 local FLIP = S.yaw(math.pi) -- 아바타는 앞이 -z, 우리 뼈대는 앞이 +z
 local TURN = { LowerTorso = "Bip01_Pelvis", UpperTorso = "Bip01_Spine2", Head = "Bip01_Head" }
 local AT = { Bip01_Head = "Head", Bip01_R_Hand = "RightHand", Bip01_L_Hand = "LeftHand" }
@@ -16,12 +17,76 @@ local SIDES = { { "Left", "L", 1 }, { "Right", "R", -1 } }
 local Avatar = setmetatable({}, { __index = Human })
 Avatar.__index = Avatar
 
+-- 관절의 이어진 차례와 가만히 선 자리를 잰다. 돌려주는 자리는 몸 공간(스터드, 앞이 +z, 바닥이 0)
+local function measure(m: Model)
+	local kids = {}
+	for _, j in m:GetDescendants() do
+		local a, b, c0, c1
+		if j:IsA("Motor6D") and j.Part0 and j.Part1 then
+			a, b, c0, c1 = j.Part0, j.Part1, j.C0, j.C1
+		elseif j:IsA("AnimationConstraint") and j.Attachment0 and j.Attachment1 then
+			a, b, c0, c1 = j.Attachment0.Parent, j.Attachment1.Parent, j.Attachment0.CFrame, j.Attachment1.CFrame
+		end
+		if a and b then
+			kids[a] = kids[a] or {}
+			table.insert(kids[a], { b, c0, c1 })
+		end
+	end
+	local q = {}
+	local function walk(a, at: CFrame)
+		for _, l in kids[a] or {} do
+			local b = l[1] :: BasePart
+			if not q[b.Name] then
+				local cf = at * l[2] * l[3]:Inverse()
+				q[b.Name] = { part = b, par = a.Name, on = l[2].Position, off = l[3].Position, rot = cf.Rotation, pos = cf.Position, j = at * l[2].Position }
+				walk(b, cf)
+			end
+		end
+	end
+	walk(m:FindFirstChild("HumanoidRootPart"), FLIP)
+	return q
+end
+local NEED = { "LowerTorso", "UpperTorso", "Head", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot" }
+local function floorOf(q): number
+	return min(q.LeftFoot.pos.Y - q.LeftFoot.part.Size.Y / 2, q.RightFoot.pos.Y - q.RightFoot.part.Size.Y / 2)
+end
+local function whole(q): boolean
+	for _, n in NEED do
+		if not q[n] then
+			return false
+		end
+	end
+	return true
+end
 -- ── 받아 오기 ── 한 번 받은 아바타는 판이 바뀌어도 다시 쓴다
 local cache = {}
 local function fetch(userId: number): Model
 	-- 평소에 R6를 쓰는 사람도 R15로 만든다. 팔꿈치와 무릎이 있어야 넘고 기어오른다
 	local d = Players:GetHumanoidDescriptionFromUserIdAsync(userId)
-	return Players:CreateHumanoidModelFromDescriptionAsync(d, Enum.HumanoidRigType.R15)
+	local function build(): Model
+		return Players:CreateHumanoidModelFromDescriptionAsync(d, Enum.HumanoidRigType.R15)
+	end
+	-- 로블록스 머리는 몸에 비해 크다. 한 번 만들어 재 보고, 소년 모델과 같은 크기가 되게 머리만 줄여 다시 만든다(머리카락과 모자도 함께 준다)
+	local m = build()
+	local q = measure(m)
+	if whole(q) then
+		-- 어른만 한 아바타도 아주 작은 아바타도 키는 같다. 규칙(보이는 높이, 넘는 높이)이 사람마다 달라지지 않게
+		local fit = math.clamp(EYE / (q.Head.pos.Y - floorOf(q)), 0.4, 2.5)
+		d.HeadScale *= math.clamp(HEAD / (q.Head.part.Size.Y * fit), 0.4, 1.6)
+		m:Destroy()
+		m = build()
+		m:SetAttribute("fit", fit)
+	end
+	-- 머리나 옷이 덜 온 채로 나오지 않게 다 받을 때까지 기다린다(길어도 8초)
+	local done, t = false, os.clock()
+	task.spawn(function()
+		pcall(ContentProvider.PreloadAsync, ContentProvider, { m })
+		done = true
+	end)
+	while not done and os.clock() - t < 8 do
+		task.wait(0.1)
+	end
+	return m
 end
 function Avatar.load(userId: number, f)
 	local e = cache[userId]
@@ -62,49 +127,13 @@ function Avatar.load(userId: number, f)
 		table.insert(e.wait, f)
 	end
 end
--- 관절의 이어진 차례와 가만히 선 자리를 잰다. 돌려주는 자리는 몸 공간(스터드, 앞이 +z, 바닥이 0)
-local function measure(m: Model)
-	local kids = {}
-	for _, j in m:GetDescendants() do
-		local a, b, c0, c1
-		if j:IsA("Motor6D") and j.Part0 and j.Part1 then
-			a, b, c0, c1 = j.Part0, j.Part1, j.C0, j.C1
-		elseif j:IsA("AnimationConstraint") and j.Attachment0 and j.Attachment1 then
-			a, b, c0, c1 = j.Attachment0.Parent, j.Attachment1.Parent, j.Attachment0.CFrame, j.Attachment1.CFrame
-		end
-		if a and b then
-			kids[a] = kids[a] or {}
-			table.insert(kids[a], { b, c0, c1 })
-		end
-	end
-	local q = {}
-	local function walk(a, at: CFrame)
-		for _, l in kids[a] or {} do
-			local b = l[1] :: BasePart
-			if not q[b.Name] then
-				local cf = at * l[2] * l[3]:Inverse()
-				q[b.Name] = { part = b, par = a.Name, on = l[2].Position, off = l[3].Position, rot = cf.Rotation, pos = cf.Position, j = at * l[2].Position }
-				walk(b, cf)
-			end
-		end
-	end
-	walk(m:FindFirstChild("HumanoidRootPart"), FLIP)
-	return q
-end
-local NEED = { "LowerTorso", "UpperTorso", "Head", "LeftUpperArm", "LeftLowerArm", "LeftHand", "RightUpperArm", "RightLowerArm", "RightHand", "LeftUpperLeg", "LeftLowerLeg", "LeftFoot", "RightUpperLeg", "RightLowerLeg", "RightFoot" }
-local function floorOf(q): number
-	return min(q.LeftFoot.pos.Y - q.LeftFoot.part.Size.Y / 2, q.RightFoot.pos.Y - q.RightFoot.part.Size.Y / 2)
-end
 function Avatar:wear(src: Model)
 	local m = src:Clone()
 	local q = measure(m)
-	for _, n in NEED do
-		if not q[n] then
-			return
-		end
+	if not whole(q) then
+		return
 	end
-	-- 어른만 한 아바타도 아주 작은 아바타도 눈높이는 같다. 규칙(보이는 높이, 넘는 높이)이 사람마다 달라지지 않게
-	m:ScaleTo(m:GetScale() * math.clamp(EYE / (q.Head.pos.Y - floorOf(q)), 0.4, 2.5))
+	m:ScaleTo(m:GetScale() * (m:GetAttribute("fit") or 1))
 	q = measure(m)
 	local fl = floorOf(q)
 	for _, e in q do
