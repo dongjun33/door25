@@ -30,6 +30,19 @@ local function hideBody(list: { Player })
 	end
 end
 
+local function waitSeen(p: Player)
+	local t = os.clock()
+	while p.Parent and os.clock() - t < Config.gatherTime do
+		local ok, on = pcall(function()
+			return (p :: any).Presence == Enum.PlayerPresence.Connected
+		end)
+		if on or not ok then
+			return
+		end
+		task.wait(0.2)
+	end
+end
+
 local function lobby()
 	LobbyFloor.build()
 	Party.onLobby = spawnIn
@@ -117,6 +130,13 @@ local function reserved()
 		end
 		-- 파티 사람이 아니거나 이미 시작했으면 로비로 돌려보낸다
 		if not check(info) or opened or not table.find(info.members, p.UserId) then
+			return send(p)
+		end
+		-- 휴대폰에서는 불러오는 동안 광고가 나올 수 있다. 다 끝나고 화면이 보일 때까지 기다린다
+		waitSeen(p)
+		if ready[p] or not p.Parent then
+			return
+		elseif opened then
 			return send(p)
 		end
 		ready[p] = true

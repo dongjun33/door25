@@ -323,8 +323,18 @@ function Install.sounds(ids: { [string]: number | string }?): string
 	end
 	return `소리 {#log}개를 넣었다`
 end
-function Install.images(ids: { [string]: number | string }): string
-	local dir, n = home("images"), 0
+-- 번호를 주거나, 작업 공간에 넣은 그림(Decal 등)을 이름으로 찾아 옮긴다
+function Install.images(given: { [string]: number | string }?): string
+	local dir, n, ids = home("images"), 0, table.clone(given or {}) :: any
+	for _, d in workspace:GetDescendants() do
+		if d:IsA("Decal") then
+			local name = string.gsub(string.lower(d.Name), "%.%w+$", "")
+			if table.find(IMAGES, name) and d.Texture ~= "" and not ids[name] then
+				ids[name] = d.Texture
+				d:Destroy()
+			end
+		end
+	end
 	for name, id in ids do
 		if table.find(IMAGES, name) then
 			local d = dir:FindFirstChild(name) or Instance.new("Decal")
