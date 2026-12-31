@@ -21,3 +21,5 @@ write('Story', J('story'), '대사, 목표, 카드, 엔딩(data/story.json). who
   if (trees.some(t => Object.keys(t).join() !== 'x,z,r,k,s,a')) throw Error('나무의 모양이 달라졌다'); fs.writeFileSync(new URL('MapTrees.luau', out), s); console.log('MapTrees', s.length);
   write('MapGround', ground, '땅 높이 격자. heights는 Uint16 작은끝 base64'); }
 fs.writeFileSync(new URL('init.luau', out).pathname.replace('init.luau', 'Map.luau'), `--!nocheck\n-- 맵 데이터 한 벌\nlocal map = table.clone(require("./MapBase"))\nmap.trees = require("./MapTrees")\nmap.ground = require("./MapGround")\nreturn map\n`);
+{ const d = JSON.parse(fs.readFileSync(new URL('../../assets/mocap.json', here))); const dst = new URL('../src/client/kankandara/data/', here); fs.mkdirSync(dst, { recursive: true });
+  fs.writeFileSync(new URL('Mocap.luau', dst), `--!nocheck\n-- 걷기·뛰기·서 있기 동작 기록(assets/mocap.json). 원본: Microsoft Rocketbox Avatar Library, MIT, Copyright (c) 2020 Microsoft\n-- 자동으로 만든 파일이다. 고치려면 tools/gen_data.mjs를 다시 돌린다.\nreturn ${pretty(d)}\n`); }

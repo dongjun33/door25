@@ -133,7 +133,7 @@ def split(m):
 def quat(R):
     U, _, V = np.linalg.svd(R); R = U @ V; q = np.array([1 + R[0, 0] - R[1, 1] - R[2, 2], 1 - R[0, 0] + R[1, 1] - R[2, 2], 1 - R[0, 0] - R[1, 1] + R[2, 2], 1 + R[0, 0] + R[1, 1] + R[2, 2]]); i = int(np.argmax(q)); s = math.sqrt(q[i]) * 2; a, b, c, d = R[2, 1], R[1, 2], R[0, 2], R[2, 0]; e, f = R[1, 0], R[0, 1]
     r = {3: ((a - b) / s, (c - d) / s, (e - f) / s, s / 4), 0: (s / 4, (f + e) / s, (c + d) / s, (a - b) / s), 1: ((f + e) / s, s / 4, (b + a) / s, (c - d) / s), 2: ((c + d) / s, (b + a) / s, s / 4, (e - f) / s)}[i]; return np.array(r)
-def rig(src, name, group, note, keep=None, only=None, short=None, rename=None):
+def rig(src, name, group, note, keep=None, only=None, short=None, big=1):
     """keep(뼈 이름) → 남길 뼈인가. 안 남기는 뼈의 영향은 가장 가까운 남는 조상에게 준다."""
     j, B = load(SRC + src + '.glb'); wd = worlds(j); sk = j['skins'][0]; jn = [j['nodes'][i]['name'].replace(' ', '_') for i in sk['joints']]; ib = acc(j, B, sk['inverseBindMatrices']).reshape(-1, 4, 4).transpose(0, 2, 1); par = {c: i for i, n in enumerate(j['nodes']) for c in n.get('children', [])}; idx = {n: i for i, n in enumerate(sk['joints'])}
     pj = [idx.get(par.get(i), -1) for i in sk['joints']]; keep = keep or (lambda n: True); kept = [i for i, n in enumerate(jn) if keep(n)]; up = {}
@@ -148,10 +148,10 @@ def rig(src, name, group, note, keep=None, only=None, short=None, rename=None):
     for i in kept:
         q = pj[i]
         while q >= 0 and q not in new: q = pj[q]
-        o = pos[i] - (pos[q] if q >= 0 else 0); w.j['nodes'].append({'name': jn[i], 'translation': [float(x) for x in o * K]}); nodes[i] = len(w.j['nodes']) - 1; w.j['nodes'][nodes[q]].setdefault('children', []).append(nodes[i])
+        o = pos[i] - (pos[q] if q >= 0 else 0); w.j['nodes'].append({'name': jn[i], 'translation': [float(x) for x in o * K * big]}); nodes[i] = len(w.j['nodes']) - 1; w.j['nodes'][nodes[q]].setdefault('children', []).append(nodes[i])
         sc = np.linalg.norm(G[i][:3, :3], axis=0); assert abs(sc - 1).max() < .02, (jn[i], sc); bones.append([jn[i], new[q] if q >= 0 else 0, *pos[i], *quat(G[i][:3, :3] / sc)])
     w.j['scenes'][0]['nodes'].append(root); ibm = np.tile(np.eye(4), (len(kept) + 1, 1, 1))
-    for i in kept: ibm[new[i], :3, 3] = -pos[i] * K
+    for i in kept: ibm[new[i], :3, 3] = -pos[i] * K * big
     w.j['skins'] = [{'name': name, 'skeleton': root, 'joints': [root] + [nodes[i] for i in kept], 'inverseBindMatrices': w.accessor(ibm.transpose(0, 2, 1).reshape(-1, 16), 'MAT4', 5126)}]
     S = np.array([G[i] @ ib[i] for i in range(len(jn))]); remap = np.array([new[up[i]] for i in range(len(jn))])
     for n in j['nodes']:
@@ -168,14 +168,15 @@ def rig(src, name, group, note, keep=None, only=None, short=None, rename=None):
                     if x > 1e-4: d[remap[b]] += x
                 e = sorted(d.items(), key=lambda q: -q[1])[:4]; s = sum(x for _, x in e)
                 for k, (b, x) in enumerate(e): J2[v, k] = b; W2[v, k] = x / s
-            m = M(P2, N2, acc(j, B, A['TEXCOORD_0']), acc(j, B, p['indices']).astype(int).reshape(-1, 3), None, J2, W2); f.add(name, mt, m, skin=0, free=False, do=False)
+            m = M(P2 * big, N2, acc(j, B, A['TEXCOORD_0']), acc(j, B, p['indices']).astype(int).reshape(-1, 3), None, J2, W2); f.add(name, mt, m, skin=0, free=False, do=False)
     f.info['bones'] = len(kept) + 1; f.info['bonesWeb'] = len(jn); f.info['short'] = short; RIGS[name] = bones; f.save()
 def chars():
     tip = re.compile(r'Finger\d2$'); night1 = lambda n: not n.startswith('Tail') and not tip.search(n)
     rig('kankandara', 'kankandara', 'night1', '칸칸다라 윗몸(첫째 밤, 둘째 밤 공용). 손가락 끝마디 30개와 꼬리 뼈 46개를 뺐다', night1, lambda m: m != 'kk_scale')
     rig('kankandara', 'kk_tail', 'later', '칸칸다라 뱀 몸(둘째 밤). 윗몸과 같은 자리에 겹쳐 놓는다', lambda n: n == 'Pelvis' or n.startswith('Tail'), lambda m: m == 'kk_scale')
-    for n in ('susumu', 'hiroshi', 'yutaka'): rig(n, n, 'night1', '주인공. 게임 안에서 1.09배로 키운다')
-    for n in ('fumi', 'man1', 'man2', 'mother'): rig(n, n, 'later', '이튿날부터 나온다', lambda b: not tip.search(b))
+    for n in ('susumu', 'hiroshi', 'yutaka'): rig(n, n, 'night1', '주인공. 웹판처럼 1.09배로 키워 둠', big=1.09)
+    for n in ('man1', 'man2'): rig(n, n, 'night1', '산 입구에서 기다리는 어른', lambda b: not tip.search(b))
+    for n in ('fumi', 'mother'): rig(n, n, 'later', '이튿날부터 나온다', lambda b: not tip.search(b))
 
 # ── 숲 ──
 def forest():

@@ -36,6 +36,7 @@ local function unbase64(s: string): buffer
 	end
 	return out
 end
+World.unbase64 = unbase64
 
 -- opt.nav가 거짓이면 길찾기 격자를 만들지 않는다(클라이언트는 필요 없다)
 function World.new(map, house, rules, opt)
