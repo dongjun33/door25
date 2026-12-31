@@ -1,0 +1,17 @@
+// 웹판 규칙을 그대로 불러 와 한 판을 끝까지 돌리고 발자취를 적는다. node web.mjs 번호 씨앗 나온파일
+import './det.mjs'; import fs from 'fs';
+const R = '../../../'; const { World } = await import(R + 'src/core/world.js'), { Sim } = await import(R + 'src/sim/sim.js'), { Bot } = await import(R + 'src/sim/bot.js'), { dist2 } = await import(R + 'src/core/math.js');
+const J = f => JSON.parse(fs.readFileSync(new URL(R + 'data/' + f + '.json', import.meta.url))), D = { map: J('map'), rules: J('rules'), story: J('story'), monster: J('monster'), house: J('house') }, W = new World(D.map, D.house, D.rules), PL = D.rules.player, C = JSON.parse(fs.readFileSync(new URL('cases.json', import.meta.url)));
+const n = v => (Math.floor(v * 1e9 + .5) || 0).toFixed(0);
+export function run(ci, seed) {
+  const [name, humans, plan, lv] = C[ci], seats = [0, 1, 2].map(i => ({ human: humans.includes(i) })), sim = new Sim({ data: D, world: W, seats, seed }), plans = Array.isArray(plan) ? plan : [plan, plan, plan], bots = [0, 1, 2].map(i => new Bot(W, D, i, plans[i], sim.layout)), body = sim.P.map(() => ({ x: 0, z: 0, yaw: 0, side: 'out', tele: -1 })), dt = 1 / 20, out = []; let end = null, left = false, tick = 0;
+  out.push('layout ' + sim.layout.join(',') + ' known ' + sim.known.map(i => i + 1).join(','));
+  for (let T = 0; T < 2400; T += dt) {
+    const s = sim.snapshot(); s.p.forEach((a, i) => { if (!humans.includes(i) || !a[12]) return; const p = Sim.P(a), b = body[i]; if (b.tele !== p.tele || p.ck >= 0 || p.state !== 'free') { b.x = p.x; b.z = p.z; b.side = p.side; b.tele = p.tele; b.yaw = p.yaw; } const o = bots[i].think(s, b, dt); let sp = (o.mx || o.mz) ? (o.run ? PL.run : o.slow ? PL.slow : PL.walk) : 0; if (p.state === 'free' && p.ck < 0 && !sim.cutId) { const q = W.move(b.side, b.x, b.z, o.mx * sp * dt, o.mz * sp * dt); sp = dist2(q[0], q[1], b.x, b.z) / dt; b.x = q[0]; b.z = q[1]; b.yaw = o.yaw; } sim.input(i, { x: b.x, z: b.z, w: b.yaw, p: o.pitch, s: sp, l: o.light ? 1 : 0, e: b.tele }); for (const a of o.acts) sim.act(i, a); });
+    if (lv && T > lv[0] && !left && sim.ph === lv[1]) { left = true; sim.leave(lv[2]); }
+    sim.step(dt); tick++;
+    for (const e of sim.events) { out.push('ev ' + tick + ' ' + e.t + (e.t === 'say' ? ' ' + (typeof e.who === 'number' ? e.who + 1 : e.who) + ' ' + e.name + ' ' + e.text + ' ' + n(e.d) : '') + (e.i !== undefined ? ' i' + (e.i + 1) : '') + (e.x !== undefined ? ' x' + n(e.x) : '') + (e.t === 'paper' ? ' ' + e.k.map(k => (k[0] + 1) + ':' + k[1]).join(',') : '')); if (e.t === 'result') end = e; } sim.events.length = 0;
+    if (tick % 10 === 0) { const M = sim.M; out.push([tick, sim.ph, sim.sub, sim.goal ? sim.goal.k + (sim.goal.n ?? '') : '-', n(sim.pain), n(sim.pull || 0), sim.fails, sim.snagged === null ? 0 : sim.snagged + 1, ...sim.P.map(p => [n(p.x), n(p.z), n(p.yaw), n(p.spd), p.side, p.state, p.light ? 1 : 0, p.arm, p.sticks, p.tele, p.seen ? 1 : 0].join(' ')), M.on ? [M.st, n(M.x), n(M.y), n(M.z), n(M.yaw), n(M.v), M.path.length].join(' ') : 'off', sim.box.slots.join('')].join(' | ')); }
+    if (end) { out.push('end ' + end.e + ' ' + tick + ' ' + end.res.map(r => (r.seen ? 'S' : '') + (r.taken ? 'T' : '') + (r.lost ? 'L' : '-')).join(' ')); break; }
+  } return [name, out]; }
+const [, , ci, seed, file] = process.argv; const [name, out] = run(+ci, +seed); fs.writeFileSync(file, out.join('\n') + '\n'); console.log(name, '#' + seed, out[out.length - 1]);
