@@ -4,6 +4,7 @@
 -- 막대 방향(0~7)과 흩어진 막대·방울·줄의 id는 웹판 숫자 그대로다.
 -- "본 사람"(P[i].seen)은 이 표 안에만 있다. snapshot에도 넣지 않는다.
 local M = require("@game/ReplicatedStorage/Shared/lib/Math")
+local Snap = require("@game/ReplicatedStorage/Shared/kankandara/Snap")
 local Monster = require("./Monster")
 local Friend = require("./Friend")
 local rng, clamp, dist2, yawTo, wrapPi, fwd, polyDist, fillText = M.rng, M.clamp, M.dist2, M.yawTo, M.wrapPi, M.fwd, M.polyDist, M.fillText
@@ -1780,11 +1781,5 @@ function Sim:snapshot()
 		hc = r2(max(0, self.holdCd - self.T)), bc = bc,
 	}
 end
--- snapshot의 사람 한 줄을 읽기 쉬운 표로 바꾼다(Shared/kankandara/Snap과 같은 순서)
-function Sim.P(a)
-	return {
-		x = a[1], z = a[2], yaw = a[3], pitch = a[4], spd = a[5], light = a[6] == 1, side = a[7], state = a[8], ck = a[9],
-		arm = a[10], sticks = a[11], tele = a[12], human = a[13] == 1, hidden = a[14] == 1, taken = a[15] == 1, mash = a[16],
-	}
-end
+Sim.P = Snap.row
 return Sim
