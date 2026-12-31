@@ -4,7 +4,7 @@ local roblox = require("@lune/roblox")
 local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 local V3, CF, Enum = roblox.Vector3, roblox.CFrame, roblox.Enum
-local F = { touch = false, now = 0, side = "server", logs = {}, errors = {}, kinds = {}, drop = 0, lag = 0.04, big = 0, sent = 0, snaps = 0 }
+local F = { place = { PlaceId = 0, JobId = "", PrivateServerId = "", PrivateServerOwnerId = 0 }, touch = false, now = 0, side = "server", logs = {}, errors = {}, kinds = {}, drop = 0, lag = 0.04, big = 0, sent = 0, snaps = 0 }
 local R = { seed = 1 }
 local function rnd()
 	R.seed = (R.seed * 16807) % 2147483647
@@ -158,9 +158,15 @@ local function store(i)
 end
 F.store = store
 local function method(class, name, f)
-	F.used[class .. ":" .. name] = true
-	roblox.implementMethod(class, name, f)
+	local k = class .. ":" .. name
+	if not F.used[k] then
+		roblox.implementMethod(class, name, function(...)
+			return F.used[k](...)
+		end)
+	end
+	F.used[k] = f -- 시험마다 다르게 바꿔 끼울 수 있다
 end
+F.method = method
 local function prop(class, name, get, set)
 	F.used[class .. "." .. name] = true
 	roblox.implementProperty(class, name, get, set or function()
@@ -420,7 +426,7 @@ local base = {
 	NumberSequence = roblox.NumberSequence, NumberSequenceKeypoint = roblox.NumberSequenceKeypoint, ColorSequence = roblox.ColorSequence, NumberRange = roblox.NumberRange,
 	Font = setmetatable({ fromEnum = function(e) return roblox.Font.fromEnum(e) end }, { __index = roblox.Font }), Random = Random,
 	TweenInfo = { new = function(t, style) return { Time = t, Style = style } end },
-	__place = { PlaceId = 0, JobId = "", PrivateServerId = "", PrivateServerOwnerId = 0 },
+	__place = setmetatable({}, { __index = function(_, k) return F.place[k] end }),
 	task = task, os = { clock = function() return F.now end, time = os.time, date = os.date },
 	print = function(...) print(...) end,
 	warn = function(...)
