@@ -62,7 +62,7 @@ end
 function Game:glowing(node) -- 등불의 종이는 스스로 빛난다
 	local p = node.things[1]:mat("lampshade")
 	if p then
-		p.Material, p.Color = Enum.Material.Neon, Color3.fromRGB(255, 190, 110)
+		p.Material, p.Color = Enum.Material.Neon, Color3.fromRGB(190, 95, 35)
 		for _, c in p:GetChildren() do
 			if c:IsA("SurfaceAppearance") then
 				c:Destroy()
@@ -879,7 +879,7 @@ function Game:lights(dt: number, Sm, cut, act)
 		f:sync(self.folder)
 	end
 	if self.boxLook or self.boxOn then
-		table.insert(lit, 1, { p = v3(-0.30, self.St.sy + 2.0, -32.42), d = v3(0.24, -1.45, -0.42).Unit, mine = true, k = 0.32 })
+		table.insert(lit, 1, { p = v3(-0.30, self.St.sy + 2.0, -32.42), d = v3(0.24, -1.45, -0.42).Unit, mine = true, k = 1.1 })
 	end
 	table.sort(lit, function(a, b)
 		return (if a.mine then 1 else 0) > (if b.mine then 1 else 0)

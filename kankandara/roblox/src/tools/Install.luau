@@ -24,14 +24,14 @@ end
 local function home(kind: string): Instance
 	return folder(folder(folder(ReplicatedStorage, "Assets"), "kankandara"), kind)
 end
--- 가져오기가 이름을 조금 바꾸는 일이 있어(끝에 _Node, .001 등) 자기 이름과 위쪽 이름을 차례로 맞춰 본다
+-- 가져오기가 이름을 조금 바꾸는 일이 있어(끝에 _Node, .001, _mesh 등) 자기 이름과 위쪽 이름을 차례로 맞춰 본다
 local function keyOf(p: Instance): string?
 	local at: Instance? = p
 	for _ = 1, 4 do
 		if not at or at == workspace or at == game then
 			return nil
 		end
-		local n = string.gsub(string.gsub(at.Name, "_Node$", ""), "%.%d+$", "")
+		local n = string.gsub(string.gsub(string.gsub(at.Name, "_Node$", ""), "%.%d+$", ""), "_mesh$", "")
 		if Models[n] then
 			return n
 		end
@@ -61,6 +61,13 @@ local function dress(p: MeshPart, mat: string, say: (string) -> ())
 		(p :: any).DoubleSided = m.double == true
 	end)
 	local sa = p:FindFirstChildOfClass("SurfaceAppearance")
+	-- 색 그림만 있는 재질은 TextureID로 들어온다. 잎과 머리카락이 뚫려 보이려면 SurfaceAppearance여야 한다
+	if not sa and not m.flat and p.TextureID ~= "" then
+		sa = Instance.new("SurfaceAppearance");
+		(sa :: any).ColorMap = p.TextureID
+		p.TextureID = "";
+		(sa :: any).Parent = p
+	end
 	if m.flat then
 		if sa then
 			sa:Destroy()
@@ -219,7 +226,7 @@ local function rigged(file: string, parts, say)
 		end
 	end
 	for _, d in top:GetDescendants() do
-		if d:IsA("Animator") or d:IsA("AnimationController") or d:IsA("Humanoid") then
+		if d:IsA("Animator") or d:IsA("AnimationController") or d:IsA("Humanoid") or d:IsA("PackageLink") or (d:IsA("Folder") and d.Name == "InitialPoses") then
 			d:Destroy()
 		end
 	end

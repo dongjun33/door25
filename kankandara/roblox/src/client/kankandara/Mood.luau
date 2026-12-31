@@ -9,11 +9,13 @@ Mood.TUNE = {
 	sun = 1.55, -- 달빛·햇빛의 세기
 	fog = 1.0, -- 안개의 짙기
 	exposure = 0, -- 전체 밝기(EV). 설정의 "밝기"가 여기에 더해진다
-	flash = 3.4, -- 손전등
-	point = 1.6, -- 등불
+	flash = 2.4, -- 손전등
+	point = 0.4, -- 등불
 }
 local MOOD = {
-	night1 = { sky = { 0.095, 0.14, 0.225 }, gnd = { 0.030, 0.041, 0.060 }, sun = { 0.85, 1.12, 1.62 }, sd = { -0.42, 0.74, -0.52 }, fog = { 0.020, 0.034, 0.060 }, fogs = { 0.085, 0.125, 0.19 }, fd = 0.0185, top = { 0.012, 0.024, 0.055 }, hor = { 0.040, 0.066, 0.115 }, moon = true, cl = 0.5, exp = 1.95, tint = { 0.94, 1.0, 1.10 }, sat = 0.92, con = 1.06, bloom = 0.55, vig = 0.55 },
+	night1 = { sky = { 0.095, 0.14, 0.225 }, gnd = { 0.030, 0.041, 0.060 }, sun = { 0.85, 1.12, 1.62 }, sd = { -0.42, 0.74, -0.52 }, fog = { 0.020, 0.034, 0.060 }, fogs = { 0.085, 0.125, 0.19 }, fd = 0.0185, top = { 0.012, 0.024, 0.055 }, hor = { 0.040, 0.066, 0.115 }, moon = true, cl = 0.5, exp = 1.95, tint = { 0.94, 1.0, 1.10 }, sat = 0.92, con = 1.06, bloom = 0.55, vig = 0.55,
+		-- Studio에서 웹판 화면과 나란히 놓고 맞춘 값. 이 칸이 있는 장면은 아래 식 대신 이 값을 쓴다
+		rb = { sun = 18, out = { 105, 128, 140 }, amb = { 90, 108, 125 }, den = 0.42, haze = 2.4, air = { 165, 160, 150 }, decay = { 130, 120, 105 }, ev = 0.6 } },
 	day = { sky = { 0.98, 0.95, 0.72 }, gnd = { 0.34, 0.29, 0.17 }, sun = { 4.4, 3.7, 2.05 }, sd = { 0.55, 0.62, 0.42 }, fog = { 0.62, 0.54, 0.32 }, fogs = { 1.15, 0.88, 0.45 }, fd = 0.0095, top = { 0.40, 0.46, 0.40 }, hor = { 1.0, 0.86, 0.52 }, cl = 0.7, exp = 0.84, tint = { 1.05, 1.0, 0.82 }, sat = 0.80, con = 0.97, bloom = 0.45, vig = 0.42 },
 	house = { sky = { 0.20, 0.16, 0.095 }, gnd = { 0.10, 0.070, 0.035 }, sun = { 0, 0, 0 }, fog = { 0.2, 0.16, 0.09 }, fd = 0, top = { 0.4, 0.4, 0.3 }, hor = { 0.9, 0.7, 0.4 }, cl = 0, exp = 1.12, tint = { 1.07, 1.0, 0.85 }, sat = 0.84, con = 1.0, bloom = 0.30, vig = 0.5, ind = true },
 	housegrey = { sky = { 0.24, 0.27, 0.32 }, gnd = { 0.10, 0.10, 0.10 }, sun = { 0, 0, 0 }, fog = { 0.2, 0.2, 0.2 }, fd = 0, top = { 0.4, 0.4, 0.4 }, hor = { 0.7, 0.7, 0.7 }, cl = 0, exp = 0.92, tint = { 0.93, 1.0, 1.10 }, sat = 0.34, con = 1.02, bloom = 0.32, vig = 0.55, ind = true },
@@ -100,6 +102,13 @@ function Mood.set(name: string)
 	at.Color = color(m.fog, m.exp * 2.4)
 	at.Decay = color(m.fogs or m.fog, m.exp * 1.2)
 	at.Glare, at.Haze = 0, if m.fd > 0 then 2 else 0
+	local rb = m.rb
+	if rb then
+		Lighting.Brightness = rb.sun
+		Lighting.OutdoorAmbient, Lighting.Ambient = Color3.fromRGB(table.unpack(rb.out)), Color3.fromRGB(table.unpack(rb.amb))
+		at.Density, at.Haze = rb.den * T.fog, rb.haze
+		at.Color, at.Decay = Color3.fromRGB(table.unpack(rb.air)), Color3.fromRGB(table.unpack(rb.decay))
+	end
 	local cc = effect("ColorCorrectionEffect", Lighting)
 	cc.TintColor = Color3.new(math.min(1, m.tint[1] / 1.1), math.min(1, m.tint[2] / 1.1), math.min(1, m.tint[3] / 1.1))
 	cc.Saturation, cc.Contrast, cc.Brightness = m.sat - 1, m.con - 1, 0
@@ -113,7 +122,8 @@ end
 -- 설정의 밝기(0.7~1.8)
 function Mood.light(k: number)
 	Mood.bright = k
-	Lighting.ExposureCompensation = Mood.TUNE.exposure + math.log(k, 2)
+	local rb = Mood.now and MOOD[Mood.now].rb
+	Lighting.ExposureCompensation = Mood.TUNE.exposure + (if rb then rb.ev else 0) + math.log(k, 2)
 end
 -- 화면 전체의 느낌: 흐림, 붉음, 차가움
 function Mood.screen(blur: number, red: number, cold: number)

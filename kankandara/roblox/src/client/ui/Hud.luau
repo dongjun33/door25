@@ -18,14 +18,14 @@ function Hud.new(set, story)
 	-- 어두운 가장자리
 	self.vig = {}
 	for i, q in { { C(1, 0.32), C(0, 0), 90 }, { C(1, 0.32), C(0, 0.68), -90 }, { C(0.22, 1), C(0, 0), 0 }, { C(0.22, 1), C(0.78, 0), 180 } } do
-		self.vig[i] = new("Frame", { Size = q[1], Position = q[2], BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5, Parent = r }, {
+		self.vig[i] = U.wide(new("Frame", { Size = q[1], Position = q[2], BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.5, Parent = r }, {
 			new("UIGradient", { Rotation = q[3], Transparency = NumberSequence.new(0, 1) }),
-		})
+		}))
 	end
 	-- 1인칭 표시점
 	self.cross = new("Frame", { AnchorPoint = Vector2.one * 0.5, Position = C(0.5, 0.5), Size = UDim2.fromOffset(5, 5), BackgroundColor3 = U.bone, Parent = r }, { U.round() })
 	-- 목표
-	self.goalE = new("Frame", { Position = UDim2.new(0, 26, 0, 62), Size = UDim2.new(0.6, 0, 0, 30), Parent = r })
+	self.goalE = new("Frame", { Position = UDim2.new(0, 26, 0, U.top(self.scale.k)), Size = UDim2.new(0.6, 0, 0, 30), Parent = r })
 	self.goalBar = new("Frame", { Size = UDim2.fromOffset(2, 26), BackgroundColor3 = U.red, Parent = self.goalE })
 	self.goalT = new("TextLabel", { Position = UDim2.fromOffset(14, 0), Size = UDim2.new(1, -14, 1, 0), TextXAlignment = Enum.TextXAlignment.Left, RichText = true, TextTransparency = 1, Parent = self.goalE }, { U.shadow() })
 	self.hintE = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 0), Position = C(0.5, 0.22), Size = UDim2.new(0.86, 0, 0, 70), TextTransparency = 1, Parent = r }, { U.shadow(), new("UISizeConstraint", { MaxSize = Vector2.new(560, 90) }) })
@@ -60,7 +60,7 @@ function Hud.new(set, story)
 	self.bell = new("TextLabel", { Text = "방울", TextSize = 15, TextColor3 = Color3.fromRGB(240, 217, 180), AnchorPoint = Vector2.one * 0.5, Size = UDim2.fromOffset(52, 52), BackgroundTransparency = 0.7, Visible = false, Parent = r }, { U.round(), U.line(Color3.fromRGB(240, 217, 180), 0.4) })
 	-- 덮는 것들
 	self.over = new("Frame", { Size = C(1, 1), ZIndex = 4, Parent = r })
-	self.black = new("Frame", { Size = C(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), ZIndex = 3, Parent = r })
+	self.black = U.wide(new("Frame", { Size = C(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), ZIndex = 3, Parent = r }))
 	self.card = new("Frame", { Size = C(1, 1), Visible = false, ZIndex = 7, Parent = r })
 	self.cardT = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 1), Position = C(0.5, 0.52), Size = UDim2.new(1, 0, 0, 120), FontFace = U.title, TextSize = 76, Parent = self.card }, { U.shadow(2) })
 	self.cardS = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 0), Position = C(0.5, 0.54), Size = UDim2.new(1, 0, 0, 40), TextColor3 = U.dim, TextSize = 20, Parent = self.card }, { U.shadow() })

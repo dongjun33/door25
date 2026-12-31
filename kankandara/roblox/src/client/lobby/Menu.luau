@@ -9,7 +9,7 @@ local Menu = {}
 Menu.__index = Menu
 function Menu.new(set, panels, sound)
 	local self = setmetatable({ S = set, panels = panels, sound = sound, ep = Episodes.list[1], page = "warn", room = nil, fold = false }, Menu)
-	self.gui, self.root = U.screen("Lobby", 20)
+	self.gui, self.root, self.scale = U.screen("Lobby", 20)
 	self.box = new("Frame", { Size = UDim2.fromScale(1, 1), Parent = self.root })
 	self.msg = new("TextLabel", { AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 64), Size = UDim2.new(0.8, 0, 0, 60), Visible = false, ZIndex = 5, Parent = self.root }, { U.shadow(2) })
 	return self
@@ -65,19 +65,25 @@ function Menu:draw()
 	end
 	self.panels:close()
 	if self.fold then
-		U.button("메뉴", { Position = UDim2.new(0, 24, 0, 64), Size = UDim2.fromOffset(110, 46), Parent = self.box }, function()
+		U.button("메뉴", { Position = UDim2.new(0, 24, 0, U.top(self.scale.k)), Size = UDim2.fromOffset(110, 46), Parent = self.box }, function()
 			self.fold = false
 			self:draw()
 		end)
 		return
 	end
-	local shade = new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.fromRGB(4, 6, 9), BackgroundTransparency = 0.15, Parent = self.box }, {
+	local shade = new("Frame", { Size = UDim2.fromScale(1, 1), Parent = self.box })
+	U.wide(new("Frame", { Size = UDim2.fromScale(1, 1), ZIndex = 0, BackgroundColor3 = Color3.fromRGB(4, 6, 9), BackgroundTransparency = 0.15, Parent = shade }, {
 		new("UIGradient", { Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.45, 0.35), NumberSequenceKeypoint.new(1, 1) }) }),
-	})
+	}))
+	-- 휴대폰이나 작은 창처럼 낮은 화면에서는 제목을 왼쪽에 따로 두어 단추가 한눈에 보이게 한다
+	local top = U.top(self.scale.k)
+	self.low = workspace.CurrentCamera.ViewportSize.Y / self.scale.k < 780
+	local list = U.list(10, nil, Enum.HorizontalAlignment.Left)
+	list.VerticalAlignment = Enum.VerticalAlignment.Top -- 가운데로 두면 화면보다 길 때 위가 잘린다
 	local col = new("ScrollingFrame", {
-		Position = UDim2.new(0, 48, 0, 56), Size = UDim2.new(1, -60, 1, -72), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
-		ScrollBarThickness = 0, ScrollingDirection = Enum.ScrollingDirection.Y, Parent = shade,
-	}, { U.list(10, nil, Enum.HorizontalAlignment.Left), new("UISizeConstraint", { MaxSize = Vector2.new(420, 4000) }) })
+		Position = UDim2.new(0, 48, 0, top), Size = UDim2.new(1, -60, 1, -top - 10), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+		ScrollBarThickness = 0, ScrollBarImageTransparency = 1, ScrollingDirection = Enum.ScrollingDirection.Y, Parent = shade,
+	}, { list, new("UISizeConstraint", { MaxSize = Vector2.new(420, 4000) }) })
 	self.col, self.n = col, 0
 	if self.page == "room" and self.room then
 		self:drawRoom()
@@ -101,7 +107,7 @@ function Menu:label(t: string, size: number, props)
 end
 function Menu:btn(t: string, f, main: boolean?)
 	self.n += 1
-	local b = U.button(t, { LayoutOrder = self.n, Size = UDim2.new(0, 300, 0, 50), Parent = self.col }, f)
+	local b = U.button(t, { LayoutOrder = self.n, Size = UDim2.new(0, 300, 0, if self.low then 44 else 50), Parent = self.col }, f)
 	if main then
 		b.BackgroundColor3, b.BackgroundTransparency = Color3.fromRGB(120, 30, 18), 0.2
 	end
@@ -126,7 +132,11 @@ function Menu:drawMain()
 	local img = A.image("title")
 	if img and e.id == "kankandara" then
 		self.n += 1
-		new("ImageLabel", { Image = img, Size = UDim2.fromOffset(92, 260), ScaleType = Enum.ScaleType.Fit, LayoutOrder = self.n, Parent = self.col })
+		new("ImageLabel", { Image = img, Size = UDim2.fromOffset(92, 260), Position = UDim2.new(0, 40, 0, U.top(self.scale.k) + 20), ScaleType = Enum.ScaleType.Fit, LayoutOrder = self.n, Parent = if self.low then self.col.Parent else self.col })
+		if self.low then
+			self.col.Position += UDim2.fromOffset(108, 0)
+			self.col.Size -= UDim2.fromOffset(108, 0)
+		end
 	else
 		self:label(e.title, 58, { FontFace = U.title })
 	end

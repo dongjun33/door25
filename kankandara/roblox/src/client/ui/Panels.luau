@@ -26,7 +26,8 @@ end
 function Panels:sheet(title: string, black: boolean?, width: number?)
 	self:clear()
 	self.gui.Enabled = true
-	local shade = new("TextButton", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = if black then Color3.new(0, 0, 0) else Color3.fromRGB(4, 6, 9), BackgroundTransparency = if black then 0 else 0.22, Parent = self.root })
+	local shade = new("TextButton", { Size = UDim2.fromScale(1, 1), Parent = self.root })
+	U.wide(new("Frame", { Size = UDim2.fromScale(1, 1), ZIndex = 0, BackgroundColor3 = if black then Color3.new(0, 0, 0) else Color3.fromRGB(4, 6, 9), BackgroundTransparency = if black then 0 else 0.22, Parent = shade }))
 	local s = new("ScrollingFrame", {
 		AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Size = UDim2.new(0.92, 0, 0.94, 0), CanvasSize = UDim2.new(),
 		AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 4, ScrollBarImageColor3 = U.dim, ScrollingDirection = Enum.ScrollingDirection.Y, Parent = shade,

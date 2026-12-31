@@ -22,7 +22,7 @@ local coarse = UIS.TouchEnabled and not UIS.MouseEnabled
 
 -- 깜깜한 덮개: 읽어 오는 동안과 서버를 옮기는 동안
 local cover, coverRoot = U.screen("Cover", 50)
-local black = U.new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0, Active = true, Parent = coverRoot })
+local black = U.wide(U.new("Frame", { Size = UDim2.fromScale(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0, Active = true, Parent = coverRoot }))
 local coverT = U.new("TextLabel", { Size = UDim2.fromScale(1, 1), TextSize = 20, TextColor3 = U.dim, Text = "불러오는 중", Parent = black })
 local function hide(t: string?)
 	cover.Enabled = t ~= nil
