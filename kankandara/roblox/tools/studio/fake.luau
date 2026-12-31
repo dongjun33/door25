@@ -287,7 +287,9 @@ method("TweenService", "Create", function(_, o, info, goal)
 				for i = 1, n do
 					later(info.Time * i / n, F.side, function()
 						if s["tw" .. k] == id then
-							o[k] = if type(from) == "number" then from + (v - from) * i / n else (from :: any):Lerp(v, i / n)
+							pcall(function() -- 지워진 것에 남은 움직임은 진짜에서도 아무 일도 없다
+								o[k] = if type(from) == "number" then from + (v - from) * i / n else (from :: any):Lerp(v, i / n)
+							end)
 						end
 					end)
 				end

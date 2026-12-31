@@ -32,6 +32,21 @@ do
 	print(I.fonts())
 	I.fonts(false)
 end
+if E.ALL then -- 아직 막아 둔 할머니 집, 둘째 밤, 엔딩까지
+	for _, side in { "server", "client" } do
+		mod(game:GetService("ReplicatedStorage").Shared.Config, side).playUntil = "all"
+	end
+end
+-- 시험용으로 서버의 정답(막대 방향)을 엿본다. 실제 화면에는 가지 않는 값이다
+local sim
+do
+	local Sim = mod(game:GetService("ServerScriptService").Server.kankandara.Sim, "server")
+	local make = Sim.new
+	Sim.new = function(o)
+		sim = make(o)
+		return sim
+	end
+end
 -- 2. 서버와 클라이언트를 켠다
 local shots, n = {}, 0
 F.spawn("server", function()
@@ -235,7 +250,7 @@ local seen, bot, press2 = {}, nil, {}
 wait(5, function() return g ~= nil end)
 assert(g, "한 판이 시작되지 않았다")
 -- 자동 플레이어는 길찾기 격자가 필요하다(화면 쪽 World에는 없다)
-bot = Bot.new(World.new(Map, g.D.house, g.D.rules), g.D, g.me, plan, nil)
+bot = Bot.new(World.new(Map, g.D.house, g.D.rules), g.D, g.me, plan, sim.layout)
 g.auto = function(self, dt, p, In)
 	local s, b = self.s, self.b
 	local o = bot:think(s, b, dt)
@@ -280,8 +295,9 @@ local function once(k, on)
 		shot(k)
 	end
 end
+local phAt = 0
 local t0, clk, frames, worst = F.now, os.clock(), 0, 0
-while F.now - t0 < 900 do
+while F.now - t0 < 1500 do
 	local c0 = os.clock()
 	F.step(1 / fps)
 	worst = math.max(worst, os.clock() - c0)
@@ -294,7 +310,7 @@ while F.now - t0 < 900 do
 	local ph = s.ph .. "/" .. tostring(s.sub) .. (if cut then "/" .. cut.id else "")
 	if ph ~= lastPh then
 		print(string.format("  %.1f초 %s  (%.0f, %.0f) 진짜 %.0f초", F.now - t0, ph, g.b.x, g.b.z, os.clock() - real))
-		lastPh = ph
+		lastPh, phAt = ph, F.now
 	end
 	local m = g.sm.m
 	once("10_intro", cut and cut.id == "intro" and cut.t > 2)
@@ -316,6 +332,13 @@ while F.now - t0 < 900 do
 	once("20_cling", s.ph == "chase1" and m and m.st == "cling")
 	once("21_rescue", cut and cut.id == "rescue" and cut.t > 2.5)
 	once("22_rescue2", cut and cut.id == "rescue" and cut.n >= 4)
+	if E.ALL and cut == nil and not marks["5" .. ph] and F.now - t0 > 170 and g.fade < 0.1 and F.now - phAt > 3 then
+		marks["5" .. ph] = true
+		shot(string.gsub("5" .. string.format("%04d", F.now - t0) .. "_" .. ph, "/", "-"))
+	elseif E.ALL and cut and cut.t > 4 and not marks["6" .. cut.id .. cut.n] and F.now - t0 > 170 then
+		marks["6" .. cut.id .. cut.n] = true
+		shot("6" .. string.format("%04d", F.now - t0) .. "_" .. cut.id .. cut.n)
+	end
 	once("23_end", g.over and g.fade < 0.02)
 	once("24_end2", g.over and g.ui.card.Visible and g.ui.cardT.TextTransparency < 0.1)
 end

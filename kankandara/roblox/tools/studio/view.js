@@ -1,6 +1,6 @@
 // play.luau가 뽑은 장면(JSON)을 우리 GLB로 다시 그려 본다. 로블록스의 조명이 아니라 자리와 모양을 보려는 것이다.
 import * as T from 'three'; import { GLTFLoader } from '/kankandara/lib/GLTFLoader.js';
-const L = new GLTFLoader(), files = ['kankandara', 'susumu', 'hiroshi', 'yutaka', 'man1', 'man2', 'forest', 'props', 'stage', 'ground'];
+const L = new GLTFLoader(), files = ['kankandara', 'susumu', 'hiroshi', 'yutaka', 'man1', 'man2', 'forest', 'props', 'stage', 'ground', 'house', 'class', 'kk_tail', 'fumi', 'mother'];
 const r = new T.WebGLRenderer({ canvas: document.querySelector('#c'), antialias: true, preserveDrawingBuffer: true }); r.toneMapping = T.ACESFilmicToneMapping;
 const st = {}, sk = {}, night = { a: 1 };
 const M4 = a => new T.Matrix4().set(a[3], a[4], a[5], a[0], a[6], a[7], a[8], a[1], a[9], a[10], a[11], a[2], 0, 0, 0, 1);
