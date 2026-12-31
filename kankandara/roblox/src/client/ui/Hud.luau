@@ -45,6 +45,10 @@ function Hud.new(set, story)
 	self.bl.Position, self.bp.Position = UDim2.new(1, -30, 1, -34), UDim2.new(1, -122, 1, -30)
 	self.bm = new("TextButton", { Text = "메뉴", TextSize = 15, TextTransparency = 0.3, AnchorPoint = Vector2.new(1, 0), Position = UDim2.new(1, -14, 0, 52), Size = UDim2.fromOffset(84, 40), Parent = r }, { U.shadow() })
 	self.skipE = new("TextButton", { Text = "건너뛰기", TextSize = 17, TextColor3 = U.dim, AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, -26, 1, -24), Size = UDim2.fromOffset(210, 44), TextXAlignment = Enum.TextXAlignment.Right, Visible = false, ZIndex = 6, Parent = r }, { U.shadow() })
+	self.soft = {}
+	for i, t in { self.sub, self.goalT, self.hintE } do
+		self.soft[i] = { t = t, s = t:FindFirstChildOfClass("UIStroke"), a = 0.35 }
+	end
 	-- 터치 조이스틱
 	self.stickE = new("Frame", { AnchorPoint = Vector2.one * 0.5, Size = UDim2.fromOffset(118, 118), BackgroundColor3 = U.bone, BackgroundTransparency = 0.95, Visible = false, Parent = r }, { U.round(), U.line(nil, 0.7) })
 	self.nub = new("Frame", { AnchorPoint = Vector2.one * 0.5, Position = C(0.5, 0.5), Size = UDim2.fromOffset(46, 46), BackgroundColor3 = U.bone, BackgroundTransparency = 0.72, Parent = self.stickE }, { U.round(), U.line(nil, 0.4) })
@@ -320,13 +324,18 @@ function Hud:time(v: number?)
 end
 -- 그림이 화면을 덮는 동안 자막 테두리를 더 진하게
 function Hud:heavy()
+	-- UIStroke는 글자와 따로 남으므로 글자가 옅어지는 만큼 테두리도 옅게 한다
+	for _, q in self.soft do
+		q.s.Transparency = 1 - (1 - q.a) * (1 - q.t.TextTransparency)
+	end
 	local on = (self.inkN or 0) > 0 or (self.pm or 0) > 0 or (self.noteE ~= nil and self.noteE.Visible)
-	self.subS.Transparency, self.subS.Thickness = if on then 0 else 0.35, if on then 2.6 else 2
+	self.soft[1].a, self.subS.Thickness = if on then 0 else 0.35, if on then 2.6 else 2
 end
 function Hud:seen()
 	local e = new("TextLabel", { Text = self.st.notices.seen, FontFace = U.title, TextSize = 46, TextColor3 = Color3.fromRGB(220, 235, 242), Size = C(1, 1), BackgroundColor3 = Color3.fromRGB(120, 160, 190), BackgroundTransparency = 0.85, ZIndex = 8, Parent = self.root }, { U.shadow(2) })
 	task.delay(3.6, function()
 		fade(e, 1.5, { TextTransparency = 1, BackgroundTransparency = 1 })
+		fade(e:FindFirstChildOfClass("UIStroke"), 1.5, { Transparency = 1 })
 		task.wait(1.6)
 		e:Destroy()
 	end)

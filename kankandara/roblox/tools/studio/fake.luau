@@ -4,7 +4,7 @@ local roblox = require("@lune/roblox")
 local fs = require("@lune/fs")
 local luau = require("@lune/luau")
 local V3, CF, Enum = roblox.Vector3, roblox.CFrame, roblox.Enum
-local F = { now = 0, side = "server", logs = {}, errors = {}, kinds = {}, drop = 0, lag = 0.04, big = 0, sent = 0, snaps = 0 }
+local F = { touch = false, now = 0, side = "server", logs = {}, errors = {}, kinds = {}, drop = 0, lag = 0.04, big = 0, sent = 0, snaps = 0 }
 local R = { seed = 1 }
 local function rnd()
 	R.seed = (R.seed * 16807) % 2147483647
@@ -497,7 +497,7 @@ F.loaded = loaded
 function F.open(file)
 	F.game = roblox.deserializePlace(fs.readFile(file))
 	-- 저장되지 않아 기본값이 없는 것들
-	for class, l in { UserInputService = { TouchEnabled = false, MouseEnabled = true, MouseBehavior = Enum.MouseBehavior.Default, MouseIconEnabled = true }, GuiService = { TouchControlsEnabled = true } } do
+	for class, l in { UserInputService = { TouchEnabled = F.touch, MouseEnabled = not F.touch, MouseBehavior = Enum.MouseBehavior.Default, MouseIconEnabled = true }, GuiService = { TouchControlsEnabled = true } } do
 		for k, v in l do
 			F.game:GetService(class)[k] = v
 		end

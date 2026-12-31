@@ -6,7 +6,8 @@ local fs = require("@lune/fs")
 local F = require("./fake")
 local imported = require("./imported")
 local file, out, plan, fps = process.args[1], process.args[2], process.args[3] or "A", tonumber(process.args[4] or "30")
-local real = os.clock()
+local real, E = os.clock(), process.env
+F.touch, F.drop, F.lag = E.TOUCH ~= nil, tonumber(E.DROP or "0"), tonumber(E.LAG or "0.04")
 local game = F.open(file)
 local data = game:GetService("ReplicatedStorage").Shared.kankandara.data
 local function mod(i, side)
@@ -179,9 +180,6 @@ local function press(text)
 	error("단추가 없다: " .. text)
 end
 wait(1)
-if process.env.TOUCH then
-	game:GetService("UserInputService").TouchEnabled = true
-end
 if process.env.VIEW then
 	local a = string.split(process.env.VIEW, "x")
 	cam.ViewportSize = require("@lune/roblox").Vector2.new(tonumber(a[1]), tonumber(a[2]))
@@ -263,6 +261,19 @@ g.auto = function(self, dt, p, In)
 	return true
 end
 local marks, last, lastPh, stuck = {}, F.now, "", 0
+-- 괴물 앞이나 옆에 카메라를 잠깐 옮겨 찍는다
+local function face(k, on, d, a, up)
+	if not on or marks[k] or not g.sm.m or not g.kk.r.shown then
+		return
+	end
+	local LA = require("@lune/roblox").CFrame.lookAt
+	local q, was = g.kk:at("Head"), cam.CFrame -- 머리에서 나를 보는 쪽이 앞이다
+	local fx, fz = M.fwd(math.atan2(-(g.b.x - q.X), -(g.b.z - q.Z)) + a)
+	cam.CFrame = LA(Units.v(q.X + fx * d, q.Y + up, q.Z + fz * d), Units.v(q.X, q.Y - 0.4, q.Z))
+	marks[k] = true
+	shot(k)
+	cam.CFrame = was
+end
 local function once(k, on)
 	if on and not marks[k] then
 		marks[k] = true
@@ -288,12 +299,18 @@ while F.now - t0 < 900 do
 	local m = g.sm.m
 	once("10_intro", cut and cut.id == "intro" and cut.t > 2)
 	once("11_intro_face", cut and cut.id == "intro" and cut.n >= 5)
-	once("12_trail", s.ph == "trail" and not cut and g.b.z < 120)
+	once("12_trail", s.ph == "trail" and not cut and g.b.z < 100)
 	once("13_fence", s.ph == "fence" and g.b.z < 26)
 	once("14_climb", s.P[g.me].ck > 0.45)
 	once("15_approach", s.ph == "approach" and g.b.z < -20)
 	once("16_box", cut and cut.id == "box" and cut.t > 3)
 	once("17_peek", s.ph == "peek" and g.pz > 0.8)
+	face("40_peek", s.ph == "peek", 1.6, 0.35, 0.1)
+	face("41_chase", s.ph == "chase1" and m and m.st ~= "cling" and g.near < 14, 2.6, 0.5, 0.2)
+	face("42_chase_side", marks["41_chase"] and s.ph == "chase1" and m and m.st ~= "cling" and g.near < 9, 3, 1.7, 0.6)
+	face("43_cling", m and m.st == "cling", 2.2, 0.5, 0.1)
+	face("44_cling_back", m and m.st == "cling", 3, 2.6, 0.8)
+	face("45_jump", s.ph == "chase1" and m and (m.y or 0) > 1.5, 2.6, 1, -0.3)
 	once("18_chase", s.ph == "chase1" and m and g.near < 12)
 	once("19_snag", s.sn > 0 and g.held > 0)
 	once("20_cling", s.ph == "chase1" and m and m.st == "cling")

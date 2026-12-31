@@ -1586,7 +1586,7 @@ function Game:hud(dt: number, Sm)
 	end
 	if cut then
 		self.skipT -= dt
-		ui.skipE.Visible = self.skipT <= 0 and cut.id ~= "box"
+		ui.skipE.Visible = self.skipT <= 0 and cut.id ~= "box" and not self.over
 		local humans = 0
 		for _, q in s.P do
 			humans += if q.human then 1 else 0
