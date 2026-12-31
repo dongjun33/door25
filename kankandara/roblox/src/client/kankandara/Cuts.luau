@@ -15,10 +15,7 @@ function Cuts:y(x: number, z: number): number
 	return self.g:gy(x, z)
 end
 function Cuts:put(k, x: number, z: number, yaw: number, st: string?, o)
-	local h = self.g.ch[k]
-	if not h then
-		return
-	end
+	local h = self.g:person(k) -- 엄마와 할머니는 여기서 처음 만들어진다
 	local a = { h = h, x = x, z = z, yaw = yaw, st = st or "free", vz = 0 } :: any
 	for q, v in o or {} do
 		a[q] = v
@@ -259,7 +256,7 @@ CUT.rescue = {
 		end
 	end,
 }
--- ── 여기부터는 이튿날과 둘째 밤, 엔딩. 옮겨 두기만 했고 아직 로블록스에서 다듬지 않았다 ──
+-- ── 여기부터는 이튿날과 둘째 밤, 엔딩 ──
 CUT.home = {
 	set = function(self, g)
 		local x = tx(g, 150)

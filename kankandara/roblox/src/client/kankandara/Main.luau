@@ -10,6 +10,7 @@ local Input = require("../lib/Input")
 local Hud = require("../ui/Hud")
 local Panels = require("../ui/Panels")
 local Audio = require("./Audio")
+local Avatar = require("./Avatar")
 local Forest = require("./Forest")
 local Game = require("./Game")
 local Mood = require("./Mood")
@@ -41,6 +42,7 @@ function Main.new(set, q)
 		self:result(e)
 	end
 	self:wire()
+	self:meet({ game:GetService("Players").LocalPlayer })
 	if next(A.missing) then
 		local n = 0
 		for _ in A.missing do
@@ -49,6 +51,14 @@ function Main.new(set, q)
 		warn("[Assets] 찾지 못한 모델 " .. n .. "개. INSTALL.md의 검사 단계를 다시 해 주세요.")
 	end
 	return self
+end
+-- 함께할 사람들의 아바타를 미리 받아 둔다
+function Main:meet(list: { Player })
+	if Config.body == "avatar" then
+		for _, p in list do
+			Avatar.load(p.UserId)
+		end
+	end
 end
 function Main:wire()
 	local g, h, ui = self.g, self.input.h, self.ui

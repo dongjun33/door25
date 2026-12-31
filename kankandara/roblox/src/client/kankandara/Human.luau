@@ -37,6 +37,13 @@ end
 function Human:show(on: boolean, parent)
 	self.r:show(on, parent)
 end
+function Human:destroy()
+	self.gone = true
+	self.r:show(false)
+	for _, m in self.r.models do
+		m:Destroy()
+	end
+end
 function Human:at(n: string): Vector3
 	return self.r:at(n)
 end

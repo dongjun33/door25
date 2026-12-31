@@ -131,6 +131,17 @@ function A.image(name: string): string?
 	return if d and (d:IsA("Decal") or d:IsA("Texture")) and d.Texture ~= "" then d.Texture else nil
 end
 
+-- 미리 받아 둘 것들의 목록
+function A.all(files: { string }): { Instance }
+	local l, dir = {}, folder("models")
+	for _, f in files do
+		table.insert(l, dir and dir:FindFirstChild(f))
+	end
+	table.insert(l, folder("images"))
+	table.insert(l, folder("sounds"))
+	return l
+end
+
 -- 물건을 묶는 마디. 자리는 미터이고 부모를 따라 움직인다
 local Node = {}
 Node.__index = Node

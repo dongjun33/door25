@@ -1,10 +1,10 @@
 --!strict
 -- 설정값은 전부 여기에 모은다. 고칠 때는 이 파일만 보면 된다.
 local Config = {
-	-- 게임 안의 몸. "model": 우리 모델(스스무, 히로시, 유타카), "avatar": 사람은 자기 로블록스 아바타
-	body = "model",
+	-- 게임 안의 몸. "model": 우리 모델(스스무, 히로시, 유타카), "avatar": 사람은 자기 로블록스 아바타, AI는 우리 모델
+	body = "avatar",
 	-- 어디까지 할 수 있는가. "night1": 첫째 밤이 끝나면 로비로, "all": 엔딩까지(할머니 집·둘째 밤을 완성한 뒤에)
-	playUntil = "night1",
+	playUntil = "all",
 	partyMax = 3,
 	-- 헷갈리는 글자(0 O 1 I L 등)를 뺐다. 웹판과 같다
 	codeLetters = "ACDEFHJKMNPRTWXY3479",

@@ -233,11 +233,28 @@ local function board(parent, cf: CFrame, size: Vector3)
 	n:hold(t)
 	return n
 end
--- 다른 집의 무늬가 찍힌 판자(무늬 그림은 둘째 밤을 완성할 때 붙인다)
+-- 다른 집의 무늬가 찍힌 판자. 무늬는 상자 옆면에 옅게 남은 것과 같은 다섯 가지다
 function Stage:plank(n: number)
 	local o = A.node(self.root)
 	local sd = if n % 2 == 1 then 1 else -1
-	board(o, CFrame.new(0, 0.44, 0) * S.eul(-0.30, 0.12 * sd, 0.10 * sd), v3(0.74, 0.86, 0.05))
+	local w = board(o, CFrame.new(0, 0.44, 0) * S.eul(-0.30, 0.12 * sd, 0.10 * sd), v3(0.74, 0.86, 0.05))
+	local pic = A.image("brand" .. ({ 1, 3, 4, 2, 5 })[n % 5 + 1])
+	if pic then
+		local p = Instance.new("Part")
+		p.Transparency, p.Anchored, p.CanCollide, p.CanQuery, p.CanTouch, p.CastShadow = 1, true, false, false, false, false
+		p.Size = Vector3.new(0.62, 0.62, 0.01) * K
+		local d = Instance.new("Decal")
+		d.Face, d.Texture = Enum.NormalId.Back, pic
+		d.Parent = p
+		w:hold({
+			put = function(_, at: CFrame)
+				p.CFrame = at * CFrame.new(0, 0.05 * K, 0.026 * K)
+			end,
+			show = function(_, at: Instance?)
+				p.Parent = at
+			end,
+		})
+	end
 	return o
 end
 -- 부서진 상자 조각

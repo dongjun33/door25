@@ -254,7 +254,9 @@ function Hud:drawPaper(known, text: string)
 	local e = new("TextButton", { Size = C(1, 1), BackgroundColor3 = Color3.new(0, 0, 0), BackgroundTransparency = 0.45, Visible = false, Parent = self.over })
 	local p = new("Frame", { AnchorPoint = Vector2.one * 0.5, Position = C(0.5, 0.48), Size = UDim2.fromOffset(400, 500), Rotation = -1.2, BackgroundColor3 = Color3.fromRGB(185, 163, 119), BackgroundTransparency = 0, Parent = e }, {
 		new("UIGradient", { Rotation = 70, Color = ColorSequence.new(Color3.fromRGB(255, 246, 226), Color3.fromRGB(196, 178, 150)) }),
+		new("UIScale", {}),
 	})
+	p.Name = "Paper"
 	new("Frame", { Position = C(0.16, 0.13), Size = C(0.68, 0.67), Parent = p }, { new("UIStroke", { Color = Color3.fromRGB(28, 20, 12), Thickness = 3, Transparency = 0.25 }) })
 	local has, R = {}, Random.new(5)
 	for _, k in known do
@@ -285,6 +287,9 @@ function Hud:showPaper(m: number)
 	if self.paperE then
 		self.paperE.Visible, self.paperE.Active = m > 0, m == 1
 		self.paperE.Close.Visible = m == 1
+		-- 컷신에서는 아래에 자막이 나오니 조금 작게, 위로 올린다
+		local p = self.paperE.Paper
+		p.UIScale.Scale, p.Position = if m == 2 then 0.84 else 1, C(0.5, if m == 2 then 0.42 else 0.48)
 	end
 end
 function Hud:note(on: boolean)

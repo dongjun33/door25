@@ -1,6 +1,7 @@
 --!nonstrict
 -- 한 판의 화면(웹판 src/client/game.js): 서버가 보낸 모습을 그리고, 내 몸을 움직이고, 할 수 있는 일을 보여 준다.
 -- 무엇이 맞는지는 서버가 정한다. 여기서 보내는 것은 내 자리와 "이것을 하겠다"는 말뿐이다.
+local ContentProvider = game:GetService("ContentProvider")
 local Config = require("@game/ReplicatedStorage/Shared/Config")
 local Units = require("@game/ReplicatedStorage/Shared/Units")
 local M = require("@game/ReplicatedStorage/Shared/lib/Math")
@@ -80,16 +81,23 @@ function Game:lightPart(class: string)
 	p.Parent = self.folder
 	return { p = p, l = l }
 end
+-- 자리 i를 맡은 사람의 번호. AI면 nil
+function Game:avatarOf(i: number): number?
+	local id = Config.body == "avatar" and self.ids and self.ids[i]
+	return if id and id ~= 0 then id else nil
+end
 -- 사람은 처음 쓸 때 만든다
 function Game:person(k)
 	local h = self.ch[k]
 	if h then
 		return h
 	end
+	-- 사람이 맡은 자리는 그 사람의 아바타, AI가 맡은 자리는 우리 모델
 	local name = if type(k) == "number" then IDS[k] else k
-	local id = if type(k) == "number" and Config.body == "avatar" then self.ids and self.ids[k] ~= 0 and self.ids[k] else nil
+	local id = if type(k) == "number" then self:avatarOf(k) else nil
 	local scale = if type(k) == "number" then 1.09 else 1
-	h = if id then Avatar.new(id, Rigs[name], scale) else Human.new({ A.rigged(name) }, Rigs[name], scale)
+	h = if id then Avatar.new(id, function() return A.rigged(name) end, Rigs[name], scale) else Human.new({ A.rigged(name) }, Rigs[name], scale)
+	h.uid = id
 	self.ch[k] = h
 	return h
 end
@@ -116,6 +124,11 @@ function Game:begin(ss, ids)
 	self.St.plK, self.St.lidK = nil, 0
 	self.cuts.cur, self.cuts.act, self.cuts.sh = nil, {}, nil
 	for i = 1, 3 do
+		local h = self.ch[i]
+		if h and h.uid ~= self:avatarOf(i) then -- 지난 판과 다른 사람이 앉았다
+			h:destroy()
+			self.ch[i] = nil
+		end
 		self:person(i)
 	end
 	for _, k in { "man1", "man2" } do
@@ -131,7 +144,18 @@ function Game:begin(ss, ids)
 	end
 	self.input:start()
 	self:apply(self.s.ph)
+	self:preload()
 	self.sm = self:sample()
+end
+-- 할머니 집부터 나오는 것들을 미리 받아 둔다. 안 그러면 장면이 바뀐 뒤 몇 초 동안 하얗게 보인다
+function Game:preload()
+	if self.loaded or Config.playUntil == "night1" then
+		return
+	end
+	self.loaded = true
+	task.delay(if NIGHT1[self.s.ph] then 12 else 0, function()
+		ContentProvider:PreloadAsync(A.all({ "house", "fumi", "mother", "kk_tail", "class" }))
+	end)
 end
 function Game:stop()
 	if not self.live then
@@ -181,6 +205,13 @@ function Game:scene(kind: string, mood: string)
 	self.H:show(kind == "house")
 	self.C:show(kind == "class")
 	Mood.set(mood)
+	local room = Mood.MOOD[mood].glow
+	if room then
+		(if kind == "class" then self.C else self.H):glow(room)
+	end
+	for _, q in self.points do -- 방 안의 빛은 벽을 뚫지 않게 한다
+		q.l.Shadows = kind ~= "out" and self.F.q.shadow
+	end
 	self.F.last = nil
 	self.A:scene(kind, mood)
 end
@@ -884,14 +915,15 @@ function Game:lights(dt: number, Sm, cut, act)
 	table.sort(lit, function(a, b)
 		return (if a.mine then 1 else 0) > (if b.mine then 1 else 0)
 	end)
-	local t = self.t
+	local t, rb = self.t, Mood.MOOD[self.moodK].rb
+	local fl = Mood.TUNE.flash * (rb and rb.fl or 1)
 	local flick = 0.97 + 0.03 * sin(t * 31) * sin(t * 7.3) - (if sin(t * 1.7) > 0.995 then 0.4 else 0)
 	for i, q in self.spots do
 		local l = lit[i]
 		q.l.Enabled = l ~= nil
 		if l then
 			q.p.CFrame = CFrame.lookAlong(l.p * K, l.d)
-			q.l.Brightness = Mood.TUNE.flash * l.k * flick
+			q.l.Brightness = fl * l.k * flick
 		end
 	end
 	self.lit = lit
@@ -917,11 +949,8 @@ function Game:lights(dt: number, Sm, cut, act)
 		end
 		l:sync(self.folder)
 	end
-	if self.kind == "house" then
-		local g = if self.moodK == "house" then 1 else 0.35
-		point(v3(3.9, 1.25, -0.2), 6.5, { 2.3 * g, 1.7 * g, 0.85 * g })
-		point(v3(-6.1, 1.2, -0.4), 5, { 1.6 * g, 1.2 * g, 0.6 * g })
-		point(v3(-0.9, 1.5, -6.0), 4, { 1.0 * g, 0.75 * g, 0.38 * g })
+	for _, q in Mood.MOOD[self.moodK].pts or {} do -- 방 안: 창으로 들어오는 빛
+		point(v3(q[1], q[2], q[3]), q[4], q[5])
 	end
 	local b = self.b
 	if Sm.m and self.kk.r.shown then
@@ -1530,7 +1559,7 @@ function Game:gaze(dt: number)
 			hit = n >= 2
 		end
 	end
-	self.gz = max(0, self.gz + (if hit then dt else -dt * R.decay))
+	self.gz = clamp(self.gz + (if hit then dt else -dt * R.decay), 0, R.limit + 0.1) -- 오래 보아도 푸른 화면이 몇 초 뒤에는 풀린다
 	local w = smooth(R.warn * 0.6, R.limit, self.gz) * (if hit then 1 else 0.55)
 	self.cold = damp(self.cold, if self.saw then max(0.10, w) else w, if hit then 9 else 3, dt)
 	self.A.cold = self.cold

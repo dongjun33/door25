@@ -429,26 +429,158 @@
    "seconds": 17.45,
    "channels": 1,
    "source": "assets/snd/truck.mp3"
+  },
+  "amb_day": {
+   "file": "amb_day.wav",
+   "use": "이튿날 낮: 할머니 집 둘레, 교실",
+   "volume": 0.75,
+   "looped": true,
+   "seconds": 16.0,
+   "channels": 2,
+   "source": "assets/snd/amb_day.mp3 + tools/build/later.html"
+  },
+  "amb_dusk": {
+   "file": "amb_dusk.wav",
+   "use": "해 질 녘: 마지막 장면",
+   "volume": 0.4,
+   "looped": true,
+   "seconds": 16.0,
+   "channels": 2,
+   "source": "assets/snd/amb_dusk.mp3 + tools/build/later.html"
+  },
+  "amb_night2": {
+   "file": "amb_night2.wav",
+   "use": "둘째 밤 숲: 벌레 대신 물방울",
+   "volume": 0.8,
+   "looped": true,
+   "seconds": 24.0,
+   "channels": 2,
+   "source": "tools/build/later.html(새로 합성)"
+  },
+  "chase2": {
+   "file": "chase2.wav",
+   "use": "둘째 밤 추격",
+   "volume": 0.62,
+   "looped": true,
+   "seconds": 3.12,
+   "channels": 2,
+   "source": "assets/snd/chase2.mp3 + tools/build/later.html"
+  },
+  "scale": {
+   "file": "scale.wav",
+   "use": "둘째 밤: 땅을 쓸며 다가오는 비늘 소리",
+   "volume": 1,
+   "looped": true,
+   "seconds": 8.0,
+   "channels": 1,
+   "source": "assets/snd/scale.mp3 + tools/build/later.html"
+  },
+  "end_cold": {
+   "file": "end_cold.mp3",
+   "use": "엔딩 음악(C·D)",
+   "volume": 0.75,
+   "looped": true,
+   "seconds": 31.9,
+   "channels": 2,
+   "source": "assets/snd/end_cold.mp3"
+  },
+  "end_warm": {
+   "file": "end_warm.mp3",
+   "use": "엔딩 음악(A·B)",
+   "volume": 0.7,
+   "looped": true,
+   "seconds": 33.41,
+   "channels": 2,
+   "source": "assets/snd/end_warm.mp3"
+  },
+  "door_slide": {
+   "file": "door_slide.wav",
+   "use": "미닫이문",
+   "volume": 0.8,
+   "looped": false,
+   "seconds": 2.43,
+   "channels": 1,
+   "source": "assets/snd/door_slide.mp3 + tools/build/later.html"
+  },
+  "drawer": {
+   "file": "drawer.wav",
+   "use": "서랍, 장롱",
+   "volume": 0.6,
+   "looped": false,
+   "seconds": 2.02,
+   "channels": 1,
+   "source": "assets/snd/drawer.mp3 + tools/build/later.html"
+  },
+  "tatami": {
+   "file": "tatami.wav",
+   "use": "다다미 발소리",
+   "volume": 0.3,
+   "looped": false,
+   "seconds": 0.42,
+   "channels": 1,
+   "rate": [
+    0.88,
+    1.14
+   ],
+   "source": "assets/snd/tatami0.mp3 + tools/build/later.html"
+  },
+  "tick": {
+   "file": "tick.wav",
+   "use": "시계",
+   "volume": 0.8,
+   "looped": false,
+   "seconds": 0.9,
+   "channels": 1,
+   "source": "assets/snd/tick.mp3 + tools/build/later.html"
+  },
+  "ring": {
+   "file": "ring.wav",
+   "use": "전화",
+   "volume": 0.6,
+   "looped": false,
+   "seconds": 3.39,
+   "channels": 1,
+   "source": "assets/snd/ring.mp3 + tools/build/later.html"
+  },
+  "furin": {
+   "file": "furin.wav",
+   "use": "처마 풍경",
+   "volume": 0.6,
+   "looped": false,
+   "seconds": 5.59,
+   "channels": 1,
+   "source": "assets/snd/furin.mp3 + tools/build/later.html"
+  },
+  "clink": {
+   "file": "clink.wav",
+   "use": "주전자, 그릇",
+   "volume": 0.4,
+   "looped": false,
+   "seconds": 1.41,
+   "channels": 1,
+   "source": "assets/snd/clink.mp3 + tools/build/later.html"
+  },
+  "creak": {
+   "file": "creak.wav",
+   "use": "나무 삐걱임",
+   "volume": 0.6,
+   "looped": false,
+   "seconds": 3.84,
+   "channels": 1,
+   "source": "tools/build/later.html(새로 합성)"
+  },
+  "static": {
+   "file": "static.wav",
+   "use": "텔레비전과 라디오의 잡음",
+   "volume": 0.4,
+   "looped": false,
+   "seconds": 8.0,
+   "channels": 1,
+   "source": "tools/build/later.html(새로 합성)"
   }
  },
  "later": {
-  "amb_day": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/amb_day.mp3)",
-  "amb_dusk": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/amb_dusk.mp3)",
-  "amb_night2": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/amb_night2.mp3)",
-  "chase2": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/chase2.mp3)",
-  "scale": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/scale.mp3)",
-  "end_cold": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/end_cold.mp3)",
-  "end_warm": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/end_warm.mp3)",
-  "door_slide": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/door_slide.mp3)",
-  "drawer": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/drawer.mp3)",
-  "tatami0": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/tatami0.mp3)",
-  "tick": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/tick.mp3)",
-  "tock": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/tock.mp3)",
-  "static": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/static.mp3)",
-  "ring": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/ring.mp3)",
-  "furin": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/furin.mp3)",
-  "creak": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/creak.mp3)",
-  "clink": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/clink.mp3)",
-  "latch": "이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/latch.mp3)"
+  "tock": "게임이 쓰지 않아 옮기지 않았다(assets/snd/tock.mp3)",
+  "latch": "게임이 쓰지 않아 옮기지 않았다(assets/snd/latch.mp3)"
  }
 }

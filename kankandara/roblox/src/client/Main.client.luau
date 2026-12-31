@@ -114,6 +114,7 @@ Net.State.OnClientEvent:Connect(function(st)
 		hide("옮기는 중입니다")
 	elseif st.view == "wait" then
 		hide(`함께할 사람을 기다리는 중입니다  {st.n} / {st.m}`)
+		ep:meet(Players:GetPlayers())
 	elseif st.view == "match" then
 		ep:stop()
 		mode = "match"

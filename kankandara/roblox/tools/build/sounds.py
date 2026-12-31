@@ -18,15 +18,16 @@ N = {
  'lid': ('lid', .8, 0, '상자 뚜껑', None, []), 'set': ('set', .9, 0, '막대가 자리에 놓임, 잠금', None, []), 'drop': ('drop', .9, 0, '막대를 떨어뜨림', None, []), 'climb': ('climb', .9, 0, '울타리를 넘을 때', [.95, 1.1], []), 'snag': ('snag', 1, 0, '줄에 걸림', None, []), 'land': ('land', .7, 0, '뛰어내림', None, []), 'cloth': ('cloth', .7, 0, '옷자락, 업고 일으킴', None, []), 'strain': ('strain', .6, 0, '버티는 숨', None, []),
  'pant': ('pant', .42, 0, '숨이 찰 때', None, []), 'heart': ('heart', .9, 0, '괴물이 가까울 때(본인에게만)', None, []), 'paper': ('paper', .5, 0, '종이 부적', None, []), 'click': ('click', .35, 0, '손전등, 단추', None, []), 'ok': ('ok', .35, 0, '단추를 눌렀을 때', None, []), 'truck': ('truck', .8, 0, '아버지의 트럭', None, []),
 }
-LATER = ['amb_day', 'amb_dusk', 'amb_night2', 'chase2', 'scale', 'end_cold', 'end_warm', 'door_slide', 'drawer', 'tatami0', 'tick', 'tock', 'static', 'ring', 'furin', 'creak', 'clink', 'latch']
+SKIP = ['tock', 'latch']  # 게임이 쓰지 않는다
+OLD = {n: v for n, v in json.load(open(O + 'sounds.json', encoding='utf8'))['sounds'].items() if n not in N}  # 이튿날부터 쓰는 소리는 later.html이 만든다. 목록만 그대로 둔다
 for f in os.listdir(O):
     if f.endswith('.ogg'): os.remove(O + f)
-out = {'sounds': {}, 'later': {n: '이튿날부터 쓴다. 2막을 올릴 때 옮긴다(assets/snd/%s.mp3)' % n for n in LATER}}; tot = 0
+out = {'sounds': {}, 'later': {n: '게임이 쓰지 않아 옮기지 않았다(assets/snd/%s.mp3)' % n for n in SKIP}}; tot = 0
 for n, (src, vol, loop, use, rate, rep) in N.items():
     a = ['-af', f'atrim=start={L[src][0]}:end={L[src][1]},asetpts=PTS-STARTPTS'] if loop else ['-af', 'silenceremove=start_periods=1:start_threshold=-55dB:start_silence=0.004']
     if src in LP: a[1] += f',lowpass=f={LP[src]}'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', W + 'out/' + src + '.flac' if src in NEW else A + src + '.mp3', *a, '-ar', '44100', '-c:a', 'libvorbis', '-q:a', '5', '-map_metadata', '-1', O + n + '.ogg'], check=True); d, c = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=channels', '-of', 'csv=p=0', O + n + '.ogg'], capture_output=True, text=True).stdout.split()[::-1]; tot += os.path.getsize(O + n + '.ogg')
     out['sounds'][n] = {'file': n + '.ogg', 'use': use, 'volume': vol, 'looped': bool(loop), 'seconds': round(float(d), 2), 'channels': int(c), **({'rate': rate} if rate else {}), **({'replaces': rep} if rep else {}), 'source': 'tools/snd.py + roblox/tools/build/synth.py' if src in NEW else 'assets/snd/' + src + '.mp3'}
-json.dump(out, open(O + 'sounds.json', 'w'), ensure_ascii=False, indent=1)
+out['sounds'].update(OLD); json.dump(out, open(O + 'sounds.json', 'w'), ensure_ascii=False, indent=1)
 q = lambda s: json.dumps(s, ensure_ascii=False); T = '--!nocheck\n-- 소리 목록. id는 노트북에서 올린 뒤 tools/setup이 채운다(Assets.luau). 자동으로 만든 파일이다(tools/build/sounds.py)\nreturn {\n' + ''.join(f'\t{n} = {{ volume = {v["volume"]}, looped = {str(v["looped"]).lower()}, rate = ' + ('{ %g, %g }' % tuple(v['rate']) if 'rate' in v else 'nil') + f', use = {q(v["use"])} }},\n' for n, v in out['sounds'].items()) + '}\n'
 open(H + '/../../src/shared/kankandara/data/Sounds.luau', 'w').write(T); shutil.copytree(W + 'out', sys.argv[1], dirs_exist_ok=True) if len(sys.argv) > 1 else None; shutil.rmtree(W); print(len(N), '개', round(tot / 1e6, 2), 'MB')

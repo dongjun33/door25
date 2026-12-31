@@ -7,9 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local data = ReplicatedStorage.Shared.kankandara.data
 local Models, Materials, Rigs, Sounds = require(data.Models), require(data.Materials), require(data.Rigs), require(data.Sounds)
 local K = 3.57
-local NIGHT1 = { "kankandara", "susumu", "hiroshi", "yutaka", "man1", "man2", "forest", "props", "stage", "ground" }
-local LATER = { "kk_tail", "fumi", "mother", "house", "class" }
-local IMAGES = { "title", "ink1", "ink2", "ink3", "ink4", "ink5", "crest" }
+local MODELS = { "kankandara", "susumu", "hiroshi", "yutaka", "man1", "man2", "forest", "props", "stage", "ground", "kk_tail", "fumi", "mother", "house", "class" }
+local IMAGES = { "title", "ink1", "ink2", "ink3", "ink4", "ink5", "crest", "brand1", "brand2", "brand3", "brand4", "brand5" }
 local Install = {}
 
 local function folder(parent: Instance, name: string): Instance
@@ -83,6 +82,17 @@ local function dress(p: MeshPart, mat: string, say: (string) -> ())
 		end)
 		if not ok then
 			say(p.Name .. ": AlphaMode를 못 바꿨다(" .. tostring(err) .. ")")
+		end
+		-- 가져오기는 GLB의 "금속 0"을 무시하고 거칠기 그림을 금속 그림으로도 쓴다. 우리 재질에는 금속이 없으니 비운다.
+		-- 한 색짜리 거칠기 그림은 까맣게(거울처럼) 들어와서 역시 비운다. 비우면 거칠다.
+		ok, err = pcall(function()
+			(sa :: any).MetalnessMap = ""
+			if m.rough == "flat_rough_100.png" then
+				(sa :: any).RoughnessMap = ""
+			end
+		end)
+		if not ok then
+			say(p.Name .. ": 금속·거칠기 그림을 못 바꿨다(" .. tostring(err) .. ")")
 		end
 		p.Color = Color3.new(1, 1, 1)
 	end
@@ -368,33 +378,31 @@ end
 function Install.check(): string
 	local log, bad = {}, 0
 	local dir = home("models")
-	for g, list in { NIGHT1, LATER } do
-		for _, f in list do
-			local want, got, miss = 0, 0, {}
-			local at = dir:FindFirstChild(f)
-			for key, e in Models do
-				if e.file == f and not string.find(key, "^axis_") then
-					want += 1
-					if at and at:FindFirstChild(key, true) then
-						got += 1
-					else
-						table.insert(miss, key)
-					end
+	for _, f in MODELS do
+		local want, got, miss = 0, 0, {}
+		local at = dir:FindFirstChild(f)
+		for key, e in Models do
+			if e.file == f and not string.find(key, "^axis_") then
+				want += 1
+				if at and at:FindFirstChild(key, true) then
+					got += 1
+				else
+					table.insert(miss, key)
 				end
 			end
-			local bones = 0
-			if at and Rigs[f] then
-				for _, b in at:GetDescendants() do
-					if b:IsA("Bone") then
-						bones += 1
-					end
-				end
-			end
-			if got < want and g == 1 then
-				bad += 1
-			end
-			table.insert(log, `{if got == want then "좋음" elseif g == 2 and got == 0 then "나중" else "빠짐"}  {f}: 메시 {got}/{want}{if Rigs[f] then ` 뼈 {bones} (표 {#Rigs[f]}+Root)` else ""}{if got > 0 and got < want then " 없는 것: " .. table.concat(miss, ", ") else ""}`)
 		end
+		local bones = 0
+		if at and Rigs[f] then
+			for _, b in at:GetDescendants() do
+				if b:IsA("Bone") then
+					bones += 1
+				end
+			end
+		end
+		if got < want then
+			bad += 1
+		end
+		table.insert(log, `{if got == want then "좋음" else "빠짐"}  {f}: 메시 {got}/{want}{if Rigs[f] then ` 뼈 {bones} (표 {#Rigs[f]}+Root)` else ""}{if got > 0 and got < want then " 없는 것: " .. table.concat(miss, ", ") else ""}`)
 	end
 	local s, n, miss = home("sounds"), 0, {}
 	for name in Sounds do
@@ -408,8 +416,17 @@ function Install.check(): string
 		bad += 1
 	end
 	table.insert(log, `{if #miss == 0 then "좋음" else "빠짐"}  소리 {n}개{if #miss > 0 then " 없는 것: " .. table.concat(miss, ", ") else ""}`)
-	table.insert(log, `그림: 제목 {if home("images"):FindFirstChild("title") then "있음" else "없음(글자로 대신한다)"}`)
-	table.insert(log, if bad == 0 then "첫째 밤에 필요한 것이 모두 있다" else `첫째 밤에 필요한 것 가운데 {bad}가지가 덜 되었다`)
+	local none = {}
+	for _, name in IMAGES do
+		if not home("images"):FindFirstChild(name) then
+			table.insert(none, name)
+		end
+	end
+	if #none > 0 then
+		bad += 1
+	end
+	table.insert(log, `{if #none == 0 then "좋음" else "빠짐"}  그림 {#IMAGES - #none}장{if #none > 0 then " 없는 것: " .. table.concat(none, ", ") else ""}`)
+	table.insert(log, if bad == 0 then "필요한 것이 모두 있다" else `필요한 것 가운데 {bad}가지가 덜 되었다`)
 	return table.concat(log, "\n")
 end
 -- 한국어가 나오는 글꼴을 고르기 위한 견본. 화면을 찍은 뒤 Install.fonts(false)로 지운다

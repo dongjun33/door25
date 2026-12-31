@@ -30,7 +30,7 @@
 ## 2. 먼저 게임을 비공개로 올린다
 가져온 모델과 소리는 게임을 가진 계정의 것이 되어야 한다. 사용자에게 2부 다를 부탁한다.
 
-## 3. 모델 가져오기 (첫째 밤 10개)
+## 3. 모델 가져오기 (15개)
 `models/`에서 이 10개만 먼저 가져온다: `kankandara susumu hiroshi yutaka man1 man2 forest props stage ground` (전부 `.glb`)
 
 MCP에는 GLB를 가져오는 도구가 없다. 사용자에게 2부 라를 부탁하거나, 화면을 조작할 수 있으면 직접 한다.
@@ -48,7 +48,8 @@ MCP에는 GLB를 가져오는 도구가 없다. 사용자에게 2부 라를 부�
 
 - 작업 공간에 어디에 떨어지든 괜찮다. 옮기거나 돌리거나 이름을 바꾸지 않는다. 다음 단계의 스크립트가 바로잡는다.
 - 한꺼번에 하다가 멈추면 두세 개씩 나눠서 한다.
-- 나중 것 다섯(`house class fumi mother kk_tail`)은 둘째 밤을 만들 때 가져온다.
+- 나머지 다섯(`house class fumi mother kk_tail`)도 같은 방법으로 가져온다. `fumi mother kk_tail`은 뼈대가 있다.
+- 지금 맵에는 15개가 이미 들어 있다. 번호는 `asset_ids.json`에 있으니 다시 올리지 않는다.
 
 ## 4. 모델 정리
 `execute_luau`(datamodel_type Edit)로 돌린다.
@@ -63,8 +64,8 @@ return require(game.ServerStorage.Install).models()
 - 그림이 안 붙은 메시가 있으면 `textures/textures.json`에서 그 메시의 그림을 찾아 `textures/`의 파일로 채운다.
   원래는 GLB 안에 그림이 들어 있어 저절로 붙는다. 법선 맵은 OpenGL 방식(+Y)이다.
 
-## 5. 소리 넣기 (36개)
-`sounds/*.ogg`를 모두 올린다(2부 마). 한 달에 본인 인증 계정 2,000개, 아니면 100개까지다.
+## 5. 소리 넣기 (52개)
+`sounds/`의 파일을 모두(저장소에 없는 WAV는 `tools/build/later.html`로 만든다) 올린다(2부 마). 한 달에 본인 인증 계정 2,000개, 아니면 100개까지다.
 올린 뒤 Asset Manager에서 전부 골라 Insert하면 Workspace에 Sound로 들어온다. 이름이 파일 이름과 같으면 된다. 그다음:
 
 ```lua
@@ -83,14 +84,14 @@ return require(game.ServerStorage.Install).sounds()
 return require(game.ServerStorage.Install).images({ title = 받은번호 })
 ```
 
-없으면 제목이 글자로 나온다. `ink1~5`, `crest`는 둘째 밤을 만들 때 넣는다.
+없으면 제목이 글자로 나온다. 같은 방법으로 `ink1~5`, `crest`, `brand1~5`도 넣는다. 번호는 `asset_ids.json`에 있다.
 
 ## 7. 조명과 전체 점검
 ```lua
 local I = require(game.ServerStorage.Install)
 return I.lighting() .. "\n" .. I.check()
 ```
-마지막 줄이 "첫째 밤에 필요한 것이 모두 있다"여야 한다. `house`, `class`, `fumi`, `mother`, `kk_tail`은 "나중"이나 "빠짐"이어도 된다.
+빠진 것이 하나도 없어야 한다. 엔딩까지 가려면 15개가 모두 필요하다.
 "안 됨"이라고 나온 조명 속성은 Lighting의 속성 창에서 바꾼다. 끝나면 저장한다.
 
 ## 8. 글꼴 고르기
@@ -103,7 +104,7 @@ return I.lighting() .. "\n" .. I.check()
 
 ## 9. 혼자 돌려 보기
 `start_stop_play`로 시작한다. Studio에서는 서버를 옮기지 않고 같은 자리에서 바로 시작한다.
-순서: 알겠습니다 → 혼자 하기 → 첫째 밤 → "첫째 밤 끝" → 9초 뒤 로비. 자동으로 돌렸을 때 한 판이 약 3분이었다.
+순서: 알겠습니다 → 혼자 하기 → 첫째 밤 → 할머니 집 → 둘째 밤 → 엔딩 → 결과 화면 → 로비로.
 조작: WASD, 마우스, Shift 달리기, E 상호작용, F 손전등, Space 건너뛰기, P 메뉴.
 
 `get_console_output`에 빨간 오류가 없어야 한다. 아래를 차례로 찍어 본다.
